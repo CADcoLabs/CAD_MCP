@@ -1,0 +1,23 @@
+{
+  "lm_studio": {
+    "url": "http://localhost:1234/v1",
+    "timeout_seconds": 120,
+    "default_model": "local-model",
+    "default_temperature": 0.7,
+    "default_max_tokens": 2000
+  },
+  "tasks": {
+    "base_dir": "./tasks",
+    "auto_execute": false,
+    "retain_completed_tasks": true
+  },
+  "logging": {
+    "level": "INFO",
+    "file": "mcp_server.log",
+    "format": "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  },
+  "validation": {
+    "auto_validate": false,
+    "validation_timeout_seconds": 300
+  }
+}

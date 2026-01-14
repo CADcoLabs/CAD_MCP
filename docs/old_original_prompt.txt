@@ -1,0 +1,24 @@
+I need to build a technical "groundwork report" for creating an MCP Server that controls HiCAD via its API. Please execute the following research phases sequentially:
+
+PHASE 1: API Discovery (Targeting "ISD Group" & "HiCAD API")
+1. Search specifically for "RickdeM/HicadCommunity" on GitHub. This is a known community toolkit. Analyze the repository structure to identify:
+   - The main namespace used (e.g., `HiCAD.API` or `HICAD_API`).
+   - How the application instance is retrieved (Look for `GetApplication`, `Marshal.GetActiveObject`, or `HiCAD.Application`).
+   - The required DLL references (e.g., `HiCAD.API.dll`, `hicad_sharp.dll`).
+
+2. Search for "HiCAD ESD manual" and "hicad-help.com automation".
+   - Determine if the API is purely .NET (C#) or if it relies on a COM Interface (Interop).
+   - Identify if there is a "Headless" mode or if HiCAD must be running with a GUI.
+
+PHASE 2: Data Structure Analysis (For Vector DB Prep)
+1. Find code examples of:
+   - "Creating a Beam" (Stahlbau/Steel construction API).
+   - "Traversing the Product Structure" (iterating through assemblies/parts).
+   - "Reading User Attributes" (getting custom properties from parts).
+
+2. Based on these findings, generate a list of the top 5 most critical C# classes I need to "Reflect" upon to generate my JSON schemas.
+
+PHASE 3: Output Synthesis
+Produce a technical summary that answers:
+1. "Connection Method": Do I use `pythonnet` to load DLLs, or `comtypes` to talk to a running COM instance?
+2. "Boilerplate": Provide a minimal C# "Hello World" snippet that connects to a running HiCAD instance and prints the current version.

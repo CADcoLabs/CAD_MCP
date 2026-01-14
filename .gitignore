@@ -1,0 +1,175 @@
+# CAD_MCP Project - Git Ignore File
+
+# ============================================
+# Python
+# ============================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environments
+venv/
+ENV/
+env/
+.venv
+
+# ============================================
+# Environment & Secrets
+# ============================================
+.env
+.env.local
+*.env
+secrets/
+credentials/
+*.key
+*.pem
+
+# ============================================
+# IDE & Editors
+# ============================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# ============================================
+# Logs & Databases
+# ============================================
+*.log
+*.sqlite
+*.db
+logs/
+mcp_server.log
+*.jsonl
+
+# ============================================
+# HiCAD Specific
+# ============================================
+# HiCAD temporary files
+*.hic.bak
+*.hic.tmp
+
+# HiCAD exports (only ignore temp exports, keep examples)
+exports/temp/
+
+# ============================================
+# RAG Database
+# ============================================
+# Vector database files (large binaries)
+rag_data/*.db
+rag_data/*.index
+rag_data/vectorstore/
+
+# Keep structure and examples
+!rag_data/.gitkeep
+!rag_data/code_examples/
+!rag_data/api_schemas/
+
+# ============================================
+# Task Files (LM Studio Delegate)
+# ============================================
+# Keep templates and structure, ignore active tasks
+tools/lm_studio_delegate/tasks/pending/*.json
+tools/lm_studio_delegate/tasks/in_progress/*.json
+tools/lm_studio_delegate/tasks/completed/*
+tools/lm_studio_delegate/tasks/help_requests/*.json
+
+# Keep folder structure
+!tools/lm_studio_delegate/tasks/pending/.gitkeep
+!tools/lm_studio_delegate/tasks/in_progress/.gitkeep
+!tools/lm_studio_delegate/tasks/completed/.gitkeep
+!tools/lm_studio_delegate/tasks/help_requests/.gitkeep
+
+# ============================================
+# Testing
+# ============================================
+.pytest_cache/
+.coverage
+htmlcov/
+*.cover
+.hypothesis/
+
+# ============================================
+# Documentation Build
+# ============================================
+docs/_build/
+docs/.doctrees/
+
+# ============================================
+# OS Specific
+# ============================================
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Linux
+*~
+.directory
+
+# ============================================
+# Project Specific
+# ============================================
+# DELETED folder (archived files - don't track)
+DELETED/
+
+# User-specific session data
+SessionHandoff.md.bak
+*.backup
+
+# Large model files (if accidentally placed here)
+*.gguf
+*.safetensors
+*.bin
+
+# Temporary test files
+scratch/
+temp/
+tmp/
+
+# ============================================
+# Keep Important Files
+# ============================================
+# Explicitly track these important config files
+!.env.template
+!config.json
+!mcp_config.json
+
+# Keep all markdown documentation
+!*.md
+!docs/**/*.md
+
+# Keep all Python source
+!*.py
+
+# Keep all JSON schemas
+!*.schema.json
+!api_schemas/*.json
+
+# Keep templates
+!templates/**/*

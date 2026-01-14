@@ -1,0 +1,26 @@
+﻿<html><head><meta http-equiv="X-UA-Compatible" content="IE=edge" /><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><meta name="Microsoft.Help.SelfBranded" content="true" /><meta name="Language" content="en-us" /><meta name="Microsoft.Help.Locale" content="en-us" /><meta name="Microsoft.Help.TopicLocale" content="en-us" /><link rel="shortcut icon" href="../icons/favicon.ico" /><link rel="stylesheet" type="text/css" href="../styles/branding.css" /><link rel="stylesheet" type="text/css" href="../styles/branding-en-US.css" /><script type="text/javascript" src="../scripts/branding.js"></script><title>ISD.Utilities.Serialization Namespace</title><meta name="Title" content="ISD.Utilities.Serialization" /><meta name="Microsoft.Help.Id" content="N:ISD.Utilities.Serialization" /><meta name="Microsoft.Help.ContentType" content="Reference" /><meta name="System.Keywords" content="ISD.Utilities.Serialization namespace" /><meta name="Microsoft.Help.F1" content="ISD.Utilities.Serialization" /><meta name="container" content="ISD.Utilities.Serialization" /><meta name="file" content="b7a0224a-28d1-f52e-dd7d-95bdc600f00e" /><meta name="guid" content="b7a0224a-28d1-f52e-dd7d-95bdc600f00e" /><link rel="stylesheet" type="text/css" href="../styles/branding-Help1.css" /></head><body onload="SetDefaultLanguage('cs');"><input type="hidden" id="userDataCache" class="userDataStyle" /><div id="PageHeader" class="pageHeader">HiCAD API Documentation</div><div class="pageBody"><div id="TopicContent" class="topicContent"><table class="titleTable"><tr><td class="titleColumn"><h1>ISD.<wbr />Utilities.<wbr />Serialization Namespace</h1></td></tr></table><div class="summary"> </div><div class="collapsibleAreaRegion"><span class="collapsibleRegionTitle" onclick="SectionExpandCollapse('IDCCA')" onkeypress="SectionExpandCollapse_CheckKey('IDCCA', event)" tabindex="0"><img id="IDCCAToggle" class="collapseToggle" src="../icons/SectionExpanded.png" />Classes</span></div><div id="IDCCASection" class="collapsibleSection"><table id="classList" class="members"><tr><th class="iconColumn"> </th><th>Class</th><th>Description</th></tr><tr><td><img src="../icons/pubClass.gif" alt="Public class" title="Public class" /></td><td><a href="8cdf7bd0-ff4b-fb77-bfe0-0263b46f3431.htm">DictionaryXmlReader<span id="LST6A4EE00D_0" data-languageSpecificText="cs=&lt;|vb=(Of |cpp=&lt;|nu=(|fs=&lt;'"></span>TKey, TValue<span id="LST6A4EE00D_1" data-languageSpecificText="cs=&gt;|vb=)|cpp=&gt;|nu=)|fs=&gt;"></span></a></td><td>
+            Reader to read a Dictionary from xml.
+            </td></tr><tr><td><img src="../icons/pubClass.gif" alt="Public class" title="Public class" /></td><td><a href="2a34cd4b-4898-002e-59cc-a79e4e3e2bef.htm">DictionaryXmlWriter<span id="LST6A4EE00D_2" data-languageSpecificText="cs=&lt;|vb=(Of |cpp=&lt;|nu=(|fs=&lt;'"></span>TKey, TValue<span id="LST6A4EE00D_3" data-languageSpecificText="cs=&gt;|vb=)|cpp=&gt;|nu=)|fs=&gt;"></span></a></td><td>
+            Writer to write a Dictionary in xml.
+            </td></tr><tr><td><img src="../icons/pubClass.gif" alt="Public class" title="Public class" /></td><td><a href="b13a7440-ffbd-8124-3a82-716480564093.htm">XmlElementReadScope</a></td><td>
+            Preperation for reading the xml element and
+            finishing the reading of that element.
+            This class should be used inside a using directive:
+            using( var preRead = new ElementReadScope( "nodename", reader ) )
+            {
+              string version = preRead.Version;
+              doReading();
+            }
+            </td></tr><tr><td><img src="../icons/pubClass.gif" alt="Public class" title="Public class" /></td><td><a href="f3950396-8911-df6e-0a9c-47eb310fb9a9.htm">XmlElementWriteScope</a></td><td>
+            Preperation for writing the xml element and
+            finishing the writing of that element.
+            This class should be used inside a using directive:
+            using( var preWrite = new ElementWriteScope( "nodename", writer, "1.0" ) )
+            {
+              doOtherWriting();
+            }
+            </td></tr></table></div><div class="collapsibleAreaRegion"><span class="collapsibleRegionTitle" onclick="SectionExpandCollapse('IDACA')" onkeypress="SectionExpandCollapse_CheckKey('IDACA', event)" tabindex="0"><img id="IDACAToggle" class="collapseToggle" src="../icons/SectionExpanded.png" />Interfaces</span></div><div id="IDACASection" class="collapsibleSection"><table id="interfaceList" class="members"><tr><th class="iconColumn"> </th><th>Interface</th><th>Description</th></tr><tr><td><img src="../icons/pubInterface.gif" alt="Public interface" title="Public interface" /></td><td><a href="8fe9255d-ecd3-2fc7-2726-5b581b2e7f89.htm">IReader</a></td><td>
+            Interface for reading.
+            </td></tr><tr><td><img src="../icons/pubInterface.gif" alt="Public interface" title="Public interface" /></td><td><a href="25e65530-65a0-84bc-3f3a-acddef842caa.htm">IWriter</a></td><td>
+            Interface for writing.
+            </td></tr></table></div></div></div><div id="PageFooter" class="pageFooter"><p><a href="http://www.isdgroup.com" target="_blank" rel="noopener noreferrer">Copyright ISD Software und System GmbH</a></p></div></body></html>

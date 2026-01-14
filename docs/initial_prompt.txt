@@ -1,0 +1,5 @@
+This seems like a good plan.  Please review and provide improvements to @research_plan.md if it is possible.  For execution, I want an outline plan documented for delegation of certain tasks with Sonnet-4.5 or    
+  Opus-4.5 doing the heavy lifting of the most critical tasks and validating the work that has been delegated to other (less capable) AI's after completion.  The other AI's that we'll be working with are
+  GPT-5.2-Codex, Gemini-3-Pro, GLM-4.7, Haiku, and various local llm's that I will be testing during this project.  Before any coding actually begins, I will want to create a project_genesis.md file that describes  
+  the project and provides coding and behavioral expectations (it will not be updated per session), a SessionHandoff.md document and also an env to help when you're running in this VS Code integrated terminal on    
+  this PC.  Do you have any questions before you begin?  

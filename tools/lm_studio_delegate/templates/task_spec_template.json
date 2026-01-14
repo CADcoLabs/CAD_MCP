@@ -1,0 +1,19 @@
+{
+  "task_id": "task_YYYYMMDD_HHMMSS",
+  "created_at": "2026-01-14T12:00:00",
+  "status": "pending",
+  "task_description": "Detailed description of what needs to be done. Be specific about deliverables, acceptance criteria, and constraints.",
+  "context": "Additional context, file paths, related issues, or background information that will help complete the task.",
+  "delegated_by": "Claude Code (Sonnet 4.5)",
+  "assigned_to": "LM Studio (Qwen3-4B-Instruct)",
+  "priority": "normal",
+  "estimated_complexity": "low | medium | high",
+  "deliverables": [
+    "Specific file to create/modify",
+    "Test to run",
+    "Documentation to update"
+  ],
+  "validation_criteria": [
+    "How to verify the task was completed correctly"
+  ]
+}

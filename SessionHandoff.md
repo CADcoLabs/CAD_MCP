@@ -168,14 +168,15 @@
 
 | Location | Contents | Value | Status |
 |----------|----------|-------|--------|
-| `C:\HiCAD\exe\API\` | 64 HiCAD 2025 DLLs | Schema extraction source | ✅ Verified |
+| `C:\HiCAD\exe\API\` | 64 HiCAD 2025 DLLs | Connection source | ✅ Verified |
+| `rag_data/api_schemas/` | 17 JSON schemas (794 classes) | Task 1.2 output - connection reference | ✅ Complete |
 | `docs/docs_codex/HiCAD_API/` | Thousands of HTML API docs | RAG goldmine | ✅ Available |
-| `docs/docs_gemini/HicadCommunity/` | RickdeM repo (14 C# files) | API patterns reference | ✅ Available |
-| `docs/docs_gemini/hicad_mcp_server/` | 4 Python prototype files | Connection pattern examples | ✅ Available |
+| `docs/docs_gemini/HicadCommunity/` | RickdeM repo (14 C# files) | Connection pattern reference | ✅ Available |
+| `docs/docs_gemini/hicad_mcp_server/` | 4 Python prototype files | Connection examples | ✅ Available |
 | `docs/research/hicad_api_discovery.md` | API discovery report | 17 DLLs + 30+ capabilities | ✅ Complete |
-| `TASK_1.2_DELEGATION.md` | Task 1.2 assignment for Codex | Next task spec | ✅ Ready |
+| `TASK_1.3_DELEGATION.md` | Task 1.3 assignment for Codex | Current task spec | ✅ Ready |
 | `tools/lm_studio_delegate/` | LM Studio MCP server | Dev utility | ✅ Available |
-| `AI_PERFORMANCE_LOG.md` | AI grading tracker | Quality control | ✅ Available |
+| `AI_PERFORMANCE_LOG.md` | AI grading tracker | Quality control | ✅ Updated (2 AIs graded) |
 
 ---
 
@@ -196,27 +197,29 @@
 2. **Pause for user testing** - User manually tests schema quality in HiCAD
 3. **Continue with other Phase 1 tasks** - Task 1.4 (RAG Database Setup) could proceed in parallel
 
-### For GPT-5.2 Codex (Task 1.3 - If User Approves):
+### For GPT-5.2 Codex (Task 1.3 Executor):
 **Read these files in order**:
 1. `project_genesis.md` - Project constitution (MUST READ)
 2. `AI_coding_standards.md` - Coding & behavioral rules (MUST READ)
-3. `TASK_1.2_DELEGATION.md` - Your complete task assignment
+3. `TASK_1.3_DELEGATION.md` - Your complete task assignment
 4. `SessionHandoff.md` - Current project state (this file)
-5. `docs/task_completion_reports/task_1.1_completion_report.md` - Previous task context
+5. `docs/task_completion_reports/task_1.2_completion_report.md` - Your previous work (Task 1.2 - A grade)
 6. `task_completion_report_template.md` - Report template (ALL 14 sections required)
 
 **Task Summary**:
-- Extract API schemas from 64 HiCAD 2025 DLLs at `C:\HiCAD\exe\API\`
-- Generate 17+ JSON schema files to `rag_data/api_schemas/`
-- Create complete task completion report (reference Task 0.1 as A+ example)
+- Validate pythonnet connection to HiCAD 2025 using Task 1.2 schemas
+- Test ≥5 API operations across 3+ categories (geometry, data, I/O)
+- Document connection patterns for MCP server
+- Validate HiCAD 2020 vs 2025 API compatibility
+- Create complete task completion report (reference Task 0.1 A+ and Task 1.2 A examples)
 - Target grade: A- (≥90%)
 
-### For User (After Codex Completes):
-**When Codex finishes Task 1.2**:
+### For User (After Codex Completes Task 1.3):
+**When Codex finishes Task 1.3**:
 1. Bring deliverables back to Claude Sonnet 4.5
-2. Say: "Task 1.2 completed by GPT-5.2 Codex. Please validate."
+2. Say: "Task 1.3 completed by GPT-5.2 Codex. Please validate."
 3. Sonnet will validate all deliverables and grade performance
-4. If approved → Proceed to Task 1.3 (Connection Prototyping)
+4. If approved → Proceed to Phase 2 (MCP Server Implementation) or Task 1.4 (RAG Database)
 5. If revisions needed → Sonnet will create issue list for Codex
 
 ---

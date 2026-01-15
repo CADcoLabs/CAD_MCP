@@ -1,0 +1,41 @@
+{
+  "vector_database": {
+    "type": "faiss",
+    "embedding_model": "qwen-embedding",
+    "dimension": 1024,
+    "index_type": "flat"
+  },
+  "chunking": {
+    "strategy": "semantic",
+    "chunk_size": 512,
+    "chunk_overlap": 128,
+    "min_chunk_size": 100
+  },
+  "search": {
+    "top_k": 5,
+    "similarity_threshold": 0.7,
+    "rerank": true
+  },
+  "content_sources": [
+    {
+      "type": "json_schema",
+      "path": "rag_data/api_schemas/*.json",
+      "processor": "schema_processor"
+    },
+    {
+      "type": "html_docs",
+      "path": "docs/docs_codex/HiCAD_API/**/*.htm",
+      "processor": "html_processor"
+    },
+    {
+      "type": "code_examples",
+      "path": "docs/docs_gemini/HicadCommunity/**/*.cs",
+      "processor": "example_processor"
+    },
+    {
+      "type": "code_examples_python",
+      "path": "hicad_mcp_server/prototypes/*.py",
+      "processor": "example_processor"
+    }
+  ]
+}

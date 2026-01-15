@@ -1,0 +1,1161 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-01-15T15:10:27.487961+00:00",
+  "assembly": {
+    "name": "ISD.CAD.Bridge.Helios",
+    "full_name": "ISD.CAD.Bridge.Helios, Version=17.0.0.0, Culture=neutral, PublicKeyToken=bb553eeeaa4136af",
+    "path": "C:\\HiCAD\\exe\\API\\ISD.CAD.Bridge.Helios.dll"
+  },
+  "xml_doc_path": "C:\\HiCAD\\exe\\API\\ISD.CAD.Bridge.Helios.xml",
+  "namespaces": [
+    "ISD.CAD.Bridge.Helios",
+    "ISD.CAD.Data"
+  ],
+  "classes": [
+    {
+      "name": "PartReferenceExtensions",
+      "full_name": "ISD.CAD.Data.PartReferenceExtensions",
+      "namespace": "ISD.CAD.Data",
+      "kind": "class",
+      "is_public": true,
+      "is_abstract": true,
+      "is_sealed": true,
+      "base_type": "System.Object",
+      "interfaces": [],
+      "summary": "Extension methods for PDM part references",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "CreatePartReferenceDocument",
+          "return_type": "Helios.Interface.Entities.IApiDocument",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "node",
+              "type": "ISD.CAD.Data.Node",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "The node to reference"
+            },
+            {
+              "name": "attributeSet",
+              "type": "System.Collections.Generic.Dictionary<System.String, System.String>",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "AttributeSet for the new document"
+            },
+            {
+              "name": "workflowName",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Workflow name for the document"
+            },
+            {
+              "name": "referenceIdenticalParts",
+              "type": "System.Boolean",
+              "is_optional": true,
+              "default": false,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "True to exchange identical nodes with the new reference"
+            }
+          ],
+          "summary": "References a node and creates a helios document for it.",
+          "remarks": "The node is linked to the returned document. However, for a valid state it must still be linked to a helios article using . If the document could not be created, the method returns null and the node is not referenced.",
+          "returns": "The created document, or null if document creation failed."
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [],
+      "properties": [],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": true
+    },
+    {
+      "name": "PDMContextExtensions",
+      "full_name": "ISD.CAD.Data.PDMContextExtensions",
+      "namespace": "ISD.CAD.Data",
+      "kind": "class",
+      "is_public": true,
+      "is_abstract": true,
+      "is_sealed": true,
+      "base_type": "System.Object",
+      "interfaces": [],
+      "summary": "Extension methods for CAD context related PDM functions.",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "GetHeliosSession",
+          "return_type": "Helios.Interface.Session.IApiSession",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "context",
+              "type": "ISD.CAD.Contexts.IExecutionContext",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "HiCAD context"
+            }
+          ],
+          "summary": "Access to the current HELiOS session inside HiCAD",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Load",
+          "return_type": "ISD.CAD.Data.Scene",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "context",
+              "type": "ISD.CAD.Contexts.UnconstrainedContext",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "HiCAD context"
+            },
+            {
+              "name": "document",
+              "type": "Helios.Interface.Entities.IApiDocument",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "HELiOS document"
+            },
+            {
+              "name": "article",
+              "type": "Helios.Interface.Entities.IApiArticle",
+              "is_optional": true,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Article master"
+            },
+            {
+              "name": "readOnly",
+              "type": "System.Boolean",
+              "is_optional": true,
+              "default": false,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Set to true to open the scene as read-only"
+            },
+            {
+              "name": "reductionMode",
+              "type": "System.Nullable<ISD.CAD.Data.PartReductionMode>",
+              "is_optional": true,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Part reduction mode, null to open unreduced"
+            }
+          ],
+          "summary": "Loads a scene using a Helios document and optionally associates the specified article master.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "LoadNode",
+          "return_type": "ISD.CAD.Data.Node",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "context",
+              "type": "ISD.CAD.Contexts.IExecutionContext",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "HiCAD context"
+            },
+            {
+              "name": "document",
+              "type": "Helios.Interface.Entities.IApiDocument",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "HELiOS document"
+            },
+            {
+              "name": "article",
+              "type": "Helios.Interface.Entities.IApiArticle",
+              "is_optional": true,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Article master"
+            }
+          ],
+          "summary": "Loads a node using a Helios document and optionally associates the specified article master. The part will be placed in the scene's origin according to its node coordinate system.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "LoadNodeToStoredPosition",
+          "return_type": "ISD.CAD.Data.Node",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "context",
+              "type": "ISD.CAD.Contexts.IExecutionContext",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "HiCAD context"
+            },
+            {
+              "name": "document",
+              "type": "Helios.Interface.Entities.IApiDocument",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "HELiOS document"
+            },
+            {
+              "name": "article",
+              "type": "Helios.Interface.Entities.IApiArticle",
+              "is_optional": true,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Article master"
+            }
+          ],
+          "summary": "Loads a node using a Helios document and optionally associates the specified article master. The part will be placed as stored in the document's file.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [],
+      "properties": [],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [
+        "ISD.CAD.Data.PartReductionMode"
+      ],
+      "is_priority_namespace": true
+    },
+    {
+      "name": "PDMNodeExtensions",
+      "full_name": "ISD.CAD.Data.PDMNodeExtensions",
+      "namespace": "ISD.CAD.Data",
+      "kind": "class",
+      "is_public": true,
+      "is_abstract": true,
+      "is_sealed": true,
+      "base_type": "System.Object",
+      "interfaces": [],
+      "summary": "Utility functions to link CAD Nodes and PDM data.",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "LinkToHeliosArticle",
+          "return_type": "System.Void",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "node",
+              "type": "ISD.CAD.Data.Node",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "A node"
+            },
+            {
+              "name": "article",
+              "type": "Helios.Interface.Entities.IApiArticle",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "A helios article"
+            }
+          ],
+          "summary": "Links the CAD node to the given helios article.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "LinkToHeliosDocument",
+          "return_type": "System.Void",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "node",
+              "type": "ISD.CAD.Data.Node",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "A node"
+            },
+            {
+              "name": "document",
+              "type": "Helios.Interface.Entities.IApiDocument",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "A helios document"
+            }
+          ],
+          "summary": "Links the CAD node to the given helios document.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "UnlinkFromHeliosArticle",
+          "return_type": "System.Void",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "node",
+              "type": "ISD.CAD.Data.Node",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "A node"
+            }
+          ],
+          "summary": "Unlinks the node from its helios article.",
+          "remarks": "This will not do anything on a node that is not linked to helios.",
+          "returns": ""
+        },
+        {
+          "name": "UnlinkFromHeliosDocument",
+          "return_type": "System.Void",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "node",
+              "type": "ISD.CAD.Data.Node",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "A node"
+            }
+          ],
+          "summary": "Unlinks the node from its helios node.",
+          "remarks": "This will not do anything on a node that is not linked to helios.",
+          "returns": ""
+        },
+        {
+          "name": "TransferProductStructure",
+          "return_type": "System.Boolean",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "node",
+              "type": "ISD.CAD.Data.Node",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "The main node of the product structure"
+            },
+            {
+              "name": "allSubPartLevels",
+              "type": "System.Boolean",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "True to include all sub part levels, false to only transfer the first level"
+            }
+          ],
+          "summary": "Transfers the node's product structure from CAD to PDM",
+          "remarks": "",
+          "returns": "True if successful"
+        },
+        {
+          "name": "TransferProductStructure",
+          "return_type": "System.Boolean",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "node",
+              "type": "ISD.CAD.Data.Node",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "The main node of the product structure"
+            },
+            {
+              "name": "allSubPartLevels",
+              "type": "System.Boolean",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "True to include all sub part levels, false to only transfer the first level"
+            },
+            {
+              "name": "errorMsg",
+              "type": "System.String&",
+              "is_optional": false,
+              "default": null,
+              "is_out": true,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Error message on failure, might be null"
+            }
+          ],
+          "summary": "Transfers the node's product structure from CAD to PDM",
+          "remarks": "",
+          "returns": "True if successful"
+        },
+        {
+          "name": "TransferGeoData",
+          "return_type": "System.Void",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "node",
+              "type": "ISD.CAD.Data.Node",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Node to transfer"
+            },
+            {
+              "name": "withSubParts",
+              "type": "System.Boolean",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "true to transfer children"
+            }
+          ],
+          "summary": "Transfer geometrical data like volume/surface/mass to PDM",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "QueryDocument",
+          "return_type": "Helios.Interface.Entities.IApiDocument",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "node",
+              "type": "ISD.CAD.Data.Node",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "Returns the PDM document for the node, if it exists in the database, otherwise null. This call generates a database query.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "QueryArticle",
+          "return_type": "Helios.Interface.Entities.IApiArticle",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "node",
+              "type": "ISD.CAD.Data.Node",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "Returns the PDM article for the node, if it exists in the database, otherwise null. This call generates a database query.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetDocument",
+          "return_type": "Helios.Interface.Entities.IApiDocument",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "node",
+              "type": "ISD.CAD.Data.Node",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "Returns the PDM document for the node, without checking for existence in the database",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetArticle",
+          "return_type": "Helios.Interface.Entities.IApiArticle",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "node",
+              "type": "ISD.CAD.Data.Node",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "Returns the PDM article for the node, without checking for existence in the database",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [],
+      "properties": [],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": true
+    },
+    {
+      "name": "PDMSceneExtensions",
+      "full_name": "ISD.CAD.Data.PDMSceneExtensions",
+      "namespace": "ISD.CAD.Data",
+      "kind": "class",
+      "is_public": true,
+      "is_abstract": true,
+      "is_sealed": true,
+      "base_type": "System.Object",
+      "interfaces": [],
+      "summary": "Extension methods for scene related PDM functions.",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "LoadNode",
+          "return_type": "ISD.CAD.Data.Node",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "scene",
+              "type": "ISD.CAD.Data.Scene",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "HiCAD scene"
+            },
+            {
+              "name": "document",
+              "type": "Helios.Interface.Entities.IApiDocument",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "HELiOS document"
+            },
+            {
+              "name": "article",
+              "type": "Helios.Interface.Entities.IApiArticle",
+              "is_optional": true,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Article master"
+            },
+            {
+              "name": "assembly",
+              "type": "ISD.CAD.Data.AssemblyNode",
+              "is_optional": true,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Parent assembly"
+            }
+          ],
+          "summary": "Loads a node using a Helios document. The part will be placed in the scene's origin according to its node coordinate system.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "LoadNodeToStoredPosition",
+          "return_type": "ISD.CAD.Data.Node",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "scene",
+              "type": "ISD.CAD.Data.Scene",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "HiCAD scene"
+            },
+            {
+              "name": "document",
+              "type": "Helios.Interface.Entities.IApiDocument",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "HELiOS document"
+            },
+            {
+              "name": "article",
+              "type": "Helios.Interface.Entities.IApiArticle",
+              "is_optional": true,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Article master"
+            },
+            {
+              "name": "assembly",
+              "type": "ISD.CAD.Data.AssemblyNode",
+              "is_optional": true,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Parent assembly"
+            }
+          ],
+          "summary": "Loads a node using a Helios document. The part will be placed as stored in the document's file.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "QueryDocument",
+          "return_type": "Helios.Interface.Entities.IApiDocument",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "scene",
+              "type": "ISD.CAD.Data.Scene",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "Returns the document for the scene, if it exists in the database, otherwise null. This call generates a database query.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "QueryArticle",
+          "return_type": "Helios.Interface.Entities.IApiArticle",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "scene",
+              "type": "ISD.CAD.Data.Scene",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "Returns the article for the scene, if it exists in the database, otherwise null. This call generates a database query.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetDocument",
+          "return_type": "Helios.Interface.Entities.IApiDocument",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "scene",
+              "type": "ISD.CAD.Data.Scene",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "Returns the document for the scene, without checking for existence in the database",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetArticle",
+          "return_type": "Helios.Interface.Entities.IApiArticle",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "scene",
+              "type": "ISD.CAD.Data.Scene",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "Returns the article for the scene, without checking for existence in the database",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [],
+      "properties": [],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": true
+    },
+    {
+      "name": "DbConfiguration",
+      "full_name": "ISD.CAD.Bridge.Helios.DbConfiguration",
+      "namespace": "ISD.CAD.Bridge.Helios",
+      "kind": "class",
+      "is_public": true,
+      "is_abstract": false,
+      "is_sealed": false,
+      "base_type": "System.Object",
+      "interfaces": [],
+      "summary": "For internal use. This class is to be considered unstable and might be removed in future versions",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "GetExternalDefinition",
+          "return_type": "System.Boolean",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "key",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            },
+            {
+              "name": "result",
+              "type": "System.String&",
+              "is_optional": false,
+              "default": null,
+              "is_out": true,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "External definition",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [
+        {
+          "parameters": [],
+          "summary": "",
+          "remarks": ""
+        }
+      ],
+      "properties": [],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": true
+    }
+  ],
+  "statistics": {
+    "types_total": 5,
+    "classes_total": 5,
+    "interfaces_total": 0,
+    "enums_total": 0,
+    "structs_total": 0,
+    "methods_total": 43,
+    "properties_total": 0,
+    "events_total": 0
+  },
+  "type_load_errors": []
+}

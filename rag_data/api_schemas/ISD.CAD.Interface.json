@@ -1,0 +1,5492 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-01-15T15:10:25.624677+00:00",
+  "assembly": {
+    "name": "ISD.CAD.Interface",
+    "full_name": "ISD.CAD.Interface, Version=17.0.0.0, Culture=neutral, PublicKeyToken=bb553eeeaa4136af",
+    "path": "C:\\HiCAD\\exe\\API\\ISD.CAD.Interface.dll"
+  },
+  "xml_doc_path": "C:\\HiCAD\\exe\\API\\ISD.CAD.Interface.xml",
+  "namespaces": [
+    "ISD.CAD.Interface"
+  ],
+  "classes": [
+    {
+      "name": "IAttributeQuerySelection",
+      "full_name": "ISD.CAD.Interface.IAttributeQuerySelection",
+      "namespace": "ISD.CAD.Interface",
+      "kind": "interface",
+      "is_public": true,
+      "is_abstract": true,
+      "is_sealed": false,
+      "base_type": "",
+      "interfaces": [],
+      "summary": "Interface for AttributeQuerySelection",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "Apply",
+          "return_type": "System.Collections.Generic.List<ISD.CAD.Data.Node>",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "theQueryFilename",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "File describing the query."
+            }
+          ],
+          "summary": "Performs a query using the information in the given file. All matching nodes will be returned as a list.",
+          "remarks": "",
+          "returns": "List of selected nodes"
+        }
+      ],
+      "constructors": [],
+      "properties": [],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": true
+    },
+    {
+      "name": "AttributeQuerySelection",
+      "full_name": "ISD.CAD.Interface.AttributeQuerySelection",
+      "namespace": "ISD.CAD.Interface",
+      "kind": "class",
+      "is_public": true,
+      "is_abstract": true,
+      "is_sealed": true,
+      "base_type": "System.Object",
+      "interfaces": [],
+      "summary": "Performs a selection using an attribute-based query.",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "Apply",
+          "return_type": "System.Collections.Generic.List<ISD.CAD.Data.Node>",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "theQueryFilename",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "File describing the query."
+            }
+          ],
+          "summary": "Performs a query using the information in the given file. All matching nodes will be returned as a list.",
+          "remarks": "",
+          "returns": "List of selected nodes"
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [],
+      "properties": [],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": true
+    },
+    {
+      "name": "ActivationHandler",
+      "full_name": "ISD.CAD.Interface.ActivationHandler",
+      "namespace": "ISD.CAD.Interface",
+      "kind": "class",
+      "is_public": true,
+      "is_abstract": true,
+      "is_sealed": true,
+      "base_type": "System.Object",
+      "interfaces": [],
+      "summary": "Activation handler access",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "get_Redraw",
+          "return_type": "ISD.CAD.Interface.IActivationHandler",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_UIUpdate",
+          "return_type": "ISD.CAD.Interface.IActivationHandler",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_UIUsability",
+          "return_type": "ISD.CAD.Interface.IActivationHandler",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_UIMessages",
+          "return_type": "ISD.CAD.Interface.IActivationHandler",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_UIProgress",
+          "return_type": "ISD.CAD.Interface.IActivationHandler",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [],
+      "properties": [
+        {
+          "name": "Redraw",
+          "type": "ISD.CAD.Interface.IActivationHandler",
+          "has_getter": true,
+          "has_setter": false,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": true,
+          "summary": "Access to the redraw state of the graphics window",
+          "remarks": "",
+          "value": ""
+        },
+        {
+          "name": "UIUpdate",
+          "type": "ISD.CAD.Interface.IActivationHandler",
+          "has_getter": true,
+          "has_setter": false,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": true,
+          "summary": "Access to the user interface update state",
+          "remarks": "Currently only ICN browser updates are implemented",
+          "value": ""
+        },
+        {
+          "name": "UIUsability",
+          "type": "ISD.CAD.Interface.IActivationHandler",
+          "has_getter": true,
+          "has_setter": false,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": true,
+          "summary": "Access to the usability state of the user interface",
+          "remarks": "",
+          "value": ""
+        },
+        {
+          "name": "UIMessages",
+          "type": "ISD.CAD.Interface.IActivationHandler",
+          "has_getter": true,
+          "has_setter": false,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": true,
+          "summary": "Access to the activation state of message windows",
+          "remarks": "",
+          "value": ""
+        },
+        {
+          "name": "UIProgress",
+          "type": "ISD.CAD.Interface.IActivationHandler",
+          "has_getter": true,
+          "has_setter": false,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": true,
+          "summary": "Access to the activation state of the progress bar",
+          "remarks": "",
+          "value": ""
+        }
+      ],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": true
+    },
+    {
+      "name": "IActivationHandler",
+      "full_name": "ISD.CAD.Interface.IActivationHandler",
+      "namespace": "ISD.CAD.Interface",
+      "kind": "interface",
+      "is_public": true,
+      "is_abstract": true,
+      "is_sealed": false,
+      "base_type": "",
+      "interfaces": [],
+      "summary": "Activation handler interface",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "get_Deactivated",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_DeactivationCount",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_TempActivate",
+          "return_type": "System.IDisposable",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_TempDeactivate",
+          "return_type": "System.IDisposable",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Activate",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "Activates the object state, or decreases .",
+          "remarks": "The state is actually switched to activated only if reaches zero.",
+          "returns": ""
+        },
+        {
+          "name": "Deactivate",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "Deactivates the object state and increases .",
+          "remarks": "Calls to this method are counted. Each call to Deactivate needs to be followed by a call to .",
+          "returns": ""
+        }
+      ],
+      "constructors": [],
+      "properties": [
+        {
+          "name": "Deactivated",
+          "type": "System.Boolean",
+          "has_getter": true,
+          "has_setter": false,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": false,
+          "summary": "True if the object state is deactivated",
+          "remarks": "",
+          "value": ""
+        },
+        {
+          "name": "DeactivationCount",
+          "type": "System.Int32",
+          "has_getter": true,
+          "has_setter": false,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": false,
+          "summary": "Returns the number of times has been called",
+          "remarks": "",
+          "value": ""
+        },
+        {
+          "name": "TempActivate",
+          "type": "System.IDisposable",
+          "has_getter": true,
+          "has_setter": false,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": false,
+          "summary": "Returns a disposable object for temporary activation.",
+          "remarks": "Use a using-block or call on the returned object to restore the previous state.",
+          "value": ""
+        },
+        {
+          "name": "TempDeactivate",
+          "type": "System.IDisposable",
+          "has_getter": true,
+          "has_setter": false,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": false,
+          "summary": "Returns a disposable object for temporary deactivation.",
+          "remarks": "Use a using-block or call on the returned object to restore the previous state.",
+          "value": ""
+        }
+      ],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": true
+    },
+    {
+      "name": "DesignVariantFeature",
+      "full_name": "ISD.CAD.Interface.DesignVariantFeature",
+      "namespace": "ISD.CAD.Interface",
+      "kind": "interface",
+      "is_public": true,
+      "is_abstract": true,
+      "is_sealed": false,
+      "base_type": "",
+      "interfaces": [],
+      "summary": "Interface describing an installed design variant",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "get_FeatID",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_Node",
+          "return_type": "ISD.CAD.Data.Node",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_ParameterVariables",
+          "return_type": "ISD.CAD.Data.VariableSet",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "set_ParameterVariables",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "value",
+              "type": "ISD.CAD.Data.VariableSet",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_LocalVariables",
+          "return_type": "ISD.CAD.Data.VariableSet",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_GetInfo",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_GetState",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_HasError",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_StartScriptError",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_Version",
+          "return_type": "System.Version",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_VariantComplete",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetCreatedNodes",
+          "return_type": "System.Collections.Generic.List<ISD.CAD.Data.Node>",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "Gets the created nodes.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetModifiedNodes",
+          "return_type": "System.Collections.Generic.List<ISD.CAD.Data.Node>",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "Gets the modified nodes.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Commit",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "Commits changes and recomputes the design variant.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Delete",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "Deletes the design variant feature (also in all connected parts) and recomputes the parts.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Compute",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "Recomputes the variant.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "CommitAndCompute",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "Commits changes and recomputes the design variant.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "BreakUp",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "Break up design variant",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [],
+      "properties": [
+        {
+          "name": "FeatID",
+          "type": "System.Int32",
+          "has_getter": true,
+          "has_setter": false,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": false,
+          "summary": "Feature protocol id",
+          "remarks": "",
+          "value": ""
+        },
+        {
+          "name": "Node",
+          "type": "ISD.CAD.Data.Node",
+          "has_getter": true,
+          "has_setter": false,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": false,
+          "summary": "Node the feature is stored in",
+          "remarks": "",
+          "value": ""
+        },
+        {
+          "name": "ParameterVariables",
+          "type": "ISD.CAD.Data.VariableSet",
+          "has_getter": true,
+          "has_setter": true,
+          "getter_public": true,
+          "setter_public": true,
+          "is_static": false,
+          "summary": "Sets the parameter variables. Note: the getter returns a local copy of the VariableSet, which is not connected to the feature. To modify the feature variables, reassign the changed VariableSet to the setter.",
+          "remarks": "",
+          "value": "The parameter variables."
+        },
+        {
+          "name": "LocalVariables",
+          "type": "ISD.CAD.Data.VariableSet",
+          "has_getter": true,
+          "has_setter": false,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": false,
+          "summary": "Gets the local variables.",
+          "remarks": "",
+          "value": "The local variables."
+        },
+        {
+          "name": "GetInfo",
+          "type": "System.String",
+          "has_getter": true,
+          "has_setter": false,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": false,
+          "summary": "Gets the info string with messages from executing the design variant.",
+          "remarks": "",
+          "value": ""
+        },
+        {
+          "name": "GetState",
+          "type": "System.Int32",
+          "has_getter": true,
+          "has_setter": false,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": false,
+          "summary": "Gets the state from executing the design variant: < 0: error (not inserted), = 0: ok, > 0: info, warning, ...",
+          "remarks": "",
+          "value": ""
+        },
+        {
+          "name": "HasError",
+          "type": "System.Boolean",
+          "has_getter": true,
+          "has_setter": false,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": false,
+          "summary": "Has any of the subfeatures an error message?",
+          "remarks": "",
+          "value": ""
+        },
+        {
+          "name": "StartScriptError",
+          "type": "System.String",
+          "has_getter": true,
+          "has_setter": false,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": false,
+          "summary": "error messages of the start script",
+          "remarks": "",
+          "value": ""
+        },
+        {
+          "name": "Version",
+          "type": "System.Version",
+          "has_getter": true,
+          "has_setter": false,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": false,
+          "summary": "Returns the version that created the feature",
+          "remarks": "",
+          "value": ""
+        },
+        {
+          "name": "VariantComplete",
+          "type": "System.Boolean",
+          "has_getter": true,
+          "has_setter": false,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": false,
+          "summary": "Do all parts and Feature belonging to the design variant exist in the current scene?",
+          "remarks": "",
+          "value": ""
+        }
+      ],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": true
+    },
+    {
+      "name": "ElementSelections",
+      "full_name": "ISD.CAD.Interface.ElementSelections",
+      "namespace": "ISD.CAD.Interface",
+      "kind": "class",
+      "is_public": true,
+      "is_abstract": false,
+      "is_sealed": false,
+      "base_type": "System.Object",
+      "interfaces": [],
+      "summary": "This class assists with the selection of different elements one after another.",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "SelectItems",
+          "return_type": "System.Void",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "selectionsToProcess",
+              "type": "System.Collections.Generic.Queue<ISD.CAD.Interface.ElementSelections.SelectionRequest>",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "A few selection requests that should be handled here."
+            }
+          ],
+          "summary": "Select objects on after another. If the selection ends the event ElementSelectionsComplete will be called.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "add_ElementSelectionsComplete",
+          "return_type": "System.Void",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "value",
+              "type": "ISD.CAD.Interface.ElementSelections.ElementSelectionsEventHandler",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "remove_ElementSelectionsComplete",
+          "return_type": "System.Void",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "value",
+              "type": "ISD.CAD.Interface.ElementSelections.ElementSelectionsEventHandler",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [
+        {
+          "parameters": [],
+          "summary": "",
+          "remarks": ""
+        }
+      ],
+      "properties": [],
+      "events": [
+        {
+          "name": "ElementSelectionsComplete",
+          "handler_type": "ISD.CAD.Interface.ElementSelections.ElementSelectionsEventHandler",
+          "summary": "Static event that should be fired after the selection is complete.",
+          "remarks": ""
+        }
+      ],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": true
+    },
+    {
+      "name": "IMultiStepUndoGuard",
+      "full_name": "ISD.CAD.Interface.IMultiStepUndoGuard",
+      "namespace": "ISD.CAD.Interface",
+      "kind": "interface",
+      "is_public": true,
+      "is_abstract": true,
+      "is_sealed": false,
+      "base_type": "",
+      "interfaces": [
+        "System.IDisposable"
+      ],
+      "summary": "Multi-step undo guard to be used in a using -Statement.",
+      "remarks": "",
+      "methods": [],
+      "constructors": [],
+      "properties": [],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": true
+    },
+    {
+      "name": "InteractivePartPlacingStrategy",
+      "full_name": "ISD.CAD.Interface.InteractivePartPlacingStrategy",
+      "namespace": "ISD.CAD.Interface",
+      "kind": "interface",
+      "is_public": true,
+      "is_abstract": true,
+      "is_sealed": false,
+      "base_type": "",
+      "interfaces": [
+        "ISD.CAD.Interface.IPartPlacingStrategy"
+      ],
+      "summary": "Default interactive part placing. Display the designated part and make the user select a fitting point. Afterwards, make the user select a fitting point in the scene while displaying the designated part attached to the selection cursor.",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "get_PlaceInLoop",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "set_PlaceInLoop",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "value",
+              "type": "System.Boolean",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [],
+      "properties": [
+        {
+          "name": "PlaceInLoop",
+          "type": "System.Boolean",
+          "has_getter": true,
+          "has_setter": true,
+          "getter_public": true,
+          "setter_public": true,
+          "is_static": false,
+          "summary": "Set to true to place multiple copies of the part in a loop",
+          "remarks": "",
+          "value": ""
+        }
+      ],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": true
+    },
+    {
+      "name": "ObjectSelectionFlags",
+      "full_name": "ISD.CAD.Interface.ObjectSelectionFlags",
+      "namespace": "ISD.CAD.Interface",
+      "kind": "enum",
+      "is_public": true,
+      "is_abstract": false,
+      "is_sealed": true,
+      "base_type": "System.Enum",
+      "interfaces": [
+        "System.IComparable",
+        "System.IFormattable",
+        "System.IConvertible"
+      ],
+      "summary": "Object selection flags for",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "format",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            },
+            {
+              "name": "provider",
+              "type": "System.IFormatProvider",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "CompareTo",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "target",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "provider",
+              "type": "System.IFormatProvider",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "HasFlag",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "flag",
+              "type": "System.Enum",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetTypeCode",
+          "return_type": "System.TypeCode",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "format",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [],
+      "properties": [],
+      "events": [],
+      "enum_values": [
+        {
+          "name": "Parts",
+          "value": 1
+        },
+        {
+          "name": "Figures",
+          "value": 2
+        },
+        {
+          "name": "Facets",
+          "value": 64
+        },
+        {
+          "name": "Edges3D",
+          "value": 256
+        },
+        {
+          "name": "Points3D",
+          "value": 4096
+        },
+        {
+          "name": "WorkingPlanes",
+          "value": 8192
+        },
+        {
+          "name": "Views",
+          "value": 16384
+        }
+      ],
+      "referenced_enums": [
+        "System.TypeCode"
+      ],
+      "is_priority_namespace": true
+    },
+    {
+      "name": "SystemCallbacks",
+      "full_name": "ISD.CAD.Interface.SystemCallbacks",
+      "namespace": "ISD.CAD.Interface",
+      "kind": "class",
+      "is_public": true,
+      "is_abstract": true,
+      "is_sealed": true,
+      "base_type": "System.Object",
+      "interfaces": [],
+      "summary": "Provides methods to register callback functions to be called from within the CAD system.",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "Call",
+          "return_type": "System.Void",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "action",
+              "type": "System.Action",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "The specified action is called once when the system is ready to process input and other actions. Note that this is an asynchronous method, i.e. it returns immediately and the action is called some time later.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [],
+      "properties": [],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": true
+    },
+    {
+      "name": "TableCreator",
+      "full_name": "ISD.CAD.Interface.TableCreator",
+      "namespace": "ISD.CAD.Interface",
+      "kind": "class",
+      "is_public": true,
+      "is_abstract": false,
+      "is_sealed": false,
+      "base_type": "System.Object",
+      "interfaces": [],
+      "summary": "Creates a 2D table from the given data.",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "CreateTable",
+          "return_type": "ISD.CAD.Data.Figure",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "aParentFigure",
+              "type": "ISD.CAD.Data.Figure",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Figure the table will be placed in."
+            },
+            {
+              "name": "aTable",
+              "type": "System.Collections.Generic.List<System.Collections.Generic.List<System.String>>",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Table data."
+            }
+          ],
+          "summary": "Creates a 2D table from the given data. The table will be placed interactively with fitting point request.",
+          "remarks": "",
+          "returns": "The created table figure"
+        },
+        {
+          "name": "CreateTableInteractive",
+          "return_type": "System.Void",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "aParentFigure",
+              "type": "ISD.CAD.Data.Figure",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Figure the table will be placed in."
+            },
+            {
+              "name": "aTable",
+              "type": "System.Collections.Generic.List<System.Collections.Generic.List<System.String>>",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Table data."
+            }
+          ],
+          "summary": "Creates a 2D table from the given data. The table will be placed interactively with fitting point request and table preview.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "CreateTable",
+          "return_type": "ISD.CAD.Data.Figure",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "aParentFigure",
+              "type": "ISD.CAD.Data.Figure",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Figure the table will be placed in."
+            },
+            {
+              "name": "aTable",
+              "type": "System.Collections.Generic.List<System.Collections.Generic.List<System.String>>",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Table data."
+            },
+            {
+              "name": "aPoint",
+              "type": "ISD.Math.Point2D",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Point where the table should be placed."
+            }
+          ],
+          "summary": "Creates a 2D table from the given data.",
+          "remarks": "",
+          "returns": "The created table figure"
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [
+        {
+          "parameters": [],
+          "summary": "",
+          "remarks": ""
+        }
+      ],
+      "properties": [],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": true
+    },
+    {
+      "name": "Undo",
+      "full_name": "ISD.CAD.Interface.Undo",
+      "namespace": "ISD.CAD.Interface",
+      "kind": "class",
+      "is_public": true,
+      "is_abstract": false,
+      "is_sealed": false,
+      "base_type": "System.Object",
+      "interfaces": [],
+      "summary": "Interface to CAD system's steel beam and plate selection dialogs.",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "get_Paused",
+          "return_type": "System.Boolean",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_CanStepBack",
+          "return_type": "System.Boolean",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_CanStepForward",
+          "return_type": "System.Boolean",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Pause",
+          "return_type": "System.Void",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "Saves the current scene state and pauses undo recording",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Resume",
+          "return_type": "System.Void",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "Resumes undo recording",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "StepBack",
+          "return_type": "System.Boolean",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "Performs an undo",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "StepForward",
+          "return_type": "System.Boolean",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "Performs a redo",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetMultiStepUndoGuard",
+          "return_type": "ISD.CAD.Interface.IMultiStepUndoGuard",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "Gets a multi-step undo guard to be used in a using -Statement.",
+          "remarks": "",
+          "returns": "A new guard."
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [
+        {
+          "parameters": [],
+          "summary": "",
+          "remarks": ""
+        }
+      ],
+      "properties": [
+        {
+          "name": "Paused",
+          "type": "System.Boolean",
+          "has_getter": true,
+          "has_setter": false,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": true,
+          "summary": "True if undo recording is paused",
+          "remarks": "",
+          "value": ""
+        },
+        {
+          "name": "CanStepBack",
+          "type": "System.Boolean",
+          "has_getter": true,
+          "has_setter": false,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": true,
+          "summary": "True if a step back (undo) is possible",
+          "remarks": "",
+          "value": ""
+        },
+        {
+          "name": "CanStepForward",
+          "type": "System.Boolean",
+          "has_getter": true,
+          "has_setter": false,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": true,
+          "summary": "True if a step forward (redo) is possible",
+          "remarks": "",
+          "value": ""
+        }
+      ],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": true
+    },
+    {
+      "name": "DesignVariant",
+      "full_name": "ISD.CAD.Interface.DesignVariant",
+      "namespace": "ISD.CAD.Interface",
+      "kind": "class",
+      "is_public": true,
+      "is_abstract": false,
+      "is_sealed": false,
+      "base_type": "System.Object",
+      "interfaces": [],
+      "summary": "Class for inserting a design variant. See UnconstrainedContext.InsertDesignVariant().",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "get_Done",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_FileName",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "set_FileName",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "value",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_ParameterVariables",
+          "return_type": "ISD.CAD.Data.VariableSet",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "set_ParameterVariables",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "value",
+              "type": "ISD.CAD.Data.VariableSet",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_LocalVariables",
+          "return_type": "ISD.CAD.Data.VariableSet",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "set_LocalVariables",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "value",
+              "type": "ISD.CAD.Data.VariableSet",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "set_done",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "done",
+              "type": "System.Boolean",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Done?"
+            }
+          ],
+          "summary": "Set the member variable 'done_'.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [
+        {
+          "parameters": [],
+          "summary": "Standard constructor.",
+          "remarks": ""
+        },
+        {
+          "parameters": [
+            {
+              "name": "version",
+              "type": "System.Version",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "Standard constructor.",
+          "remarks": ""
+        },
+        {
+          "parameters": [
+            {
+              "name": "aFileName",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "name of the design variant file"
+            }
+          ],
+          "summary": "Constructor for the design variant insertion object of the specified file.",
+          "remarks": ""
+        }
+      ],
+      "properties": [
+        {
+          "name": "Done",
+          "type": "System.Boolean",
+          "has_getter": true,
+          "has_setter": false,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": false,
+          "summary": "Was the insertion successful?",
+          "remarks": "",
+          "value": ""
+        },
+        {
+          "name": "FileName",
+          "type": "System.String",
+          "has_getter": true,
+          "has_setter": true,
+          "getter_public": true,
+          "setter_public": true,
+          "is_static": false,
+          "summary": "file name of the variant file",
+          "remarks": "",
+          "value": ""
+        },
+        {
+          "name": "ParameterVariables",
+          "type": "ISD.CAD.Data.VariableSet",
+          "has_getter": true,
+          "has_setter": true,
+          "getter_public": true,
+          "setter_public": true,
+          "is_static": false,
+          "summary": "the parameters of the design variant",
+          "remarks": "",
+          "value": ""
+        },
+        {
+          "name": "LocalVariables",
+          "type": "ISD.CAD.Data.VariableSet",
+          "has_getter": true,
+          "has_setter": true,
+          "getter_public": true,
+          "setter_public": true,
+          "is_static": false,
+          "summary": "the local variables of the design variant",
+          "remarks": "",
+          "value": ""
+        }
+      ],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": true
+    },
+    {
+      "name": "IViewAdaptor",
+      "full_name": "ISD.CAD.Interface.IViewAdaptor",
+      "namespace": "ISD.CAD.Interface",
+      "kind": "interface",
+      "is_public": true,
+      "is_abstract": true,
+      "is_sealed": false,
+      "base_type": "",
+      "interfaces": [],
+      "summary": "Adaptor interface to incorporate windows into the CAD system's GUI infrastructure",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "Init",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "aView",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "View to adapt to the system."
+            }
+          ],
+          "summary": "Initialize the adator with a new view.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "SetParent",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "aParent",
+              "type": "System.IntPtr",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Parent's window handle."
+            }
+          ],
+          "summary": "Sets a new parent window handle for the associated view.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetWindowHandle",
+          "return_type": "System.IntPtr",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "Returns the window handle of the associated view.",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [],
+      "properties": [],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": true
+    },
+    {
+      "name": "PartPlacing",
+      "full_name": "ISD.CAD.Interface.PartPlacing",
+      "namespace": "ISD.CAD.Interface",
+      "kind": "class",
+      "is_public": true,
+      "is_abstract": false,
+      "is_sealed": false,
+      "base_type": "System.Object",
+      "interfaces": [
+        "ISD.CAD.Interface.IPartPlacingStrategy"
+      ],
+      "summary": "Class to be used for interactive part placing.",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "get_Strategy",
+          "return_type": "ISD.CAD.Interface.IPartPlacingStrategy",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_Canceled",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Place",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "aPart",
+              "type": "ISD.CAD.Data.Part",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Part to place."
+            }
+          ],
+          "summary": "Place the given part using the instantiated strategy.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "StartPlacing",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "aPart",
+              "type": "ISD.CAD.Data.Part",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Part to be placed."
+            }
+          ],
+          "summary": "Asynchronous placing operation.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [
+        {
+          "parameters": [
+            {
+              "name": "aStrategyKey",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Key of part placing strategy."
+            }
+          ],
+          "summary": "Constructor explicitly taking a placing strategy key.",
+          "remarks": ""
+        },
+        {
+          "parameters": [],
+          "summary": "Constructor. The default part placing strategy will be used.",
+          "remarks": ""
+        }
+      ],
+      "properties": [
+        {
+          "name": "Strategy",
+          "type": "ISD.CAD.Interface.IPartPlacingStrategy",
+          "has_getter": true,
+          "has_setter": false,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": false,
+          "summary": "Returns the strategy object for further parametrizations. Be sure to cast this to a specific type before using.",
+          "remarks": "",
+          "value": ""
+        },
+        {
+          "name": "Canceled",
+          "type": "System.Boolean",
+          "has_getter": true,
+          "has_setter": false,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": false,
+          "summary": "True if the placing has been canceled",
+          "remarks": "",
+          "value": ""
+        }
+      ],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": true
+    },
+    {
+      "name": "IPartPlacingStrategy",
+      "full_name": "ISD.CAD.Interface.IPartPlacingStrategy",
+      "namespace": "ISD.CAD.Interface",
+      "kind": "interface",
+      "is_public": true,
+      "is_abstract": true,
+      "is_sealed": false,
+      "base_type": "",
+      "interfaces": [],
+      "summary": "Interface describing a strategy for part placement.",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "Place",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "aPart",
+              "type": "ISD.CAD.Data.Part",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Part to be placed."
+            }
+          ],
+          "summary": "Actual placing operation.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "StartPlacing",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "aPart",
+              "type": "ISD.CAD.Data.Part",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Part to be placed."
+            }
+          ],
+          "summary": "Asynchronous placing operation.",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [],
+      "properties": [],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": true
+    },
+    {
+      "name": "PointTriplePartPlacingStrategy",
+      "full_name": "ISD.CAD.Interface.PointTriplePartPlacingStrategy",
+      "namespace": "ISD.CAD.Interface",
+      "kind": "interface",
+      "is_public": true,
+      "is_abstract": true,
+      "is_sealed": false,
+      "base_type": "",
+      "interfaces": [
+        "ISD.CAD.Interface.IPartPlacingStrategy"
+      ],
+      "summary": "Strategy describing placing by two point triples. To place a part using this strategy, first set the point names of the source triple by SetSourceNames. . Afterwards, set the destination by giving the target part and it's point names with SetDestination . Then you may call Place(p) for your source part p .",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "SetSourceNames",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "aFirst",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Name of the first point."
+            },
+            {
+              "name": "aSecond",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Name of the second point."
+            },
+            {
+              "name": "aThird",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Name of the third point."
+            }
+          ],
+          "summary": "Set the point names for the part to be placed.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "SetSource",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "aFirst",
+              "type": "ISD.CAD.Data.PointOption",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Name of the first point."
+            },
+            {
+              "name": "aSecond",
+              "type": "ISD.CAD.Data.PointOption",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Name of the second point."
+            },
+            {
+              "name": "aThird",
+              "type": "ISD.CAD.Data.PointOption",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Name of the third point."
+            }
+          ],
+          "summary": "Set the source frame.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "SetDestination",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "aPart",
+              "type": "ISD.CAD.Data.Part",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Destination part."
+            },
+            {
+              "name": "aFirst",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Name of the first point."
+            },
+            {
+              "name": "aSecond",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Name of the second point."
+            },
+            {
+              "name": "aThird",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Name of the third point."
+            }
+          ],
+          "summary": "Set the destination part and the names of the destination frames.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "SetDestination",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "aFirst",
+              "type": "ISD.CAD.Data.PointOption",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Name of the first point."
+            },
+            {
+              "name": "aSecond",
+              "type": "ISD.CAD.Data.PointOption",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Name of the second point."
+            },
+            {
+              "name": "aThird",
+              "type": "ISD.CAD.Data.PointOption",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Name of the third point."
+            }
+          ],
+          "summary": "Set the destination frame.",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [],
+      "properties": [],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": true
+    },
+    {
+      "name": "Selection",
+      "full_name": "ISD.CAD.Interface.Selection",
+      "namespace": "ISD.CAD.Interface",
+      "kind": "class",
+      "is_public": true,
+      "is_abstract": false,
+      "is_sealed": false,
+      "base_type": "System.Object",
+      "interfaces": [],
+      "summary": "Provides functionality for manual selection of CAD geometry or nodes.",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "add_SelectionEvent",
+          "return_type": "System.Void",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "value",
+              "type": "ISD.CAD.Data.SelectionEventHandler",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "remove_SelectionEvent",
+          "return_type": "System.Void",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "value",
+              "type": "ISD.CAD.Data.SelectionEventHandler",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_IsSelecting",
+          "return_type": "System.Boolean",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "StartSelection",
+          "return_type": "System.Void",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "type",
+              "type": "ISD.CAD.Data.SelectionType",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "The ."
+            },
+            {
+              "name": "messageText",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Message Text."
+            }
+          ],
+          "summary": "Interactively select an object in the current scene. This is an asynchronous operation.",
+          "remarks": "The caller receives the selection result over the event. As with all static events, you must detach handlers before the instances containing the handlers go out of scope. If you do not detach the handlers, they will remain attached to the event and the instances stay in memory.",
+          "returns": ""
+        },
+        {
+          "name": "CancelSelection",
+          "return_type": "System.Void",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "Cancels a selection previously started with",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "SelectBeam",
+          "return_type": "ISD.CAD.Steel.Beam",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "messageText",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Message Text."
+            }
+          ],
+          "summary": "Interactively select a beam in the current scene.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "SelectBeamEx",
+          "return_type": "ISD.CAD.Interface.Selection.SteelWorkSelectionResult",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "messageText",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Message Text."
+            }
+          ],
+          "summary": "Interactively select a beam in the current scene.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "SelectCompositeEdge",
+          "return_type": "ISD.CAD.Data.CompositeEdge",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "messageText",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Message Text."
+            }
+          ],
+          "summary": "Interactively select a composite edge in the current scene.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "SelectEdge",
+          "return_type": "ISD.CAD.Data.Edge",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "messageText",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Message Text."
+            }
+          ],
+          "summary": "Interactively select an edge in the current scene.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "SelectEdgeEx",
+          "return_type": "ISD.CAD.Interface.Selection.EdgeSelectionResult",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "messageText",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Message Text."
+            }
+          ],
+          "summary": "Interactively select an edge in the current scene.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "SelectFacet",
+          "return_type": "ISD.CAD.Data.Facet",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "messageText",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Message Text."
+            }
+          ],
+          "summary": "Interactively select a facet in the current scene.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "SelectFacetEx",
+          "return_type": "ISD.CAD.Interface.Selection.FacetSelectionResult",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "messageText",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Message Text."
+            }
+          ],
+          "summary": "Interactively select a facet in the current scene.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "SelectPart",
+          "return_type": "ISD.CAD.Data.Part",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "messageText",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Message Text."
+            }
+          ],
+          "summary": "Interactively select a part in the current scene.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "SelectPartEx",
+          "return_type": "ISD.CAD.Interface.Selection.PartSelectionResult",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "messageText",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Message Text."
+            }
+          ],
+          "summary": "Interactively select a part in the current scene.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "SelectPoint",
+          "return_type": "ISD.CAD.Data.PointOption",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "messageText",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Message Text."
+            }
+          ],
+          "summary": "Interactively select a point option in the current scene.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "SelectPointEx",
+          "return_type": "ISD.CAD.Interface.Selection.PointSelectionResult",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "messageText",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Message Text."
+            }
+          ],
+          "summary": "Interactively select a point option in the current scene.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "SelectCloudPoint",
+          "return_type": "ISD.CAD.Interface.Selection.PointSelectionResult",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "messageText",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Message Text."
+            }
+          ],
+          "summary": "Interactively select a point from a point cloud in the current scene.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "SelectPoint2D",
+          "return_type": "System.Nullable<ISD.Math.Point2D>",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "messageText",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Message Text."
+            }
+          ],
+          "summary": "Interactively select a point option in the current scene.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "DefinePlane",
+          "return_type": "ISD.Math.Plane",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "messageText",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Currently ignored"
+            }
+          ],
+          "summary": "Interactively define a plane by points, edges, facets or existing working planes.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "SelectFigure",
+          "return_type": "ISD.CAD.Data.Figure",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "messageText",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Currently ignored."
+            }
+          ],
+          "summary": "Interactively select a 2D figure in the current scene.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "SelectRect2D",
+          "return_type": "ISD.Math.Rect2D",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "Interactively select a 2D rectangle.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "SelectView",
+          "return_type": "ISD.CAD.Views.View",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "messageText",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Message Text."
+            }
+          ],
+          "summary": "Interactively select a view",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "SelectObject",
+          "return_type": "ISD.CAD.Interface.Selection.ObjectSelectionResult",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "flags",
+              "type": "ISD.CAD.Interface.ObjectSelectionFlags",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Flags controlling which objects can be selected"
+            }
+          ],
+          "summary": "Interactively select an object in the current scene.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [
+        {
+          "parameters": [],
+          "summary": "",
+          "remarks": ""
+        }
+      ],
+      "properties": [
+        {
+          "name": "IsSelecting",
+          "type": "System.Boolean",
+          "has_getter": true,
+          "has_setter": false,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": true,
+          "summary": "True if the system is currently in element selection mode",
+          "remarks": "",
+          "value": ""
+        }
+      ],
+      "events": [
+        {
+          "name": "SelectionEvent",
+          "handler_type": "ISD.CAD.Data.SelectionEventHandler",
+          "summary": "Event for asynchronous selection operations. Subscribers receive the selection result in the .",
+          "remarks": "This event fires only after explicitly starting a selection using . To receive a notification whenever the selection set changes by user interaction, use the . As with all static events, you must detach handlers before the instances containing the handlers go out of scope. If you do not detach the handlers, they will remain attached to the event and the instances stay in memory."
+        }
+      ],
+      "enum_values": [],
+      "referenced_enums": [
+        "ISD.CAD.Data.SelectionType",
+        "ISD.CAD.Interface.ObjectSelectionFlags"
+      ],
+      "is_priority_namespace": true
+    },
+    {
+      "name": "StandardSelectionDialog",
+      "full_name": "ISD.CAD.Interface.StandardSelectionDialog",
+      "namespace": "ISD.CAD.Interface",
+      "kind": "class",
+      "is_public": true,
+      "is_abstract": false,
+      "is_sealed": false,
+      "base_type": "System.Object",
+      "interfaces": [],
+      "summary": "Interface to CAD system's steel beam and plate selection dialogs.",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "SelectStandardItem",
+          "return_type": "ISD.BaseTypes.StandardItem",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "catalogueTypes",
+              "type": "System.Collections.Generic.List<System.String>",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Catalogue types to display in dialog."
+            }
+          ],
+          "summary": "Displays a selection dialog for standard items.",
+          "remarks": "",
+          "returns": "Selected item or null."
+        },
+        {
+          "name": "SelectStandardItem",
+          "return_type": "ISD.BaseTypes.StandardItem",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "catalogueTypes",
+              "type": "System.Collections.Generic.List<System.String>",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Catalogue types to display in dialog."
+            },
+            {
+              "name": "preselection",
+              "type": "ISD.BaseTypes.StandardItem",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Item to pre-select"
+            }
+          ],
+          "summary": "Displays a selection dialog for standard items.",
+          "remarks": "",
+          "returns": "Selected item or null."
+        },
+        {
+          "name": "SelectMaterial",
+          "return_type": "ISD.BaseTypes.StandardItem",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "preselection",
+              "type": "ISD.BaseTypes.StandardItem",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Item to pre-select"
+            }
+          ],
+          "summary": "Displays a selection dialog for materials",
+          "remarks": "",
+          "returns": "Selected item or null"
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [
+        {
+          "parameters": [],
+          "summary": "",
+          "remarks": ""
+        }
+      ],
+      "properties": [],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": true
+    },
+    {
+      "name": "SelectionsEventArgs",
+      "full_name": "ISD.CAD.Interface.ElementSelections.SelectionsEventArgs",
+      "namespace": "ISD.CAD.Interface",
+      "kind": "class",
+      "is_public": true,
+      "is_abstract": false,
+      "is_sealed": false,
+      "base_type": "System.EventArgs",
+      "interfaces": [],
+      "summary": "The result of the selection is encapsulated in an EventArgs object.",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "get_Result",
+          "return_type": "System.Collections.Generic.List<System.Collections.Generic.KeyValuePair<ISD.CAD.Data.SelectionType, System.Object>>",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [
+        {
+          "parameters": [
+            {
+              "name": "result",
+              "type": "System.Collections.Generic.List<System.Collections.Generic.KeyValuePair<ISD.CAD.Data.SelectionType, System.Object>>",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Results of the selection."
+            }
+          ],
+          "summary": "Construct SelectionEventArgs",
+          "remarks": ""
+        }
+      ],
+      "properties": [
+        {
+          "name": "Result",
+          "type": "System.Collections.Generic.List<System.Collections.Generic.KeyValuePair<ISD.CAD.Data.SelectionType, System.Object>>",
+          "has_getter": true,
+          "has_setter": true,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": false,
+          "summary": "Ergebnis der Selektionen.",
+          "remarks": "",
+          "value": ""
+        }
+      ],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": true
+    },
+    {
+      "name": "ISelectionValidator",
+      "full_name": "ISD.CAD.Interface.ElementSelections.ISelectionValidator",
+      "namespace": "ISD.CAD.Interface",
+      "kind": "interface",
+      "is_public": true,
+      "is_abstract": true,
+      "is_sealed": false,
+      "base_type": "",
+      "interfaces": [],
+      "summary": "A validator interface, which could be implemented if you wish to validate every selection.",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "Validate",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "selectedItem",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "The item that should be validated"
+            }
+          ],
+          "summary": "Validate the selection.",
+          "remarks": "",
+          "returns": "Validation successful?"
+        }
+      ],
+      "constructors": [],
+      "properties": [],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": true
+    },
+    {
+      "name": "SelectionRequest",
+      "full_name": "ISD.CAD.Interface.ElementSelections.SelectionRequest",
+      "namespace": "ISD.CAD.Interface",
+      "kind": "class",
+      "is_public": true,
+      "is_abstract": false,
+      "is_sealed": false,
+      "base_type": "System.Object",
+      "interfaces": [],
+      "summary": "Class to describe a selection.",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "get_Text",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_ElementSelectionType",
+          "return_type": "ISD.CAD.Data.SelectionType",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_Validator",
+          "return_type": "ISD.CAD.Interface.ElementSelections.ISelectionValidator",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [
+        {
+          "parameters": [
+            {
+              "name": "type",
+              "type": "ISD.CAD.Data.SelectionType",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Selectiontype"
+            },
+            {
+              "name": "text",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Description"
+            }
+          ],
+          "summary": "Construct a request with the type of selection and a text that could be shown during the selection.",
+          "remarks": ""
+        },
+        {
+          "parameters": [
+            {
+              "name": "type",
+              "type": "ISD.CAD.Data.SelectionType",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            },
+            {
+              "name": "text",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            },
+            {
+              "name": "validator",
+              "type": "ISD.CAD.Interface.ElementSelections.ISelectionValidator",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "Construct a request with the type of selection and a text that could be shown during the selection. In addition this request adds a validator.",
+          "remarks": ""
+        }
+      ],
+      "properties": [
+        {
+          "name": "Text",
+          "type": "System.String",
+          "has_getter": true,
+          "has_setter": true,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": false,
+          "summary": "Get the description text.",
+          "remarks": "",
+          "value": ""
+        },
+        {
+          "name": "ElementSelectionType",
+          "type": "ISD.CAD.Data.SelectionType",
+          "has_getter": true,
+          "has_setter": true,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": false,
+          "summary": "Get the type of the selection.",
+          "remarks": "",
+          "value": ""
+        },
+        {
+          "name": "Validator",
+          "type": "ISD.CAD.Interface.ElementSelections.ISelectionValidator",
+          "has_getter": true,
+          "has_setter": true,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": false,
+          "summary": "Get the validator of the selection.",
+          "remarks": "",
+          "value": ""
+        }
+      ],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [
+        "ISD.CAD.Data.SelectionType"
+      ],
+      "is_priority_namespace": true
+    },
+    {
+      "name": "ElementSelectionsEventHandler",
+      "full_name": "ISD.CAD.Interface.ElementSelections.ElementSelectionsEventHandler",
+      "namespace": "ISD.CAD.Interface",
+      "kind": "class",
+      "is_public": true,
+      "is_abstract": false,
+      "is_sealed": true,
+      "base_type": "System.MulticastDelegate",
+      "interfaces": [
+        "System.ICloneable",
+        "System.Runtime.Serialization.ISerializable"
+      ],
+      "summary": "Delegate for the selection of elements.",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "Invoke",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "sender",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            },
+            {
+              "name": "args",
+              "type": "ISD.CAD.Interface.ElementSelections.SelectionsEventArgs",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "BeginInvoke",
+          "return_type": "System.IAsyncResult",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "sender",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            },
+            {
+              "name": "args",
+              "type": "ISD.CAD.Interface.ElementSelections.SelectionsEventArgs",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            },
+            {
+              "name": "callback",
+              "type": "System.AsyncCallback",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            },
+            {
+              "name": "object",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "EndInvoke",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "result",
+              "type": "System.IAsyncResult",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetObjectData",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "info",
+              "type": "System.Runtime.Serialization.SerializationInfo",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            },
+            {
+              "name": "context",
+              "type": "System.Runtime.Serialization.StreamingContext",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetInvocationList",
+          "return_type": "System.Delegate[]",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "DynamicInvoke",
+          "return_type": "System.Object",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "args",
+              "type": "System.Object[]",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": true,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_Method",
+          "return_type": "System.Reflection.MethodInfo",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_Target",
+          "return_type": "System.Object",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Clone",
+          "return_type": "System.Object",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [
+        {
+          "parameters": [
+            {
+              "name": "object",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            },
+            {
+              "name": "method",
+              "type": "System.IntPtr",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": ""
+        }
+      ],
+      "properties": [],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": true
+    },
+    {
+      "name": "SelectionResult",
+      "full_name": "ISD.CAD.Interface.Selection.SelectionResult",
+      "namespace": "ISD.CAD.Interface",
+      "kind": "class",
+      "is_public": true,
+      "is_abstract": true,
+      "is_sealed": false,
+      "base_type": "System.Object",
+      "interfaces": [],
+      "summary": "Selection result base class",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "get_EndReason",
+          "return_type": "ISD.CAD.Interface.Selection.SelectionEndReason",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [],
+      "properties": [
+        {
+          "name": "EndReason",
+          "type": "ISD.CAD.Interface.Selection.SelectionEndReason",
+          "has_getter": true,
+          "has_setter": true,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": false,
+          "summary": "Selection end reason",
+          "remarks": "",
+          "value": ""
+        }
+      ],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [
+        "ISD.CAD.Interface.Selection.SelectionEndReason"
+      ],
+      "is_priority_namespace": true
+    },
+    {
+      "name": "EdgeSelectionResult",
+      "full_name": "ISD.CAD.Interface.Selection.EdgeSelectionResult",
+      "namespace": "ISD.CAD.Interface",
+      "kind": "class",
+      "is_public": true,
+      "is_abstract": false,
+      "is_sealed": false,
+      "base_type": "ISD.CAD.Interface.Selection.SelectionResult",
+      "interfaces": [],
+      "summary": "Edge selection result",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "get_Edge",
+          "return_type": "ISD.CAD.Data.Edge",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_SelectedNearStart",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_EndReason",
+          "return_type": "ISD.CAD.Interface.Selection.SelectionEndReason",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [
+        {
+          "parameters": [],
+          "summary": "",
+          "remarks": ""
+        }
+      ],
+      "properties": [
+        {
+          "name": "Edge",
+          "type": "ISD.CAD.Data.Edge",
+          "has_getter": true,
+          "has_setter": true,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": false,
+          "summary": "Selected edge",
+          "remarks": "",
+          "value": ""
+        },
+        {
+          "name": "SelectedNearStart",
+          "type": "System.Boolean",
+          "has_getter": true,
+          "has_setter": true,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": false,
+          "summary": "True if the cursor has been near the edge start point",
+          "remarks": "",
+          "value": ""
+        }
+      ],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [
+        "ISD.CAD.Interface.Selection.SelectionEndReason"
+      ],
+      "is_priority_namespace": true
+    },
+    {
+      "name": "FacetSelectionResult",
+      "full_name": "ISD.CAD.Interface.Selection.FacetSelectionResult",
+      "namespace": "ISD.CAD.Interface",
+      "kind": "class",
+      "is_public": true,
+      "is_abstract": false,
+      "is_sealed": false,
+      "base_type": "ISD.CAD.Interface.Selection.SelectionResult",
+      "interfaces": [],
+      "summary": "Facet selection result",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "get_Facet",
+          "return_type": "ISD.CAD.Data.Facet",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_CursorPosition",
+          "return_type": "System.Nullable<ISD.Math.Point3D>",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_EndReason",
+          "return_type": "ISD.CAD.Interface.Selection.SelectionEndReason",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [
+        {
+          "parameters": [],
+          "summary": "",
+          "remarks": ""
+        }
+      ],
+      "properties": [
+        {
+          "name": "Facet",
+          "type": "ISD.CAD.Data.Facet",
+          "has_getter": true,
+          "has_setter": true,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": false,
+          "summary": "Selected facet",
+          "remarks": "",
+          "value": ""
+        },
+        {
+          "name": "CursorPosition",
+          "type": "System.Nullable<ISD.Math.Point3D>",
+          "has_getter": true,
+          "has_setter": true,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": false,
+          "summary": "Cursor position",
+          "remarks": "",
+          "value": ""
+        }
+      ],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [
+        "ISD.CAD.Interface.Selection.SelectionEndReason"
+      ],
+      "is_priority_namespace": true
+    },
+    {
+      "name": "SteelWorkSelectionResult",
+      "full_name": "ISD.CAD.Interface.Selection.SteelWorkSelectionResult",
+      "namespace": "ISD.CAD.Interface",
+      "kind": "class",
+      "is_public": true,
+      "is_abstract": false,
+      "is_sealed": false,
+      "base_type": "ISD.CAD.Interface.Selection.SelectionResult",
+      "interfaces": [],
+      "summary": "Steel work selection result",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "get_Node",
+          "return_type": "ISD.CAD.Data.Node",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_EndReason",
+          "return_type": "ISD.CAD.Interface.Selection.SelectionEndReason",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [
+        {
+          "parameters": [],
+          "summary": "",
+          "remarks": ""
+        }
+      ],
+      "properties": [
+        {
+          "name": "Node",
+          "type": "ISD.CAD.Data.Node",
+          "has_getter": true,
+          "has_setter": true,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": false,
+          "summary": "Selected steel work node",
+          "remarks": "",
+          "value": ""
+        }
+      ],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [
+        "ISD.CAD.Interface.Selection.SelectionEndReason"
+      ],
+      "is_priority_namespace": true
+    },
+    {
+      "name": "PartSelectionResult",
+      "full_name": "ISD.CAD.Interface.Selection.PartSelectionResult",
+      "namespace": "ISD.CAD.Interface",
+      "kind": "class",
+      "is_public": true,
+      "is_abstract": false,
+      "is_sealed": false,
+      "base_type": "ISD.CAD.Interface.Selection.SelectionResult",
+      "interfaces": [],
+      "summary": "Part selection result",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "get_Node",
+          "return_type": "ISD.CAD.Data.Node",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_EndReason",
+          "return_type": "ISD.CAD.Interface.Selection.SelectionEndReason",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [
+        {
+          "parameters": [],
+          "summary": "",
+          "remarks": ""
+        }
+      ],
+      "properties": [
+        {
+          "name": "Node",
+          "type": "ISD.CAD.Data.Node",
+          "has_getter": true,
+          "has_setter": true,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": false,
+          "summary": "Selected node",
+          "remarks": "",
+          "value": ""
+        }
+      ],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [
+        "ISD.CAD.Interface.Selection.SelectionEndReason"
+      ],
+      "is_priority_namespace": true
+    },
+    {
+      "name": "PointSelectionResult",
+      "full_name": "ISD.CAD.Interface.Selection.PointSelectionResult",
+      "namespace": "ISD.CAD.Interface",
+      "kind": "class",
+      "is_public": true,
+      "is_abstract": false,
+      "is_sealed": false,
+      "base_type": "ISD.CAD.Interface.Selection.SelectionResult",
+      "interfaces": [],
+      "summary": "Point selection result",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "get_PointOption",
+          "return_type": "ISD.CAD.Data.PointOption",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_EndReason",
+          "return_type": "ISD.CAD.Interface.Selection.SelectionEndReason",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [
+        {
+          "parameters": [],
+          "summary": "",
+          "remarks": ""
+        }
+      ],
+      "properties": [
+        {
+          "name": "PointOption",
+          "type": "ISD.CAD.Data.PointOption",
+          "has_getter": true,
+          "has_setter": true,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": false,
+          "summary": "Selected point option",
+          "remarks": "",
+          "value": ""
+        }
+      ],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [
+        "ISD.CAD.Interface.Selection.SelectionEndReason"
+      ],
+      "is_priority_namespace": true
+    },
+    {
+      "name": "ObjectSelectionResult",
+      "full_name": "ISD.CAD.Interface.Selection.ObjectSelectionResult",
+      "namespace": "ISD.CAD.Interface",
+      "kind": "class",
+      "is_public": true,
+      "is_abstract": false,
+      "is_sealed": false,
+      "base_type": "ISD.CAD.Interface.Selection.SelectionResult",
+      "interfaces": [],
+      "summary": "Object selection result",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "get_Object",
+          "return_type": "System.Object",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_Type",
+          "return_type": "ISD.CAD.Interface.Selection.ObjectSelectionResult.ObjectType",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_EndReason",
+          "return_type": "ISD.CAD.Interface.Selection.SelectionEndReason",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [
+        {
+          "parameters": [],
+          "summary": "",
+          "remarks": ""
+        }
+      ],
+      "properties": [
+        {
+          "name": "Object",
+          "type": "System.Object",
+          "has_getter": true,
+          "has_setter": true,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": false,
+          "summary": "Selected object",
+          "remarks": "",
+          "value": ""
+        },
+        {
+          "name": "Type",
+          "type": "ISD.CAD.Interface.Selection.ObjectSelectionResult.ObjectType",
+          "has_getter": true,
+          "has_setter": true,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": false,
+          "summary": "Type of selected object",
+          "remarks": "",
+          "value": ""
+        }
+      ],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [
+        "ISD.CAD.Interface.Selection.ObjectSelectionResult.ObjectType",
+        "ISD.CAD.Interface.Selection.SelectionEndReason"
+      ],
+      "is_priority_namespace": true
+    },
+    {
+      "name": "SelectionEndReason",
+      "full_name": "ISD.CAD.Interface.Selection.SelectionEndReason",
+      "namespace": "ISD.CAD.Interface",
+      "kind": "enum",
+      "is_public": true,
+      "is_abstract": false,
+      "is_sealed": true,
+      "base_type": "System.Enum",
+      "interfaces": [
+        "System.IComparable",
+        "System.IFormattable",
+        "System.IConvertible"
+      ],
+      "summary": "Selection end reason",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "format",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            },
+            {
+              "name": "provider",
+              "type": "System.IFormatProvider",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "CompareTo",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "target",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "provider",
+              "type": "System.IFormatProvider",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "HasFlag",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "flag",
+              "type": "System.Enum",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetTypeCode",
+          "return_type": "System.TypeCode",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "format",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [],
+      "properties": [],
+      "events": [],
+      "enum_values": [
+        {
+          "name": "Complete",
+          "value": 0
+        },
+        {
+          "name": "UserEnded",
+          "value": 1
+        },
+        {
+          "name": "UserAbort",
+          "value": 2
+        },
+        {
+          "name": "Unknown",
+          "value": -9999
+        },
+        {
+          "name": "ExternalCancel",
+          "value": -1
+        }
+      ],
+      "referenced_enums": [
+        "System.TypeCode"
+      ],
+      "is_priority_namespace": true
+    },
+    {
+      "name": "ObjectType",
+      "full_name": "ISD.CAD.Interface.Selection.ObjectSelectionResult.ObjectType",
+      "namespace": "ISD.CAD.Interface",
+      "kind": "enum",
+      "is_public": true,
+      "is_abstract": false,
+      "is_sealed": true,
+      "base_type": "System.Enum",
+      "interfaces": [
+        "System.IComparable",
+        "System.IFormattable",
+        "System.IConvertible"
+      ],
+      "summary": "Type of selected object",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "format",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            },
+            {
+              "name": "provider",
+              "type": "System.IFormatProvider",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "CompareTo",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "target",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "provider",
+              "type": "System.IFormatProvider",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "HasFlag",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "flag",
+              "type": "System.Enum",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetTypeCode",
+          "return_type": "System.TypeCode",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "format",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [],
+      "properties": [],
+      "events": [],
+      "enum_values": [
+        {
+          "name": "None",
+          "value": 0
+        },
+        {
+          "name": "Figure",
+          "value": 1
+        },
+        {
+          "name": "Text2D",
+          "value": 2
+        },
+        {
+          "name": "Dimensions2D",
+          "value": 3
+        },
+        {
+          "name": "Edge2D",
+          "value": 5
+        },
+        {
+          "name": "CompositeEdge2D",
+          "value": 6
+        },
+        {
+          "name": "Point2D",
+          "value": 7
+        },
+        {
+          "name": "Part",
+          "value": 301
+        },
+        {
+          "name": "Text3D",
+          "value": 302
+        },
+        {
+          "name": "Dimensions3D",
+          "value": 303
+        },
+        {
+          "name": "Surface",
+          "value": 304
+        },
+        {
+          "name": "Edge3D",
+          "value": 305
+        },
+        {
+          "name": "CompositeEdge3D",
+          "value": 306
+        },
+        {
+          "name": "Point3D",
+          "value": 307
+        },
+        {
+          "name": "WorkingPlane",
+          "value": 308
+        },
+        {
+          "name": "View",
+          "value": 309
+        },
+        {
+          "name": "Figure3D",
+          "value": 310
+        },
+        {
+          "name": "DVI",
+          "value": 400
+        },
+        {
+          "name": "Plugin",
+          "value": 500
+        }
+      ],
+      "referenced_enums": [
+        "System.TypeCode"
+      ],
+      "is_priority_namespace": true
+    }
+  ],
+  "statistics": {
+    "types_total": 32,
+    "classes_total": 20,
+    "interfaces_total": 9,
+    "enums_total": 3,
+    "structs_total": 0,
+    "methods_total": 235,
+    "properties_total": 44,
+    "events_total": 2
+  },
+  "type_load_errors": []
+}

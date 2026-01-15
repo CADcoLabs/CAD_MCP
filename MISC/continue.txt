@@ -1,4 +1,13 @@
 
+
+
+.venv\Scripts\activate
+
+codex --dangerously-bypass-approvals-and-sandbox
+
+
+
+
 ● ✅ Review Complete - Summary
 
   I've completed a comprehensive review and improvement of your research plan. Here's what I've delivered:
@@ -475,6 +484,7 @@ Hi Claude, resuming HiCAD AI Assistant project.
   Ready when you are! 🚀
 
 
+.venv\Scripts\activate
 
 
 

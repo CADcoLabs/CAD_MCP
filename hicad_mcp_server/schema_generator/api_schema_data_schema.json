@@ -1,0 +1,250 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "HiCAD API Schema Data",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "generated_at",
+    "assembly",
+    "namespaces",
+    "classes",
+    "statistics"
+  ],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "generated_at": {"type": "string"},
+    "assembly": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "full_name", "path"],
+      "properties": {
+        "name": {"type": "string"},
+        "full_name": {"type": "string"},
+        "path": {"type": "string"}
+      }
+    },
+    "xml_doc_path": {"type": "string"},
+    "namespaces": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "classes": {
+      "type": "array",
+      "items": {"$ref": "#/definitions/class"}
+    },
+    "statistics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "types_total",
+        "classes_total",
+        "interfaces_total",
+        "enums_total",
+        "structs_total",
+        "methods_total",
+        "properties_total",
+        "events_total"
+      ],
+      "properties": {
+        "types_total": {"type": "integer"},
+        "classes_total": {"type": "integer"},
+        "interfaces_total": {"type": "integer"},
+        "enums_total": {"type": "integer"},
+        "structs_total": {"type": "integer"},
+        "methods_total": {"type": "integer"},
+        "properties_total": {"type": "integer"},
+        "events_total": {"type": "integer"}
+      }
+    },
+    "type_load_errors": {
+      "type": "array",
+      "items": {"type": "string"}
+    }
+  },
+  "definitions": {
+    "class": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "full_name",
+        "namespace",
+        "kind",
+        "is_public",
+        "is_abstract",
+        "is_sealed",
+        "base_type",
+        "interfaces",
+        "methods",
+        "constructors",
+        "properties",
+        "events",
+        "enum_values",
+        "referenced_enums",
+        "is_priority_namespace"
+      ],
+      "properties": {
+        "name": {"type": "string"},
+        "full_name": {"type": "string"},
+        "namespace": {"type": "string"},
+        "kind": {
+          "type": "string",
+          "enum": ["class", "interface", "struct", "enum"]
+        },
+        "is_public": {"type": "boolean"},
+        "is_abstract": {"type": "boolean"},
+        "is_sealed": {"type": "boolean"},
+        "base_type": {"type": "string"},
+        "interfaces": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "summary": {"type": "string"},
+        "remarks": {"type": "string"},
+        "methods": {
+          "type": "array",
+          "items": {"$ref": "#/definitions/method"}
+        },
+        "constructors": {
+          "type": "array",
+          "items": {"$ref": "#/definitions/constructor"}
+        },
+        "properties": {
+          "type": "array",
+          "items": {"$ref": "#/definitions/property"}
+        },
+        "events": {
+          "type": "array",
+          "items": {"$ref": "#/definitions/event"}
+        },
+        "enum_values": {
+          "type": "array",
+          "items": {"$ref": "#/definitions/enum_value"}
+        },
+        "referenced_enums": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "is_priority_namespace": {"type": "boolean"}
+      }
+    },
+    "method": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "return_type",
+        "is_static",
+        "is_generic",
+        "generic_args",
+        "parameters",
+        "summary",
+        "remarks",
+        "returns"
+      ],
+      "properties": {
+        "name": {"type": "string"},
+        "return_type": {"type": "string"},
+        "is_static": {"type": "boolean"},
+        "is_generic": {"type": "boolean"},
+        "generic_args": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "parameters": {
+          "type": "array",
+          "items": {"$ref": "#/definitions/parameter"}
+        },
+        "summary": {"type": "string"},
+        "remarks": {"type": "string"},
+        "returns": {"type": "string"}
+      }
+    },
+    "constructor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["parameters", "summary", "remarks"],
+      "properties": {
+        "parameters": {
+          "type": "array",
+          "items": {"$ref": "#/definitions/parameter"}
+        },
+        "summary": {"type": "string"},
+        "remarks": {"type": "string"}
+      }
+    },
+    "property": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "type",
+        "has_getter",
+        "has_setter",
+        "getter_public",
+        "setter_public",
+        "is_static",
+        "summary",
+        "remarks",
+        "value"
+      ],
+      "properties": {
+        "name": {"type": "string"},
+        "type": {"type": "string"},
+        "has_getter": {"type": "boolean"},
+        "has_setter": {"type": "boolean"},
+        "getter_public": {"type": "boolean"},
+        "setter_public": {"type": "boolean"},
+        "is_static": {"type": "boolean"},
+        "summary": {"type": "string"},
+        "remarks": {"type": "string"},
+        "value": {"type": "string"}
+      }
+    },
+    "event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "handler_type", "summary", "remarks"],
+      "properties": {
+        "name": {"type": "string"},
+        "handler_type": {"type": "string"},
+        "summary": {"type": "string"},
+        "remarks": {"type": "string"}
+      }
+    },
+    "enum_value": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "value"],
+      "properties": {
+        "name": {"type": "string"},
+        "value": {"type": "integer"}
+      }
+    },
+    "parameter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "type",
+        "is_optional",
+        "default",
+        "is_out",
+        "is_ref",
+        "is_params",
+        "doc"
+      ],
+      "properties": {
+        "name": {"type": "string"},
+        "type": {"type": "string"},
+        "is_optional": {"type": "boolean"},
+        "default": {},
+        "is_out": {"type": "boolean"},
+        "is_ref": {"type": "boolean"},
+        "is_params": {"type": "boolean"},
+        "doc": {"type": "string"}
+      }
+    }
+  }
+}

@@ -1,0 +1,261 @@
+{
+  "generated_at": "2026-01-15T15:10:20.503754+00:00",
+  "assemblies": [
+    {
+      "name": "HiCAD.Data.dll",
+      "path": "C:\\HiCAD\\exe\\API\\HiCAD.Data.dll",
+      "schema_path": "rag_data\\api_schemas\\HiCAD.Data.json",
+      "statistics": {
+        "types_total": 277,
+        "classes_total": 142,
+        "interfaces_total": 0,
+        "enums_total": 34,
+        "structs_total": 101,
+        "methods_total": 4066,
+        "properties_total": 462,
+        "events_total": 19
+      }
+    },
+    {
+      "name": "HiCAD.Interface.dll",
+      "path": "C:\\HiCAD\\exe\\API\\HiCAD.Interface.dll",
+      "schema_path": "rag_data\\api_schemas\\HiCAD.Interface.json",
+      "statistics": {
+        "types_total": 91,
+        "classes_total": 13,
+        "interfaces_total": 0,
+        "enums_total": 10,
+        "structs_total": 68,
+        "methods_total": 504,
+        "properties_total": 18,
+        "events_total": 0
+      }
+    },
+    {
+      "name": "ISD.BaseTypes.dll",
+      "path": "C:\\HiCAD\\exe\\API\\ISD.BaseTypes.dll",
+      "schema_path": "rag_data\\api_schemas\\ISD.BaseTypes.json",
+      "statistics": {
+        "types_total": 19,
+        "classes_total": 7,
+        "interfaces_total": 3,
+        "enums_total": 1,
+        "structs_total": 8,
+        "methods_total": 183,
+        "properties_total": 36,
+        "events_total": 1
+      }
+    },
+    {
+      "name": "ISD.CAD.Base.dll",
+      "path": "C:\\HiCAD\\exe\\API\\ISD.CAD.Base.dll",
+      "schema_path": "rag_data\\api_schemas\\ISD.CAD.Base.json",
+      "statistics": {
+        "types_total": 59,
+        "classes_total": 33,
+        "interfaces_total": 6,
+        "enums_total": 20,
+        "structs_total": 0,
+        "methods_total": 690,
+        "properties_total": 102,
+        "events_total": 4
+      }
+    },
+    {
+      "name": "ISD.CAD.Contexts.dll",
+      "path": "C:\\HiCAD\\exe\\API\\ISD.CAD.Contexts.dll",
+      "schema_path": "rag_data\\api_schemas\\ISD.CAD.Contexts.json",
+      "statistics": {
+        "types_total": 22,
+        "classes_total": 12,
+        "interfaces_total": 7,
+        "enums_total": 3,
+        "structs_total": 0,
+        "methods_total": 330,
+        "properties_total": 75,
+        "events_total": 8
+      }
+    },
+    {
+      "name": "ISD.CAD.Creators.dll",
+      "path": "C:\\HiCAD\\exe\\API\\ISD.CAD.Creators.dll",
+      "schema_path": "rag_data\\api_schemas\\ISD.CAD.Creators.json",
+      "statistics": {
+        "types_total": 97,
+        "classes_total": 78,
+        "interfaces_total": 3,
+        "enums_total": 16,
+        "structs_total": 0,
+        "methods_total": 1423,
+        "properties_total": 407,
+        "events_total": 0
+      }
+    },
+    {
+      "name": "ISD.CAD.Data.dll",
+      "path": "C:\\HiCAD\\exe\\API\\ISD.CAD.Data.dll",
+      "schema_path": "rag_data\\api_schemas\\ISD.CAD.Data.json",
+      "statistics": {
+        "types_total": 270,
+        "classes_total": 145,
+        "interfaces_total": 58,
+        "enums_total": 64,
+        "structs_total": 3,
+        "methods_total": 3313,
+        "properties_total": 795,
+        "events_total": 3
+      }
+    },
+    {
+      "name": "ISD.CAD.Interface.dll",
+      "path": "C:\\HiCAD\\exe\\API\\ISD.CAD.Interface.dll",
+      "schema_path": "rag_data\\api_schemas\\ISD.CAD.Interface.json",
+      "statistics": {
+        "types_total": 32,
+        "classes_total": 20,
+        "interfaces_total": 9,
+        "enums_total": 3,
+        "structs_total": 0,
+        "methods_total": 235,
+        "properties_total": 44,
+        "events_total": 2
+      }
+    },
+    {
+      "name": "ISD.CAD.IO.dll",
+      "path": "C:\\HiCAD\\exe\\API\\ISD.CAD.IO.dll",
+      "schema_path": "rag_data\\api_schemas\\ISD.CAD.IO.json",
+      "statistics": {
+        "types_total": 97,
+        "classes_total": 43,
+        "interfaces_total": 3,
+        "enums_total": 41,
+        "structs_total": 10,
+        "methods_total": 1208,
+        "properties_total": 317,
+        "events_total": 0
+      }
+    },
+    {
+      "name": "ISD.CAD.Modifiers.dll",
+      "path": "C:\\HiCAD\\exe\\API\\ISD.CAD.Modifiers.dll",
+      "schema_path": "rag_data\\api_schemas\\ISD.CAD.Modifiers.json",
+      "statistics": {
+        "types_total": 186,
+        "classes_total": 125,
+        "interfaces_total": 3,
+        "enums_total": 58,
+        "structs_total": 0,
+        "methods_total": 2313,
+        "properties_total": 522,
+        "events_total": 6
+      }
+    },
+    {
+      "name": "ISD.CAD.PartSrv.dll",
+      "path": "C:\\HiCAD\\exe\\API\\ISD.CAD.PartSrv.dll",
+      "schema_path": "rag_data\\api_schemas\\ISD.CAD.PartSrv.json",
+      "statistics": {
+        "types_total": 47,
+        "classes_total": 38,
+        "interfaces_total": 7,
+        "enums_total": 2,
+        "structs_total": 0,
+        "methods_total": 371,
+        "properties_total": 52,
+        "events_total": 3
+      }
+    },
+    {
+      "name": "ISD.Core.API.dll",
+      "path": "C:\\HiCAD\\exe\\API\\ISD.Core.API.dll",
+      "schema_path": "rag_data\\api_schemas\\ISD.Core.API.json",
+      "statistics": {
+        "types_total": 72,
+        "classes_total": 55,
+        "interfaces_total": 1,
+        "enums_total": 10,
+        "structs_total": 6,
+        "methods_total": 1107,
+        "properties_total": 142,
+        "events_total": 0
+      }
+    },
+    {
+      "name": "ISD.Math.dll",
+      "path": "C:\\HiCAD\\exe\\API\\ISD.Math.dll",
+      "schema_path": "rag_data\\api_schemas\\ISD.Math.json",
+      "statistics": {
+        "types_total": 56,
+        "classes_total": 45,
+        "interfaces_total": 0,
+        "enums_total": 3,
+        "structs_total": 8,
+        "methods_total": 694,
+        "properties_total": 84,
+        "events_total": 0
+      }
+    },
+    {
+      "name": "ISD.Scripting.dll",
+      "path": "C:\\HiCAD\\exe\\API\\ISD.Scripting.dll",
+      "schema_path": "rag_data\\api_schemas\\ISD.Scripting.json",
+      "statistics": {
+        "types_total": 9,
+        "classes_total": 7,
+        "interfaces_total": 0,
+        "enums_total": 1,
+        "structs_total": 1,
+        "methods_total": 112,
+        "properties_total": 23,
+        "events_total": 0
+      }
+    },
+    {
+      "name": "ISD.Utilities.dll",
+      "path": "C:\\HiCAD\\exe\\API\\ISD.Utilities.dll",
+      "schema_path": "rag_data\\api_schemas\\ISD.Utilities.json",
+      "statistics": {
+        "types_total": 34,
+        "classes_total": 25,
+        "interfaces_total": 6,
+        "enums_total": 0,
+        "structs_total": 3,
+        "methods_total": 258,
+        "properties_total": 18,
+        "events_total": 0
+      }
+    },
+    {
+      "name": "ISD.CAD.Bridge.Helios.dll",
+      "path": "C:\\HiCAD\\exe\\API\\ISD.CAD.Bridge.Helios.dll",
+      "schema_path": "rag_data\\api_schemas\\ISD.CAD.Bridge.Helios.json",
+      "statistics": {
+        "types_total": 5,
+        "classes_total": 5,
+        "interfaces_total": 0,
+        "enums_total": 0,
+        "structs_total": 0,
+        "methods_total": 43,
+        "properties_total": 0,
+        "events_total": 0
+      }
+    },
+    {
+      "name": "Helios.API.dll",
+      "path": "C:\\HiCAD\\exe\\Helios.API.dll",
+      "schema_path": "rag_data\\api_schemas\\Helios.API.json",
+      "statistics": {
+        "types_total": 569,
+        "classes_total": 1,
+        "interfaces_total": 521,
+        "enums_total": 47,
+        "structs_total": 0,
+        "methods_total": 2454,
+        "properties_total": 952,
+        "events_total": 0
+      }
+    }
+  ],
+  "errors": []
+}

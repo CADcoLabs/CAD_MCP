@@ -1,0 +1,2639 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-01-15T15:10:27.387760+00:00",
+  "assembly": {
+    "name": "ISD.Scripting",
+    "full_name": "ISD.Scripting, Version=17.0.0.0, Culture=neutral, PublicKeyToken=bb553eeeaa4136af",
+    "path": "C:\\HiCAD\\exe\\API\\ISD.Scripting.dll"
+  },
+  "xml_doc_path": "C:\\HiCAD\\exe\\API\\ISD.Scripting.xml",
+  "namespaces": [
+    "ISD.Scripting"
+  ],
+  "classes": [
+    {
+      "name": "AssemblyUtil",
+      "full_name": "ISD.Scripting.AssemblyUtil",
+      "namespace": "ISD.Scripting",
+      "kind": "class",
+      "is_public": true,
+      "is_abstract": false,
+      "is_sealed": false,
+      "base_type": "System.Object",
+      "interfaces": [],
+      "summary": "Utilities for resolving assemblies and libraries",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "get_COMObjects",
+          "return_type": "System.Collections.Generic.List<ISD.Scripting.AssemblyUtil.COMObject>",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetAssemblyCodebase",
+          "return_type": "System.String",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "name",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "The name the assembly, e.g. System.Data"
+            }
+          ],
+          "summary": "Find an assembly's codebase by its name",
+          "remarks": "",
+          "returns": "Full path and file name of the assembly, or an empty string if not found."
+        },
+        {
+          "name": "get_GlobalAssemblies",
+          "return_type": "System.Collections.Generic.List<System.Reflection.AssemblyName>",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [
+        {
+          "parameters": [],
+          "summary": "",
+          "remarks": ""
+        }
+      ],
+      "properties": [
+        {
+          "name": "COMObjects",
+          "type": "System.Collections.Generic.List<ISD.Scripting.AssemblyUtil.COMObject>",
+          "has_getter": true,
+          "has_setter": false,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": true,
+          "summary": "Get a list of installed COM type libraries",
+          "remarks": "",
+          "value": ""
+        },
+        {
+          "name": "GlobalAssemblies",
+          "type": "System.Collections.Generic.List<System.Reflection.AssemblyName>",
+          "has_getter": true,
+          "has_setter": false,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": true,
+          "summary": "Get a list of Assemblies installed in the GAC",
+          "remarks": "",
+          "value": ""
+        }
+      ],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": true
+    },
+    {
+      "name": "ContextAttribute",
+      "full_name": "ISD.Scripting.ContextAttribute",
+      "namespace": "ISD.Scripting",
+      "kind": "class",
+      "is_public": true,
+      "is_abstract": false,
+      "is_sealed": false,
+      "base_type": "System.Attribute",
+      "interfaces": [
+        "System.Runtime.InteropServices._Attribute"
+      ],
+      "summary": "Attribute to determine the script context a script is looking for. This attribute should be applied to the main method of the script. The context attribute enables the script compiler to issue an error on the occasion that the underlying application will not provide the needed context, thus making runtime checks inside the script obsolete.",
+      "remarks": "Please note that this is an optional attribute. A script not providing this attribute will have to check manually whether the given context is correct or not.",
+      "methods": [
+        {
+          "name": "ValidContext",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "aContext",
+              "type": "System.Type",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Context to check."
+            }
+          ],
+          "summary": "Checks whether the given context is valid. Throws an exception if not.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_TypeId",
+          "return_type": "System.Object",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Match",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "IsDefaultAttribute",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [
+        {
+          "parameters": [
+            {
+              "name": "aContext",
+              "type": "System.Type",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Valid context type."
+            }
+          ],
+          "summary": "Constructor.",
+          "remarks": ""
+        },
+        {
+          "parameters": [
+            {
+              "name": "firstContext",
+              "type": "System.Type",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "1st valid context type."
+            },
+            {
+              "name": "secondContext",
+              "type": "System.Type",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "2nd valid context type."
+            }
+          ],
+          "summary": "Constructor.",
+          "remarks": ""
+        },
+        {
+          "parameters": [
+            {
+              "name": "firstContext",
+              "type": "System.Type",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "1st valid context type."
+            },
+            {
+              "name": "secondContext",
+              "type": "System.Type",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "2nd valid context type."
+            },
+            {
+              "name": "thirdContext",
+              "type": "System.Type",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "3rd valid context type."
+            }
+          ],
+          "summary": "Constructor.",
+          "remarks": ""
+        }
+      ],
+      "properties": [],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": true
+    },
+    {
+      "name": "ContextPermissions",
+      "full_name": "ISD.Scripting.ContextPermissions",
+      "namespace": "ISD.Scripting",
+      "kind": "enum",
+      "is_public": true,
+      "is_abstract": false,
+      "is_sealed": true,
+      "base_type": "System.Enum",
+      "interfaces": [
+        "System.IComparable",
+        "System.IFormattable",
+        "System.IConvertible"
+      ],
+      "summary": "Scene modification permissions for s",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "format",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            },
+            {
+              "name": "provider",
+              "type": "System.IFormatProvider",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "CompareTo",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "target",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "provider",
+              "type": "System.IFormatProvider",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "HasFlag",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "flag",
+              "type": "System.Enum",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetTypeCode",
+          "return_type": "System.TypeCode",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "format",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [],
+      "properties": [],
+      "events": [],
+      "enum_values": [
+        {
+          "name": "ReadOnly",
+          "value": 0
+        },
+        {
+          "name": "CreateNode",
+          "value": 1
+        },
+        {
+          "name": "ModifyNode",
+          "value": 2
+        },
+        {
+          "name": "DeleteNode",
+          "value": 4
+        },
+        {
+          "name": "DisplaceNode",
+          "value": 8
+        },
+        {
+          "name": "CreateScene",
+          "value": 16
+        },
+        {
+          "name": "CloseScene",
+          "value": 32
+        },
+        {
+          "name": "SwitchScene",
+          "value": 64
+        },
+        {
+          "name": "All",
+          "value": 127
+        }
+      ],
+      "referenced_enums": [
+        "System.TypeCode"
+      ],
+      "is_priority_namespace": true
+    },
+    {
+      "name": "Strings",
+      "full_name": "ISD.Scripting.Strings",
+      "namespace": "ISD.Scripting",
+      "kind": "class",
+      "is_public": true,
+      "is_abstract": false,
+      "is_sealed": false,
+      "base_type": "System.Object",
+      "interfaces": [],
+      "summary": "A strongly-typed resource class, for looking up localized strings, formatting them, etc.",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "get_InternalSyncObject",
+          "return_type": "System.Object",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_ResourceManager",
+          "return_type": "System.Resources.ResourceManager",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_Culture",
+          "return_type": "System.Globalization.CultureInfo",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "set_Culture",
+          "return_type": "System.Void",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "value",
+              "type": "System.Globalization.CultureInfo",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_NoProviderAvailable",
+          "return_type": "System.String",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_WrongContext",
+          "return_type": "System.String",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "NoProviderAvailableFormat",
+          "return_type": "System.String",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "arg0",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "An object (0) to format."
+            }
+          ],
+          "summary": "Formats a localized string similar to 'No provider for '{0}' available.'.",
+          "remarks": "",
+          "returns": "A copy of format string in which the format items have been replaced by the String equivalent of the corresponding instances of Object in arguments."
+        },
+        {
+          "name": "WrongContextFormat",
+          "return_type": "System.String",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "arg0",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "An object (0) to format."
+            },
+            {
+              "name": "arg1",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "An object (1) to format."
+            }
+          ],
+          "summary": "Formats a localized string similar to 'Wrong context for script execution: Expected {0} but found {1}.'.",
+          "remarks": "",
+          "returns": "A copy of format string in which the format items have been replaced by the String equivalent of the corresponding instances of Object in arguments."
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [],
+      "properties": [
+        {
+          "name": "InternalSyncObject",
+          "type": "System.Object",
+          "has_getter": true,
+          "has_setter": false,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": true,
+          "summary": "Thread safe lock object used by this class.",
+          "remarks": "",
+          "value": ""
+        },
+        {
+          "name": "ResourceManager",
+          "type": "System.Resources.ResourceManager",
+          "has_getter": true,
+          "has_setter": false,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": true,
+          "summary": "Returns the cached ResourceManager instance used by this class.",
+          "remarks": "",
+          "value": ""
+        },
+        {
+          "name": "Culture",
+          "type": "System.Globalization.CultureInfo",
+          "has_getter": true,
+          "has_setter": true,
+          "getter_public": true,
+          "setter_public": true,
+          "is_static": true,
+          "summary": "Overrides the current thread's CurrentUICulture property for all resource lookups using this strongly typed resource class.",
+          "remarks": "",
+          "value": ""
+        },
+        {
+          "name": "NoProviderAvailable",
+          "type": "System.String",
+          "has_getter": true,
+          "has_setter": false,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": true,
+          "summary": "Looks up a localized string similar to 'No provider for '{0}' available.'.",
+          "remarks": "",
+          "value": ""
+        },
+        {
+          "name": "WrongContext",
+          "type": "System.String",
+          "has_getter": true,
+          "has_setter": false,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": true,
+          "summary": "Looks up a localized string similar to 'Wrong context for script execution: Expected {0} but found {1}.'.",
+          "remarks": "",
+          "value": ""
+        }
+      ],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": true
+    },
+    {
+      "name": "ScriptBase",
+      "full_name": "ISD.Scripting.ScriptBase",
+      "namespace": "ISD.Scripting",
+      "kind": "class",
+      "is_public": true,
+      "is_abstract": true,
+      "is_sealed": false,
+      "base_type": "System.Object",
+      "interfaces": [],
+      "summary": "Abstract base class for scripts that run inside a script context.",
+      "remarks": "This class isn't (and was never intended to be) thread-safe!",
+      "methods": [
+        {
+          "name": "InitContext",
+          "return_type": "System.Void",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "aContext",
+              "type": "ISD.Scripting.ScriptContext",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Context to use for the script"
+            }
+          ],
+          "summary": "Puts a new active context on the context stack.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "DisposeContext",
+          "return_type": "System.Void",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "Removes the uppermost context from the context stack.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_BaseContext",
+          "return_type": "ISD.Scripting.ScriptContext",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_HasContext",
+          "return_type": "System.Boolean",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_Exit",
+          "return_type": "System.Int32",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "set_Exit",
+          "return_type": "System.Void",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "value",
+              "type": "System.Int32",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [],
+      "properties": [
+        {
+          "name": "BaseContext",
+          "type": "ISD.Scripting.ScriptContext",
+          "has_getter": true,
+          "has_setter": false,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": true,
+          "summary": "Returns the active script context from the context stack.",
+          "remarks": "",
+          "value": ""
+        },
+        {
+          "name": "HasContext",
+          "type": "System.Boolean",
+          "has_getter": true,
+          "has_setter": false,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": true,
+          "summary": "True if a context is available",
+          "remarks": "",
+          "value": ""
+        },
+        {
+          "name": "Exit",
+          "type": "System.Int32",
+          "has_getter": true,
+          "has_setter": true,
+          "getter_public": true,
+          "setter_public": true,
+          "is_static": true,
+          "summary": "Exit code of the script. Defaults to 0 (== executed without errors). This will be set to -1 if something went wrong. The script author may also set the exit code to other values if appropiate.",
+          "remarks": "",
+          "value": ""
+        }
+      ],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": true
+    },
+    {
+      "name": "ScriptCompiler",
+      "full_name": "ISD.Scripting.ScriptCompiler",
+      "namespace": "ISD.Scripting",
+      "kind": "class",
+      "is_public": true,
+      "is_abstract": true,
+      "is_sealed": false,
+      "base_type": "System.Object",
+      "interfaces": [],
+      "summary": "Class to compile .NET-code on the fly and execute it Alternatively, a script is generated automatically to start an external assembly that derived from ScriptBase.",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "GetProvider",
+          "return_type": "System.CodeDom.Compiler.CodeDomProvider",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "language",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Source language name as configured in system.codedom of application configuration file or .NET framework machine configuration (e.g. C#, VisualBasic, JScript, ...)"
+            }
+          ],
+          "summary": "Gets a provider for a programming language.",
+          "remarks": "",
+          "returns": "CodeDomProvider instance"
+        },
+        {
+          "name": "FromFileExtension",
+          "return_type": "System.CodeDom.Compiler.CompilerInfo",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "ext",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "File extension"
+            }
+          ],
+          "summary": "Gets a CompilerInfo for a given file extension",
+          "remarks": "",
+          "returns": "CompilerInfo or null if no provider available"
+        },
+        {
+          "name": "HasProvider",
+          "return_type": "System.Boolean",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "language",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Source language name as configured in system.codedom of application configuration file or .NET framework machine configuration"
+            }
+          ],
+          "summary": "Determines if a CodeDomProvider for the given language is available",
+          "remarks": "",
+          "returns": "true if a CodeDomProvider is available"
+        },
+        {
+          "name": "get_Compilers",
+          "return_type": "System.CodeDom.Compiler.CompilerInfo[]",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_FileExtensions",
+          "return_type": "System.String[]",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_SourceCode",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "set_SourceCode",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "value",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_AssemblyCalls",
+          "return_type": "System.Collections.Generic.List<System.Reflection.MethodInfo>",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_CompilerResults",
+          "return_type": "System.CodeDom.Compiler.CompilerResults",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_ErrorMessage",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "set_ErrorMessage",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "value",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_Silent",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "set_Silent",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "value",
+              "type": "System.Boolean",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "InitCompiler",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "sourcecode",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Script sourcecode"
+            },
+            {
+              "name": "language",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Script language"
+            },
+            {
+              "name": "references",
+              "type": "System.String[]",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Assembly references"
+            },
+            {
+              "name": "debug",
+              "type": "System.Boolean",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Debug mode"
+            }
+          ],
+          "summary": "Initializes the compiler for the given source code and language.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "InitCompiler",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "filename",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Script filename"
+            },
+            {
+              "name": "references",
+              "type": "System.String[]",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Assembly references"
+            },
+            {
+              "name": "debug",
+              "type": "System.Boolean",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Debug mode"
+            },
+            {
+              "name": "executionContext",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Execution context of the script"
+            }
+          ],
+          "summary": "Initializes the compiler for the given script file.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "InitProvider",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "language",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Source language name as configured in system.codedom of application configuration file or .NET framework machine configuration"
+            }
+          ],
+          "summary": "Initialize the CodeDomProvider for the given language",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "InitProviderForFile",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "filename",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "File name"
+            }
+          ],
+          "summary": "Initialize the CodeDomProvider for the given file. The language is determined from the file's extension.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetComment",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "Gets a comment declaration string for the current language. The ScriptCompiler has to be initialized.",
+          "remarks": "",
+          "returns": "Comment"
+        },
+        {
+          "name": "GetNamespaceImport",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "prefix",
+              "type": "System.String&",
+              "is_optional": false,
+              "default": null,
+              "is_out": true,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Import declaration prefix like 'using'"
+            },
+            {
+              "name": "suffix",
+              "type": "System.String&",
+              "is_optional": false,
+              "default": null,
+              "is_out": true,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Import declaration suffix like ';'"
+            }
+          ],
+          "summary": "Gets an import declaration string for the current language. The ScriptCompiler has to be initialized.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Compile",
+          "return_type": "System.CodeDom.Compiler.CompilerResults",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "Compiles the script. The ScriptCompiler has to be initialized and the script's SourceCode has to be available.",
+          "remarks": "",
+          "returns": "The CompilerResults of the compilation"
+        },
+        {
+          "name": "Run",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "Executes a previously compiled script.",
+          "remarks": "",
+          "returns": "true if successfully executed"
+        },
+        {
+          "name": "RunScript",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "script",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "String containing the script sourcecode."
+            },
+            {
+              "name": "additionalReferences",
+              "type": "System.String[]",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Additional references to be compiled into the script."
+            },
+            {
+              "name": "type",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Source language name as configured in system.codedom of application configuration file or .NET framework machine configuration (e.g. C#)."
+            },
+            {
+              "name": "debug",
+              "type": "System.Boolean",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Whether script debugging should be enabled."
+            }
+          ],
+          "summary": "Run the given script.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "RunScriptFile",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "filename",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Filename including full path if needed"
+            },
+            {
+              "name": "additionalReferences",
+              "type": "System.String[]",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Additional references to be compiled into the script"
+            },
+            {
+              "name": "debug",
+              "type": "System.Boolean",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Whether script debugging should be enabled."
+            },
+            {
+              "name": "executionContext",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Context the script will be executed in."
+            }
+          ],
+          "summary": "Run the script stored in the given file",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "RunAssembly",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "assemblyName",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Assembly file"
+            },
+            {
+              "name": "mainClass",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Public main class derived from"
+            },
+            {
+              "name": "debug",
+              "type": "System.Boolean",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Whether script debugging should be enabled."
+            }
+          ],
+          "summary": "Run the given assembly",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "CreateScriptInstanceFromFile",
+          "return_type": "System.Object",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "filename",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "Creates an instance of a script class in a source file",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [
+        {
+          "parameters": [],
+          "summary": "Constructor.",
+          "remarks": ""
+        }
+      ],
+      "properties": [
+        {
+          "name": "Compilers",
+          "type": "System.CodeDom.Compiler.CompilerInfo[]",
+          "has_getter": true,
+          "has_setter": false,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": true,
+          "summary": "Array of available CodeDomProviders",
+          "remarks": "",
+          "value": ""
+        },
+        {
+          "name": "FileExtensions",
+          "type": "System.String[]",
+          "has_getter": true,
+          "has_setter": false,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": true,
+          "summary": "Array of compilable file extensions",
+          "remarks": "",
+          "value": ""
+        },
+        {
+          "name": "SourceCode",
+          "type": "System.String",
+          "has_getter": true,
+          "has_setter": true,
+          "getter_public": true,
+          "setter_public": true,
+          "is_static": false,
+          "summary": "The source code for this ScriptCompiler instance",
+          "remarks": "",
+          "value": ""
+        },
+        {
+          "name": "AssemblyCalls",
+          "type": "System.Collections.Generic.List<System.Reflection.MethodInfo>",
+          "has_getter": true,
+          "has_setter": false,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": false,
+          "summary": "List of method infos for direct calls into assemblies",
+          "remarks": "",
+          "value": ""
+        },
+        {
+          "name": "CompilerResults",
+          "type": "System.CodeDom.Compiler.CompilerResults",
+          "has_getter": true,
+          "has_setter": false,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": false,
+          "summary": "The compiler results",
+          "remarks": "",
+          "value": ""
+        },
+        {
+          "name": "ErrorMessage",
+          "type": "System.String",
+          "has_getter": true,
+          "has_setter": true,
+          "getter_public": true,
+          "setter_public": true,
+          "is_static": false,
+          "summary": "Error message resulted from the last execution",
+          "remarks": "",
+          "value": ""
+        },
+        {
+          "name": "Silent",
+          "type": "System.Boolean",
+          "has_getter": true,
+          "has_setter": true,
+          "getter_public": true,
+          "setter_public": true,
+          "is_static": false,
+          "summary": "True if the compiler should not display any error messages",
+          "remarks": "",
+          "value": ""
+        }
+      ],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": true
+    },
+    {
+      "name": "ScriptContext",
+      "full_name": "ISD.Scripting.ScriptContext",
+      "namespace": "ISD.Scripting",
+      "kind": "class",
+      "is_public": true,
+      "is_abstract": true,
+      "is_sealed": false,
+      "base_type": "System.MarshalByRefObject",
+      "interfaces": [],
+      "summary": "Abstract base class for a context a script is running in.",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "get_Version",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_ContextVersion",
+          "return_type": "System.Version",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_Application",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_ReadOnly",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_Permissions",
+          "return_type": "ISD.Scripting.ContextPermissions",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_Marshaller",
+          "return_type": "ISD.Utilities.ThreadMarshaller",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "HasPermission",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "permission",
+              "type": "ISD.Scripting.ContextPermissions",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "Returns true if the specified permission is granted in the context",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "CheckPermission",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "permission",
+              "type": "ISD.Scripting.ContextPermissions",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "Checks the specified permissions and throws an exception if not granted",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetLifetimeService",
+          "return_type": "System.Object",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "InitializeLifetimeService",
+          "return_type": "System.Object",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "CreateObjRef",
+          "return_type": "System.Runtime.Remoting.ObjRef",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "requestedType",
+              "type": "System.Type",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [
+        {
+          "parameters": [
+            {
+              "name": "version",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Application's product version string"
+            },
+            {
+              "name": "application",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Application that runs the script."
+            },
+            {
+              "name": "contextVersion",
+              "type": "System.Version",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Requested context version"
+            }
+          ],
+          "summary": "Constructor. The context should be created by a factory residing in the main application.",
+          "remarks": ""
+        }
+      ],
+      "properties": [
+        {
+          "name": "Version",
+          "type": "System.String",
+          "has_getter": true,
+          "has_setter": false,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": false,
+          "summary": "Returns the application's product version string",
+          "remarks": "",
+          "value": ""
+        },
+        {
+          "name": "ContextVersion",
+          "type": "System.Version",
+          "has_getter": true,
+          "has_setter": true,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": false,
+          "summary": "Requested context version",
+          "remarks": "",
+          "value": ""
+        },
+        {
+          "name": "Application",
+          "type": "System.String",
+          "has_getter": true,
+          "has_setter": false,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": false,
+          "summary": "Returns the name of the application that runs the script.",
+          "remarks": "",
+          "value": ""
+        },
+        {
+          "name": "ReadOnly",
+          "type": "System.Boolean",
+          "has_getter": true,
+          "has_setter": false,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": false,
+          "summary": "Returns whether the context only allows read-only operations.",
+          "remarks": "",
+          "value": ""
+        },
+        {
+          "name": "Permissions",
+          "type": "ISD.Scripting.ContextPermissions",
+          "has_getter": true,
+          "has_setter": false,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": false,
+          "summary": "Scene modification permissions",
+          "remarks": "",
+          "value": ""
+        },
+        {
+          "name": "Marshaller",
+          "type": "ISD.Utilities.ThreadMarshaller",
+          "has_getter": true,
+          "has_setter": false,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": true,
+          "summary": "The thread marshaller",
+          "remarks": "",
+          "value": ""
+        }
+      ],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [
+        "ISD.Scripting.ContextPermissions"
+      ],
+      "is_priority_namespace": true
+    },
+    {
+      "name": "WrongContextException",
+      "full_name": "ISD.Scripting.WrongContextException",
+      "namespace": "ISD.Scripting",
+      "kind": "class",
+      "is_public": true,
+      "is_abstract": false,
+      "is_sealed": false,
+      "base_type": "System.Exception",
+      "interfaces": [
+        "System.Runtime.Serialization.ISerializable",
+        "System.Runtime.InteropServices._Exception"
+      ],
+      "summary": "Exception that is thrown if the user tries to run a script in the wrong execution context.",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "get_Data",
+          "return_type": "System.Collections.IDictionary",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetBaseException",
+          "return_type": "System.Exception",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_InnerException",
+          "return_type": "System.Exception",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_TargetSite",
+          "return_type": "System.Reflection.MethodBase",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_StackTrace",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_HelpLink",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "set_HelpLink",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "value",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_Source",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "set_Source",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "value",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_HResult",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_Message",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetObjectData",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "info",
+              "type": "System.Runtime.Serialization.SerializationInfo",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            },
+            {
+              "name": "context",
+              "type": "System.Runtime.Serialization.StreamingContext",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [
+        {
+          "parameters": [
+            {
+              "name": "message",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Exception message"
+            }
+          ],
+          "summary": "Constructor.",
+          "remarks": ""
+        },
+        {
+          "parameters": [
+            {
+              "name": "expectedContext",
+              "type": "System.Type",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Context that was expected."
+            },
+            {
+              "name": "foundContext",
+              "type": "System.Type",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Context actually found."
+            }
+          ],
+          "summary": "Constructor.",
+          "remarks": ""
+        }
+      ],
+      "properties": [],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": true
+    },
+    {
+      "name": "COMObject",
+      "full_name": "ISD.Scripting.AssemblyUtil.COMObject",
+      "namespace": "ISD.Scripting",
+      "kind": "struct",
+      "is_public": true,
+      "is_abstract": false,
+      "is_sealed": true,
+      "base_type": "System.ValueType",
+      "interfaces": [],
+      "summary": "Struct holding information about a COM type library",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [
+        {
+          "parameters": [
+            {
+              "name": "name",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            },
+            {
+              "name": "version",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            },
+            {
+              "name": "library",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "Constructor",
+          "remarks": ""
+        }
+      ],
+      "properties": [],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": true
+    }
+  ],
+  "statistics": {
+    "types_total": 9,
+    "classes_total": 7,
+    "interfaces_total": 0,
+    "enums_total": 1,
+    "structs_total": 1,
+    "methods_total": 112,
+    "properties_total": 23,
+    "events_total": 0
+  },
+  "type_load_errors": []
+}

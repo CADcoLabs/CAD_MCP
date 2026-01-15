@@ -1,0 +1,5985 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-01-15T15:10:27.438651+00:00",
+  "assembly": {
+    "name": "ISD.Utilities",
+    "full_name": "ISD.Utilities, Version=0.0.0.0, Culture=neutral, PublicKeyToken=bb553eeeaa4136af",
+    "path": "C:\\HiCAD\\exe\\API\\ISD.Utilities.dll"
+  },
+  "xml_doc_path": "C:\\HiCAD\\exe\\API\\ISD.Utilities.xml",
+  "namespaces": [
+    "ISD.Utilities",
+    "ISD.Utilities.Helper",
+    "ISD.Utilities.Serialization",
+    "ISD.Utilities.Text"
+  ],
+  "classes": [
+    {
+      "name": "Condition",
+      "full_name": "ISD.Utilities.Condition",
+      "namespace": "ISD.Utilities",
+      "kind": "class",
+      "is_public": true,
+      "is_abstract": false,
+      "is_sealed": true,
+      "base_type": "System.Object",
+      "interfaces": [],
+      "summary": "Design By Contract Checks.",
+      "remarks": "Notes regarding the usage of the Condition class: Predefined symbols are used to active some or all features of the class: DBC_CHECK_INVARIANT - Check invariants - implies checking preconditions and postconditions DBC_CHECK_POSTCONDITION - Check postconditions - implies checking preconditions DBC_CHECK_PRECONDITION - Check preconditions only, e.g., in Release build Normally, each .NET-Project should define DBC_CHECK_INVARIANT inside its project properties Usage note 1: Preconditions are NOT meant to be used to test whether a method's parameters are correct. Such tests are best implemented using if-statements and should be present in debug AND release builds. Instead, preconditions will check whether the called object is in state that allows a valid call of the respective method. Therefore, the following would be right void WriteData( DataObject d ) { if ( d == null ) throw new InvalidArgumentException(); Condition.Require( this.IsReadyToWrite() ); Condition.Require( writer != null ); // writer ist eine Membervariable unseres Objekts writer->write( d ); } but this would be wrong: void WriteData( DataObject d ) { Condition.Require( d == null ); Condition.Require( this.IsReadyToWrite() ); Condition.Require( writer != null ); writer->write( d ); } Furthermore, please take notice that the Condition class will react to any contract violation by throwing an exception. There is no functionality to provide debug or trace output instead. This behavior is fully intentional (and should not be altered!), because any kind of output might block automated tests and applications. Usage note 2: There are certain rules that should be adhered to when Design by Contract is used with inheritance. 1. An overriding method may [only] weaken the precondition. This means that the overriding precondition should be logically \"or-ed\" with the overridden precondition. 2. An overriding method may [only] strengthen the postcondition. This means that the overriding postcondition should be logically \"and-ed\" with the overridden postcondition. 3. A derived class invariant should be logically \"and-ed\" with its base class invariant.",
+      "methods": [
+        {
+          "name": "Require",
+          "return_type": "System.Void",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "assertion",
+              "type": "System.Boolean",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Condition to test"
+            },
+            {
+              "name": "message",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Exception message if test fails"
+            }
+          ],
+          "summary": "Precondition.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Require",
+          "return_type": "System.Void",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "assertion",
+              "type": "System.Boolean",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Condition to test"
+            },
+            {
+              "name": "message",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Exception message if test fails"
+            },
+            {
+              "name": "inner",
+              "type": "System.Exception",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "User-specified exception that occured"
+            }
+          ],
+          "summary": "Precondition.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Require",
+          "return_type": "System.Void",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "assertion",
+              "type": "System.Boolean",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Condition to test"
+            }
+          ],
+          "summary": "Precondition.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Ensure",
+          "return_type": "System.Void",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "assertion",
+              "type": "System.Boolean",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Condition to test"
+            },
+            {
+              "name": "message",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Exception message if test fails"
+            }
+          ],
+          "summary": "Postcondition.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Ensure",
+          "return_type": "System.Void",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "assertion",
+              "type": "System.Boolean",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Condition to test"
+            },
+            {
+              "name": "message",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Exception message if test fails"
+            },
+            {
+              "name": "inner",
+              "type": "System.Exception",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "User-specified exception that occured"
+            }
+          ],
+          "summary": "Postcondition.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Ensure",
+          "return_type": "System.Void",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "assertion",
+              "type": "System.Boolean",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Condition to test"
+            }
+          ],
+          "summary": "Postcondition.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Invariant",
+          "return_type": "System.Void",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "assertion",
+              "type": "System.Boolean",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Condition to test"
+            },
+            {
+              "name": "message",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Exception message if test fails"
+            }
+          ],
+          "summary": "Invariant test.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Invariant",
+          "return_type": "System.Void",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "assertion",
+              "type": "System.Boolean",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Condition to test"
+            },
+            {
+              "name": "message",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Exception message if test fails"
+            },
+            {
+              "name": "inner",
+              "type": "System.Exception",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "User-specified exception that occured"
+            }
+          ],
+          "summary": "Invariant test.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Invariant",
+          "return_type": "System.Void",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "assertion",
+              "type": "System.Boolean",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Condition to test"
+            }
+          ],
+          "summary": "Invariant test.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [],
+      "properties": [],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": false
+    },
+    {
+      "name": "PreconditionException",
+      "full_name": "ISD.Utilities.PreconditionException",
+      "namespace": "ISD.Utilities",
+      "kind": "class",
+      "is_public": true,
+      "is_abstract": false,
+      "is_sealed": false,
+      "base_type": "System.Exception",
+      "interfaces": [
+        "System.Runtime.Serialization.ISerializable",
+        "System.Runtime.InteropServices._Exception"
+      ],
+      "summary": "Exception that is thrown on encountering an unfulfilled precondition",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "get_Data",
+          "return_type": "System.Collections.IDictionary",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetBaseException",
+          "return_type": "System.Exception",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_InnerException",
+          "return_type": "System.Exception",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_TargetSite",
+          "return_type": "System.Reflection.MethodBase",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_StackTrace",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_HelpLink",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "set_HelpLink",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "value",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_Source",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "set_Source",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "value",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_HResult",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_Message",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetObjectData",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "info",
+              "type": "System.Runtime.Serialization.SerializationInfo",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            },
+            {
+              "name": "context",
+              "type": "System.Runtime.Serialization.StreamingContext",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [
+        {
+          "parameters": [],
+          "summary": "Constructor.",
+          "remarks": ""
+        },
+        {
+          "parameters": [
+            {
+              "name": "message",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Exception message."
+            }
+          ],
+          "summary": "Constructor.",
+          "remarks": ""
+        },
+        {
+          "parameters": [
+            {
+              "name": "message",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Exception message."
+            },
+            {
+              "name": "inner",
+              "type": "System.Exception",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Inner exception."
+            }
+          ],
+          "summary": "Constructor.",
+          "remarks": ""
+        }
+      ],
+      "properties": [],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": false
+    },
+    {
+      "name": "PostconditionException",
+      "full_name": "ISD.Utilities.PostconditionException",
+      "namespace": "ISD.Utilities",
+      "kind": "class",
+      "is_public": true,
+      "is_abstract": false,
+      "is_sealed": false,
+      "base_type": "System.Exception",
+      "interfaces": [
+        "System.Runtime.Serialization.ISerializable",
+        "System.Runtime.InteropServices._Exception"
+      ],
+      "summary": "Exception that is thrown on encountering an unfulfilled postcondition",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "get_Data",
+          "return_type": "System.Collections.IDictionary",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetBaseException",
+          "return_type": "System.Exception",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_InnerException",
+          "return_type": "System.Exception",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_TargetSite",
+          "return_type": "System.Reflection.MethodBase",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_StackTrace",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_HelpLink",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "set_HelpLink",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "value",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_Source",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "set_Source",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "value",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_HResult",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_Message",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetObjectData",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "info",
+              "type": "System.Runtime.Serialization.SerializationInfo",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            },
+            {
+              "name": "context",
+              "type": "System.Runtime.Serialization.StreamingContext",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [
+        {
+          "parameters": [],
+          "summary": "Constructor.",
+          "remarks": ""
+        },
+        {
+          "parameters": [
+            {
+              "name": "message",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Exception message."
+            }
+          ],
+          "summary": "Constructor.",
+          "remarks": ""
+        },
+        {
+          "parameters": [
+            {
+              "name": "message",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Exception message."
+            },
+            {
+              "name": "inner",
+              "type": "System.Exception",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Inner exception."
+            }
+          ],
+          "summary": "Constructor.",
+          "remarks": ""
+        }
+      ],
+      "properties": [],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": false
+    },
+    {
+      "name": "InvariantException",
+      "full_name": "ISD.Utilities.InvariantException",
+      "namespace": "ISD.Utilities",
+      "kind": "class",
+      "is_public": true,
+      "is_abstract": false,
+      "is_sealed": false,
+      "base_type": "System.Exception",
+      "interfaces": [
+        "System.Runtime.Serialization.ISerializable",
+        "System.Runtime.InteropServices._Exception"
+      ],
+      "summary": "Exception that is thrown on encountering a violated invariant",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "get_Data",
+          "return_type": "System.Collections.IDictionary",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetBaseException",
+          "return_type": "System.Exception",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_InnerException",
+          "return_type": "System.Exception",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_TargetSite",
+          "return_type": "System.Reflection.MethodBase",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_StackTrace",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_HelpLink",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "set_HelpLink",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "value",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_Source",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "set_Source",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "value",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_HResult",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_Message",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetObjectData",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "info",
+              "type": "System.Runtime.Serialization.SerializationInfo",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            },
+            {
+              "name": "context",
+              "type": "System.Runtime.Serialization.StreamingContext",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [
+        {
+          "parameters": [],
+          "summary": "Constructor.",
+          "remarks": ""
+        },
+        {
+          "parameters": [
+            {
+              "name": "message",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Exception message."
+            }
+          ],
+          "summary": "Constructor.",
+          "remarks": ""
+        },
+        {
+          "parameters": [
+            {
+              "name": "message",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Exception message."
+            },
+            {
+              "name": "inner",
+              "type": "System.Exception",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Inner exception."
+            }
+          ],
+          "summary": "Constructor.",
+          "remarks": ""
+        }
+      ],
+      "properties": [],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": false
+    },
+    {
+      "name": "GenericHolder`1",
+      "full_name": "ISD.Utilities.GenericHolder`1",
+      "namespace": "ISD.Utilities",
+      "kind": "class",
+      "is_public": true,
+      "is_abstract": true,
+      "is_sealed": true,
+      "base_type": "System.Object",
+      "interfaces": [],
+      "summary": "A holder storing singleton objects that share a common base type or interface which is given as a generic parameter.",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "Add",
+          "return_type": "System.Void",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "aKey",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Key to identify the type."
+            },
+            {
+              "name": "anInstance",
+              "type": "T",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "The instance."
+            }
+          ],
+          "summary": "Adds a new instance that will be stored in the holder.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetInstance",
+          "return_type": "T",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "aKey",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Key denoting the type to be created."
+            }
+          ],
+          "summary": "Returns the instance of the type denoted by the aKey parameter.",
+          "remarks": "",
+          "returns": "Stored instance."
+        },
+        {
+          "name": "HasKey",
+          "return_type": "System.Boolean",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "aKey",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Key to search for."
+            }
+          ],
+          "summary": "Returns whether the holder contains an entry with the given key.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [],
+      "properties": [],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": false
+    },
+    {
+      "name": "IAssignable`1",
+      "full_name": "ISD.Utilities.IAssignable`1",
+      "namespace": "ISD.Utilities",
+      "kind": "interface",
+      "is_public": true,
+      "is_abstract": true,
+      "is_sealed": false,
+      "base_type": "",
+      "interfaces": [],
+      "summary": "Interface class for the assignment of data to arbitrary classes.",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "Assign",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "data",
+              "type": "Type",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "data"
+            }
+          ],
+          "summary": "Assignment of data to the inherited class.",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [],
+      "properties": [],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": false
+    },
+    {
+      "name": "IndexedPropertyChangedEventArgs",
+      "full_name": "ISD.Utilities.IndexedPropertyChangedEventArgs",
+      "namespace": "ISD.Utilities",
+      "kind": "class",
+      "is_public": true,
+      "is_abstract": false,
+      "is_sealed": false,
+      "base_type": "System.ComponentModel.PropertyChangedEventArgs",
+      "interfaces": [],
+      "summary": "PropertyChanged EventArgs for indexed properties. Contain an index array denoting the entry in the dimension that has changed.",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "get_Indices",
+          "return_type": "System.Collections.Generic.ICollection<System.Int32>",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "set_Indices",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "value",
+              "type": "System.Collections.Generic.ICollection<System.Int32>",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_PropertyName",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [
+        {
+          "parameters": [
+            {
+              "name": "propertyName",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Name of the property."
+            },
+            {
+              "name": "indices",
+              "type": "System.Collections.Generic.ICollection<System.Int32>",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "The indices."
+            }
+          ],
+          "summary": "Initializes a new instance of the class.",
+          "remarks": ""
+        }
+      ],
+      "properties": [
+        {
+          "name": "Indices",
+          "type": "System.Collections.Generic.ICollection<System.Int32>",
+          "has_getter": true,
+          "has_setter": true,
+          "getter_public": true,
+          "setter_public": true,
+          "is_static": false,
+          "summary": "Gets or sets the indices.",
+          "remarks": "",
+          "value": "The indices."
+        }
+      ],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": false
+    },
+    {
+      "name": "IndexerChangedEventArgs",
+      "full_name": "ISD.Utilities.IndexerChangedEventArgs",
+      "namespace": "ISD.Utilities",
+      "kind": "class",
+      "is_public": true,
+      "is_abstract": false,
+      "is_sealed": false,
+      "base_type": "System.ComponentModel.PropertyChangedEventArgs",
+      "interfaces": [],
+      "summary": "Wrapping PropertyChangedEventArgs to automatically provide the correct indexer name.",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "get_PropertyName",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_Index",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [
+        {
+          "parameters": [
+            {
+              "name": "index",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Instance of the indexer key."
+            }
+          ],
+          "summary": "Create a new instance of this Event Argument by passing the indexer as String to the base class. This might result in undefined behavior, If the indexer is not convertable to String.",
+          "remarks": ""
+        }
+      ],
+      "properties": [
+        {
+          "name": "PropertyName",
+          "type": "System.String",
+          "has_getter": true,
+          "has_setter": false,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": false,
+          "summary": "Gets the indexer in a format understandable by the .net framework.",
+          "remarks": "",
+          "value": ""
+        },
+        {
+          "name": "Index",
+          "type": "System.String",
+          "has_getter": true,
+          "has_setter": false,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": false,
+          "summary": "Gets access to real type of the used indexer.",
+          "remarks": "",
+          "value": ""
+        }
+      ],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": false
+    },
+    {
+      "name": "IValidateObject",
+      "full_name": "ISD.Utilities.IValidateObject",
+      "namespace": "ISD.Utilities",
+      "kind": "interface",
+      "is_public": true,
+      "is_abstract": true,
+      "is_sealed": false,
+      "base_type": "",
+      "interfaces": [],
+      "summary": "A validator interface, which could be implemented if you wish to validate an object.",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "Validate",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "The object that should be validated Description in case of error"
+            },
+            {
+              "name": "message",
+              "type": "System.String&",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": true,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "Validate an object with the description in case of error.",
+          "remarks": "",
+          "returns": "Validation successful?"
+        }
+      ],
+      "constructors": [],
+      "properties": [],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": false
+    },
+    {
+      "name": "IValueHandle",
+      "full_name": "ISD.Utilities.IValueHandle",
+      "namespace": "ISD.Utilities",
+      "kind": "interface",
+      "is_public": true,
+      "is_abstract": true,
+      "is_sealed": false,
+      "base_type": "",
+      "interfaces": [
+        "System.ComponentModel.INotifyPropertyChanged"
+      ],
+      "summary": "The interface describes a handle which encapsulates values. The value itself are get and set by the Value property. If the data has changed a PropertyChanged should be notify, that something happend. You can ask the value handle if it could be changed at an instant of time.",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "get_Value",
+          "return_type": "System.Object",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "set_Value",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "value",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_IsValueMutable",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetValueType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "Get the type of the value.",
+          "remarks": "",
+          "returns": "Typ des Wertes"
+        }
+      ],
+      "constructors": [],
+      "properties": [
+        {
+          "name": "Value",
+          "type": "System.Object",
+          "has_getter": true,
+          "has_setter": true,
+          "getter_public": true,
+          "setter_public": true,
+          "is_static": false,
+          "summary": "Value that should be handled",
+          "remarks": "",
+          "value": ""
+        },
+        {
+          "name": "IsValueMutable",
+          "type": "System.Boolean",
+          "has_getter": true,
+          "has_setter": false,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": false,
+          "summary": "Is the value mutable at an instance of time?",
+          "remarks": "",
+          "value": ""
+        }
+      ],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": false
+    },
+    {
+      "name": "GenericFactory`1",
+      "full_name": "ISD.Utilities.GenericFactory`1",
+      "namespace": "ISD.Utilities",
+      "kind": "class",
+      "is_public": true,
+      "is_abstract": true,
+      "is_sealed": true,
+      "base_type": "System.Object",
+      "interfaces": [],
+      "summary": "A generic factory for dynamic object creation. Each generic factory is a static class and can be used throughout the whole application.",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "get_UseThreadMarshalling",
+          "return_type": "System.Boolean",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "set_UseThreadMarshalling",
+          "return_type": "System.Void",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "value",
+              "type": "System.Boolean",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Add",
+          "return_type": "System.Void",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "aKey",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Key to identify the type."
+            },
+            {
+              "name": "aType",
+              "type": "System.Type",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Type information."
+            }
+          ],
+          "summary": "Add a new type to be constructed by the factory",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Seal",
+          "return_type": "System.Void",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "Seal the factory. All further calls of \"Add\" will throw an exception.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Create",
+          "return_type": "T",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "aKey",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Key denoting the type to be created."
+            }
+          ],
+          "summary": "Create an instance of the type denoted by the aKey parameter.",
+          "remarks": "",
+          "returns": "Created type instance."
+        },
+        {
+          "name": "Create",
+          "return_type": "T",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "key",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Key denoting the type to be created."
+            },
+            {
+              "name": "bindings",
+              "type": "System.Reflection.BindingFlags",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Binding options"
+            },
+            {
+              "name": "args",
+              "type": "System.Object[]",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": true,
+              "doc": "Constructor arguments"
+            }
+          ],
+          "summary": "Create an instance of the type denoted by the aKey parameter.",
+          "remarks": "",
+          "returns": "Created type instance."
+        },
+        {
+          "name": "HasKey",
+          "return_type": "System.Boolean",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "aKey",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Key to search for."
+            }
+          ],
+          "summary": "Returns whether the factory contains an entry with the given key.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "key",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "Returns the stored type denoted by the key parameter, or null if none exist.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [],
+      "properties": [
+        {
+          "name": "UseThreadMarshalling",
+          "type": "System.Boolean",
+          "has_getter": true,
+          "has_setter": true,
+          "getter_public": true,
+          "setter_public": true,
+          "is_static": true,
+          "summary": "True if object creation calls should run on the main thread",
+          "remarks": "",
+          "value": ""
+        }
+      ],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [
+        "System.Reflection.BindingFlags"
+      ],
+      "is_priority_namespace": false
+    },
+    {
+      "name": "NamedGuid",
+      "full_name": "ISD.Utilities.NamedGuid",
+      "namespace": "ISD.Utilities",
+      "kind": "class",
+      "is_public": true,
+      "is_abstract": false,
+      "is_sealed": false,
+      "base_type": "System.Object",
+      "interfaces": [],
+      "summary": "Name-based version 5 UUID generator",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "Create",
+          "return_type": "System.Guid",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "nameSpace",
+              "type": "System.Guid",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Namespace"
+            },
+            {
+              "name": "name",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "The name (within that namespace)."
+            }
+          ],
+          "summary": "Creates a name-based version 5 UUID (SHA1 hashing) using the algorithm from RFC 4122 \u00a74.3.",
+          "remarks": "",
+          "returns": "A UUID derived from the namespace and name."
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [
+        {
+          "parameters": [],
+          "summary": "",
+          "remarks": ""
+        }
+      ],
+      "properties": [],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": false
+    },
+    {
+      "name": "SerializablePair`2",
+      "full_name": "ISD.Utilities.SerializablePair`2",
+      "namespace": "ISD.Utilities",
+      "kind": "struct",
+      "is_public": true,
+      "is_abstract": false,
+      "is_sealed": true,
+      "base_type": "System.ValueType",
+      "interfaces": [],
+      "summary": "Struct similar to std::pair<> in C++.",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "get_First",
+          "return_type": "T",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "set_First",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "value",
+              "type": "T",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_Second",
+          "return_type": "U",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "set_Second",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "value",
+              "type": "U",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "Returns the fully qualified type name of this instance.",
+          "remarks": "",
+          "returns": "A containing a fully qualified type name."
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [
+        {
+          "parameters": [
+            {
+              "name": "first",
+              "type": "T",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "First value."
+            },
+            {
+              "name": "second",
+              "type": "U",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Second value."
+            }
+          ],
+          "summary": "Initializes a new instance of the struct.",
+          "remarks": ""
+        }
+      ],
+      "properties": [
+        {
+          "name": "First",
+          "type": "T",
+          "has_getter": true,
+          "has_setter": true,
+          "getter_public": true,
+          "setter_public": true,
+          "is_static": false,
+          "summary": "Gets the Value in the Key/Value Pair",
+          "remarks": "",
+          "value": ""
+        },
+        {
+          "name": "Second",
+          "type": "U",
+          "has_getter": true,
+          "has_setter": true,
+          "getter_public": true,
+          "setter_public": true,
+          "is_static": false,
+          "summary": "Gets the Key in the Key/Value pair",
+          "remarks": "",
+          "value": ""
+        }
+      ],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": false
+    },
+    {
+      "name": "ThreadMarshaller",
+      "full_name": "ISD.Utilities.ThreadMarshaller",
+      "namespace": "ISD.Utilities",
+      "kind": "class",
+      "is_public": true,
+      "is_abstract": false,
+      "is_sealed": false,
+      "base_type": "System.Object",
+      "interfaces": [],
+      "summary": "Thread marshaller",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "get_InvokeRequired",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_CurrentNativeThreadId",
+          "return_type": "System.Int32",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "InvokeDelegate",
+          "return_type": "System.Object",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "method",
+              "type": "System.Delegate",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            },
+            {
+              "name": "args",
+              "type": "System.Object[]",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Invoke",
+          "return_type": "System.Object",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "instance",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Object instance"
+            },
+            {
+              "name": "method",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Method name to invoke"
+            },
+            {
+              "name": "args",
+              "type": "System.Object[]",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Method arguments"
+            }
+          ],
+          "summary": "Invoke an instance method on the main thread",
+          "remarks": "",
+          "returns": "Method result"
+        },
+        {
+          "name": "InvokeAsync",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "instance",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Object instance"
+            },
+            {
+              "name": "method",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Method name to invoke"
+            },
+            {
+              "name": "args",
+              "type": "System.Object[]",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Method arguments"
+            }
+          ],
+          "summary": "Invoke an instance method asynchronously on the main thread",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "SetProperty",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "instance",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Object instance"
+            },
+            {
+              "name": "propname",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Property name"
+            },
+            {
+              "name": "newval",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Value to set"
+            }
+          ],
+          "summary": "Sets a property's value on the main thread",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetProperty",
+          "return_type": "System.Object",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "instance",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Object instance"
+            },
+            {
+              "name": "propname",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Property name"
+            }
+          ],
+          "summary": "Gets a property's value on the main thread",
+          "remarks": "",
+          "returns": "Property value"
+        },
+        {
+          "name": "SetIndexer",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "instance",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Object instance"
+            },
+            {
+              "name": "index",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Index"
+            },
+            {
+              "name": "newval",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Value to set"
+            }
+          ],
+          "summary": "Sets the default indexer's value on the main thread",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetIndexer",
+          "return_type": "System.Object",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "instance",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Object instance"
+            },
+            {
+              "name": "index",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Index"
+            }
+          ],
+          "summary": "Gets the default indexer's value on the main thread",
+          "remarks": "",
+          "returns": "Indexer value"
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [
+        {
+          "parameters": [],
+          "summary": "Constructor. Must be called on the thread where methods should be invoked.",
+          "remarks": ""
+        }
+      ],
+      "properties": [
+        {
+          "name": "InvokeRequired",
+          "type": "System.Boolean",
+          "has_getter": true,
+          "has_setter": false,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": false,
+          "summary": "True if called from a thread where marshalling is required",
+          "remarks": "",
+          "value": ""
+        },
+        {
+          "name": "CurrentNativeThreadId",
+          "type": "System.Int32",
+          "has_getter": true,
+          "has_setter": false,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": true,
+          "summary": "Returns the Operating System Id of the current thread",
+          "remarks": "",
+          "value": ""
+        }
+      ],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": false
+    },
+    {
+      "name": "ITuple",
+      "full_name": "ISD.Utilities.ITuple",
+      "namespace": "ISD.Utilities",
+      "kind": "interface",
+      "is_public": true,
+      "is_abstract": true,
+      "is_sealed": false,
+      "base_type": "",
+      "interfaces": [],
+      "summary": "Interface for tuple structs",
+      "remarks": "",
+      "methods": [],
+      "constructors": [],
+      "properties": [],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": false
+    },
+    {
+      "name": "Tuple`2",
+      "full_name": "ISD.Utilities.Tuple`2",
+      "namespace": "ISD.Utilities",
+      "kind": "struct",
+      "is_public": true,
+      "is_abstract": false,
+      "is_sealed": true,
+      "base_type": "System.ValueType",
+      "interfaces": [
+        "System.IEquatable<ISD.Utilities.Tuple<T1, T2>>",
+        "ISD.Utilities.ITuple"
+      ],
+      "summary": "A tuple encapsulating two data elements",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "op_Implicit",
+          "return_type": "System.Tuple<T1, T2>",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "tuple",
+              "type": "ISD.Utilities.Tuple<T1, T2>",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "op_Implicit",
+          "return_type": "ISD.Utilities.Tuple<T1, T2>",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "tuple",
+              "type": "System.Tuple<T1, T2>",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_First",
+          "return_type": "T1",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_Second",
+          "return_type": "T2",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "other",
+              "type": "ISD.Utilities.Tuple<T1, T2>",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Object to compare to."
+            }
+          ],
+          "summary": "Compares the current to the given object.",
+          "remarks": "",
+          "returns": "true, if equal. Otherwise false."
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [
+        {
+          "parameters": [
+            {
+              "name": "aFirstElement",
+              "type": "T1",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "A first element."
+            },
+            {
+              "name": "aSecondElement",
+              "type": "T2",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "A second element."
+            }
+          ],
+          "summary": "Initializes a new instance of the struct.",
+          "remarks": ""
+        }
+      ],
+      "properties": [
+        {
+          "name": "First",
+          "type": "T1",
+          "has_getter": true,
+          "has_setter": false,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": false,
+          "summary": "Gets the first element.",
+          "remarks": "",
+          "value": "The first element."
+        },
+        {
+          "name": "Second",
+          "type": "T2",
+          "has_getter": true,
+          "has_setter": false,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": false,
+          "summary": "Gets the second element.",
+          "remarks": "",
+          "value": "The second element."
+        }
+      ],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": false
+    },
+    {
+      "name": "Tuple`3",
+      "full_name": "ISD.Utilities.Tuple`3",
+      "namespace": "ISD.Utilities",
+      "kind": "struct",
+      "is_public": true,
+      "is_abstract": false,
+      "is_sealed": true,
+      "base_type": "System.ValueType",
+      "interfaces": [
+        "System.IEquatable<ISD.Utilities.Tuple<T1, T2, T3>>",
+        "ISD.Utilities.ITuple"
+      ],
+      "summary": "A tuple encapsulating three data elements.",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "op_Implicit",
+          "return_type": "System.Tuple<T1, T2, T3>",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "tuple",
+              "type": "ISD.Utilities.Tuple<T1, T2, T3>",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "op_Implicit",
+          "return_type": "ISD.Utilities.Tuple<T1, T2, T3>",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "tuple",
+              "type": "System.Tuple<T1, T2, T3>",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_First",
+          "return_type": "T1",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_Second",
+          "return_type": "T2",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_Third",
+          "return_type": "T3",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "other",
+              "type": "ISD.Utilities.Tuple<T1, T2, T3>",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Object to compare to."
+            }
+          ],
+          "summary": "Compares the current to the given object.",
+          "remarks": "",
+          "returns": "true, if equal. Otherwise false."
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [
+        {
+          "parameters": [
+            {
+              "name": "aFirstElement",
+              "type": "T1",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "A first element."
+            },
+            {
+              "name": "aSecondElement",
+              "type": "T2",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "A second element."
+            },
+            {
+              "name": "aThirdElement",
+              "type": "T3",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "A third element."
+            }
+          ],
+          "summary": "Initializes a new instance of the struct.",
+          "remarks": ""
+        }
+      ],
+      "properties": [
+        {
+          "name": "First",
+          "type": "T1",
+          "has_getter": true,
+          "has_setter": false,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": false,
+          "summary": "Gets the first element.",
+          "remarks": "",
+          "value": "The first element."
+        },
+        {
+          "name": "Second",
+          "type": "T2",
+          "has_getter": true,
+          "has_setter": false,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": false,
+          "summary": "Gets the second element.",
+          "remarks": "",
+          "value": "The second element."
+        },
+        {
+          "name": "Third",
+          "type": "T3",
+          "has_getter": true,
+          "has_setter": false,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": false,
+          "summary": "Gets the third element.",
+          "remarks": "",
+          "value": "The third element."
+        }
+      ],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": false
+    },
+    {
+      "name": "InvariantConvert",
+      "full_name": "ISD.Utilities.InvariantConvert",
+      "namespace": "ISD.Utilities",
+      "kind": "class",
+      "is_public": true,
+      "is_abstract": true,
+      "is_sealed": true,
+      "base_type": "System.Object",
+      "interfaces": [],
+      "summary": "TypeConverter Contains Culture independent (invariant) conversion of types to an from string.",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "value",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Value we'd like to convert."
+            }
+          ],
+          "summary": "ToString will convert any type to its invariant String representation using .Net internal Converter Architecture.",
+          "remarks": "",
+          "returns": "String representation of value."
+        },
+        {
+          "name": "FromString",
+          "return_type": "System.Object",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "value",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "String representation of the value."
+            },
+            {
+              "name": "type",
+              "type": "System.Type",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Type of the conversion target."
+            }
+          ],
+          "summary": "FromString will convert any type from its invariant String representation using .Net internal Converter Architecture.",
+          "remarks": "",
+          "returns": "An instance of the conversion target type."
+        },
+        {
+          "name": "SingleFromString",
+          "return_type": "System.Single",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "value",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "String representation of single value."
+            }
+          ],
+          "summary": "Convenience Function for parsing frequently required type Single.",
+          "remarks": "",
+          "returns": "Instance of single matching given value."
+        },
+        {
+          "name": "DoubleFromString",
+          "return_type": "System.Double",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "value",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "String representation of double value."
+            }
+          ],
+          "summary": "Convenience Function for parsing frequently required type Double.",
+          "remarks": "",
+          "returns": "Instance of double matching given value."
+        },
+        {
+          "name": "IntFromString",
+          "return_type": "System.Int32",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "value",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "String representation of integer value."
+            }
+          ],
+          "summary": "Convenience Function for parsing frequently required type integer.",
+          "remarks": "",
+          "returns": "Instance of integer matching given value."
+        },
+        {
+          "name": "BoolFromString",
+          "return_type": "System.Boolean",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "value",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "String representation of boolean value."
+            }
+          ],
+          "summary": "Convenience Function for parsing frequently required type boolean.",
+          "remarks": "",
+          "returns": "Instance of boolean matching given value."
+        },
+        {
+          "name": "CanConvertToSingle",
+          "return_type": "System.Boolean",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "value",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "String representation of a single precision number."
+            }
+          ],
+          "summary": "Convenience Function for testing convertability of string representation to single precision number.",
+          "remarks": "",
+          "returns": "True, if the string can be converted to a single precision number, else false."
+        },
+        {
+          "name": "CanConvertToDouble",
+          "return_type": "System.Boolean",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "value",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "String representation of a double precision number."
+            }
+          ],
+          "summary": "Convenience Function for testing convertability of string representation to double.",
+          "remarks": "",
+          "returns": "True, if the string can be converted to a double precision number, else false."
+        },
+        {
+          "name": "CanConvertToInteger",
+          "return_type": "System.Boolean",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "value",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "String representation of an integer."
+            }
+          ],
+          "summary": "Convenience Function for testing convertability of string representation of integer.",
+          "remarks": "",
+          "returns": "True, if the string can be converted to an integer, else false."
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [],
+      "properties": [],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": false
+    },
+    {
+      "name": "WeakReference`1",
+      "full_name": "ISD.Utilities.WeakReference`1",
+      "namespace": "ISD.Utilities",
+      "kind": "class",
+      "is_public": true,
+      "is_abstract": false,
+      "is_sealed": false,
+      "base_type": "System.Object",
+      "interfaces": [],
+      "summary": "Class that encapsulates and types a",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "get_Target",
+          "return_type": "T",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "set_Target",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "value",
+              "type": "T",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_IsAlive",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [
+        {
+          "parameters": [
+            {
+              "name": "value",
+              "type": "T",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Contained value, can be null."
+            }
+          ],
+          "summary": "Construct a typed WeakReference.",
+          "remarks": ""
+        }
+      ],
+      "properties": [
+        {
+          "name": "Target",
+          "type": "T",
+          "has_getter": true,
+          "has_setter": true,
+          "getter_public": true,
+          "setter_public": true,
+          "is_static": false,
+          "summary": "Gets or sets the typed object (the target) referenced by the current WeakReference object.",
+          "remarks": "",
+          "value": ""
+        },
+        {
+          "name": "IsAlive",
+          "type": "System.Boolean",
+          "has_getter": true,
+          "has_setter": false,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": false,
+          "summary": "Gets an indication whether the object referenced by the current WeakReference object has been garbage collected.",
+          "remarks": "",
+          "value": ""
+        }
+      ],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": false
+    },
+    {
+      "name": "Win32",
+      "full_name": "ISD.Utilities.Win32",
+      "namespace": "ISD.Utilities",
+      "kind": "class",
+      "is_public": true,
+      "is_abstract": true,
+      "is_sealed": true,
+      "base_type": "System.Object",
+      "interfaces": [],
+      "summary": "Encapsulation of commonly used win32 functions and constants.",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "SetForegroundWindow",
+          "return_type": "System.Boolean",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "hWnd",
+              "type": "System.Int32",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Handle of the window to put into foreground."
+            }
+          ],
+          "summary": "Sets the foreground window to the given window.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "SendNotifyMessage",
+          "return_type": "System.Boolean",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "hWnd",
+              "type": "System.Int32",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            },
+            {
+              "name": "command",
+              "type": "System.Int32",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            },
+            {
+              "name": "type",
+              "type": "System.Int32",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            },
+            {
+              "name": "flags",
+              "type": "System.Int32",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "Send a message to the given window.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [],
+      "properties": [],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": false
+    },
+    {
+      "name": "XmlSerializableDictionary`2",
+      "full_name": "ISD.Utilities.XmlSerializableDictionary`2",
+      "namespace": "ISD.Utilities",
+      "kind": "class",
+      "is_public": true,
+      "is_abstract": false,
+      "is_sealed": false,
+      "base_type": "System.Collections.Generic.Dictionary<TKey, TValue>",
+      "interfaces": [
+        "System.Collections.Generic.IDictionary<TKey, TValue>",
+        "System.Collections.Generic.ICollection<System.Collections.Generic.KeyValuePair<TKey, TValue>>",
+        "System.Collections.Generic.IEnumerable<System.Collections.Generic.KeyValuePair<TKey, TValue>>",
+        "System.Collections.IEnumerable",
+        "System.Collections.IDictionary",
+        "System.Collections.ICollection",
+        "System.Collections.Generic.IReadOnlyDictionary<TKey, TValue>",
+        "System.Collections.Generic.IReadOnlyCollection<System.Collections.Generic.KeyValuePair<TKey, TValue>>",
+        "System.Runtime.Serialization.ISerializable",
+        "System.Runtime.Serialization.IDeserializationCallback",
+        "System.Xml.Serialization.IXmlSerializable"
+      ],
+      "summary": "Generic XmlSerializable Dictionary",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "GetSchema",
+          "return_type": "System.Xml.Schema.XmlSchema",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ReadXml",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "reader",
+              "type": "System.Xml.XmlReader",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "WriteXml",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "writer",
+              "type": "System.Xml.XmlWriter",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_Comparer",
+          "return_type": "System.Collections.Generic.IEqualityComparer<TKey>",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_Count",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_Keys",
+          "return_type": "System.Collections.Generic.Dictionary<TKey, TValue>",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_Values",
+          "return_type": "System.Collections.Generic.Dictionary<TKey, TValue>",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_Item",
+          "return_type": "TValue",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "key",
+              "type": "TKey",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "set_Item",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "key",
+              "type": "TKey",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            },
+            {
+              "name": "value",
+              "type": "TValue",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Add",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "key",
+              "type": "TKey",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            },
+            {
+              "name": "value",
+              "type": "TValue",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Clear",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ContainsKey",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "key",
+              "type": "TKey",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ContainsValue",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "value",
+              "type": "TValue",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetEnumerator",
+          "return_type": "System.Collections.Generic.Dictionary<TKey, TValue>",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetObjectData",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "info",
+              "type": "System.Runtime.Serialization.SerializationInfo",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            },
+            {
+              "name": "context",
+              "type": "System.Runtime.Serialization.StreamingContext",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "OnDeserialization",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "sender",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Remove",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "key",
+              "type": "TKey",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "TryGetValue",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "key",
+              "type": "TKey",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            },
+            {
+              "name": "value",
+              "type": "TValue&",
+              "is_optional": false,
+              "default": null,
+              "is_out": true,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [
+        {
+          "parameters": [],
+          "summary": "Constructor",
+          "remarks": ""
+        },
+        {
+          "parameters": [
+            {
+              "name": "dictionary",
+              "type": "System.Collections.Generic.IDictionary<TKey, TValue>",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "Copy constructor for standard dictionaries",
+          "remarks": ""
+        }
+      ],
+      "properties": [],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": false
+    },
+    {
+      "name": "XmlSerializers",
+      "full_name": "ISD.Utilities.XmlSerializers",
+      "namespace": "ISD.Utilities",
+      "kind": "class",
+      "is_public": true,
+      "is_abstract": false,
+      "is_sealed": false,
+      "base_type": "System.Object",
+      "interfaces": [],
+      "summary": "XmlSerializer management",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "EnsureCreateNewSerializer",
+          "return_type": "System.Xml.Serialization.XmlSerializer",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "type",
+              "type": "System.Type",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "The type the serializer shall operate on"
+            }
+          ],
+          "summary": "Returns an exception-free for the given type",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [
+        {
+          "parameters": [],
+          "summary": "",
+          "remarks": ""
+        }
+      ],
+      "properties": [],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": false
+    },
+    {
+      "name": "Hashing",
+      "full_name": "ISD.Utilities.Text.Hashing",
+      "namespace": "ISD.Utilities.Text",
+      "kind": "class",
+      "is_public": true,
+      "is_abstract": true,
+      "is_sealed": true,
+      "base_type": "System.Object",
+      "interfaces": [],
+      "summary": "...",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "ComputeAscii",
+          "return_type": "System.String",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "key",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "string to calculate hashkey from."
+            }
+          ],
+          "summary": "Calculates a hashkey from the given input string. There is (of course) no reverse transformation.",
+          "remarks": "",
+          "returns": "hashkey calculated from given string."
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [],
+      "properties": [],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": false
+    },
+    {
+      "name": "IReader",
+      "full_name": "ISD.Utilities.Serialization.IReader",
+      "namespace": "ISD.Utilities.Serialization",
+      "kind": "interface",
+      "is_public": true,
+      "is_abstract": true,
+      "is_sealed": false,
+      "base_type": "",
+      "interfaces": [],
+      "summary": "Interface for reading.",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "Read",
+          "return_type": "System.Object",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "Reads an object.",
+          "remarks": "",
+          "returns": "object that was read"
+        }
+      ],
+      "constructors": [],
+      "properties": [],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": false
+    },
+    {
+      "name": "IWriter",
+      "full_name": "ISD.Utilities.Serialization.IWriter",
+      "namespace": "ISD.Utilities.Serialization",
+      "kind": "interface",
+      "is_public": true,
+      "is_abstract": true,
+      "is_sealed": false,
+      "base_type": "",
+      "interfaces": [],
+      "summary": "Interface for writing.",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "Write",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "the object that should be written"
+            }
+          ],
+          "summary": "Write an object.",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [],
+      "properties": [],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": false
+    },
+    {
+      "name": "XmlElementReadScope",
+      "full_name": "ISD.Utilities.Serialization.XmlElementReadScope",
+      "namespace": "ISD.Utilities.Serialization",
+      "kind": "class",
+      "is_public": true,
+      "is_abstract": false,
+      "is_sealed": false,
+      "base_type": "System.Object",
+      "interfaces": [
+        "System.IDisposable"
+      ],
+      "summary": "Preperation for reading the xml element and finishing the reading of that element. This class should be used inside a using directive: using( var preRead = new ElementReadScope( \"nodename\", reader ) ) { string version = preRead.Version; doReading(); }",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "get_Version",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetAttributeValue",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "aAttributeName",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Name of the Attribute"
+            }
+          ],
+          "summary": "Get an attributevalue of an attribute this Element. If there is no attribute with the passed attributeName, a null reference is returned.",
+          "remarks": "",
+          "returns": "Value of the Attribute"
+        },
+        {
+          "name": "Dispose",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "End of the using directive causes reading of the endelement if the element is encapsulated.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [
+        {
+          "parameters": [
+            {
+              "name": "aElementName",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "element to be introduced"
+            },
+            {
+              "name": "aReader",
+              "type": "System.Xml.XmlReader",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "reader used for deserializing"
+            }
+          ],
+          "summary": "Introduce the readingscope and read the version of the element.",
+          "remarks": ""
+        }
+      ],
+      "properties": [
+        {
+          "name": "Version",
+          "type": "System.String",
+          "has_getter": true,
+          "has_setter": false,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": false,
+          "summary": "Property to get the version of the element. The version is 1.0 if the element has no attribute.",
+          "remarks": "",
+          "value": ""
+        }
+      ],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": false
+    },
+    {
+      "name": "XmlElementWriteScope",
+      "full_name": "ISD.Utilities.Serialization.XmlElementWriteScope",
+      "namespace": "ISD.Utilities.Serialization",
+      "kind": "class",
+      "is_public": true,
+      "is_abstract": false,
+      "is_sealed": false,
+      "base_type": "System.Object",
+      "interfaces": [
+        "System.IDisposable"
+      ],
+      "summary": "Preperation for writing the xml element and finishing the writing of that element. This class should be used inside a using directive: using( var preWrite = new ElementWriteScope( \"nodename\", writer, \"1.0\" ) ) { doOtherWriting(); }",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "Dispose",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "End of the using directive causes reading of the endelement if the element is encapsulated.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [
+        {
+          "parameters": [
+            {
+              "name": "aElementName",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "element to be introduced"
+            },
+            {
+              "name": "aWriter",
+              "type": "System.Xml.XmlWriter",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "writer used for serializing"
+            },
+            {
+              "name": "aVersion",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Version"
+            }
+          ],
+          "summary": "Introduce the writingscope and write the version of the element.",
+          "remarks": ""
+        }
+      ],
+      "properties": [],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": false
+    },
+    {
+      "name": "DictionaryXmlReader`2",
+      "full_name": "ISD.Utilities.Serialization.DictionaryXmlReader`2",
+      "namespace": "ISD.Utilities.Serialization",
+      "kind": "class",
+      "is_public": true,
+      "is_abstract": false,
+      "is_sealed": false,
+      "base_type": "System.Object",
+      "interfaces": [
+        "ISD.Utilities.Serialization.IReader"
+      ],
+      "summary": "Reader to read a Dictionary from xml.",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "Read",
+          "return_type": "System.Object",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "Read a Holenorm from xml.",
+          "remarks": "",
+          "returns": "Holenorm"
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [
+        {
+          "parameters": [
+            {
+              "name": "xmlreader",
+              "type": "System.Xml.XmlReader",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "XmlReader continues reading with reader."
+            }
+          ],
+          "summary": "Constructor of XmlSerializableDictionaryReader",
+          "remarks": ""
+        }
+      ],
+      "properties": [],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": false
+    },
+    {
+      "name": "DictionaryXmlWriter`2",
+      "full_name": "ISD.Utilities.Serialization.DictionaryXmlWriter`2",
+      "namespace": "ISD.Utilities.Serialization",
+      "kind": "class",
+      "is_public": true,
+      "is_abstract": false,
+      "is_sealed": false,
+      "base_type": "System.Object",
+      "interfaces": [
+        "ISD.Utilities.Serialization.IWriter"
+      ],
+      "summary": "Writer to write a Dictionary in xml.",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "Write",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "itemToWrite",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Object that should be written."
+            }
+          ],
+          "summary": "Serialize the object (XmlSerializableDictionary) as xml.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [
+        {
+          "parameters": [
+            {
+              "name": "xmlwriter",
+              "type": "System.Xml.XmlWriter",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "writer for xml serialization"
+            }
+          ],
+          "summary": "Construct a XmlSerializableDictionaryWriter with a XmlWriter.",
+          "remarks": ""
+        }
+      ],
+      "properties": [],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": false
+    },
+    {
+      "name": "WeakEventProxyBase",
+      "full_name": "ISD.Utilities.Helper.WeakEventProxyBase",
+      "namespace": "ISD.Utilities.Helper",
+      "kind": "class",
+      "is_public": true,
+      "is_abstract": false,
+      "is_sealed": false,
+      "base_type": "System.Object",
+      "interfaces": [],
+      "summary": "Wraps the target callback and references the target objekt only as a weak reference.",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [],
+      "properties": [],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": false
+    },
+    {
+      "name": "WeakEventProxy1`1",
+      "full_name": "ISD.Utilities.Helper.WeakEventProxy1`1",
+      "namespace": "ISD.Utilities.Helper",
+      "kind": "class",
+      "is_public": true,
+      "is_abstract": false,
+      "is_sealed": false,
+      "base_type": "ISD.Utilities.Helper.WeakEventProxyBase",
+      "interfaces": [],
+      "summary": "A WeakEventProxy where the callee has one function argument.",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "OnEvent",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "arguments",
+              "type": "T",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "AS usual, the eventargs."
+            }
+          ],
+          "summary": "Connect this method to an event of the same signature and wait for it to happen.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetOnEventAction",
+          "return_type": "System.Action<T>",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "Get the OnEvent-Function as Action (convenience CLR/C++)",
+          "remarks": "",
+          "returns": "OnEvent-Function as Action"
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [
+        {
+          "parameters": [
+            {
+              "name": "callee",
+              "type": "System.Action<T>",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Will be called if the OnEvent method is invoked."
+            }
+          ],
+          "summary": "Provide the target callback on the target object.",
+          "remarks": ""
+        }
+      ],
+      "properties": [],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": false
+    },
+    {
+      "name": "WeakEventProxy2`2",
+      "full_name": "ISD.Utilities.Helper.WeakEventProxy2`2",
+      "namespace": "ISD.Utilities.Helper",
+      "kind": "class",
+      "is_public": true,
+      "is_abstract": false,
+      "is_sealed": false,
+      "base_type": "ISD.Utilities.Helper.WeakEventProxyBase",
+      "interfaces": [],
+      "summary": "A WeakEventProxy where the callee has two function arguments.",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "OnEvent",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "sender",
+              "type": "S",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "As usual, the caller."
+            },
+            {
+              "name": "arguments",
+              "type": "T",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "AS usual, the eventargs."
+            }
+          ],
+          "summary": "Connect this method to an event of the same signature and wait for it to happen.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetOnEventAction",
+          "return_type": "System.Action<S, T>",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "Get the OnEvent-Function as Action (convenience CLR/C++)",
+          "remarks": "",
+          "returns": "OnEvent-Function as Action"
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [
+        {
+          "parameters": [
+            {
+              "name": "callee",
+              "type": "System.Action<S, T>",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Will be called if the OnEvent method is invoked."
+            }
+          ],
+          "summary": "Provide the target callback on the target object.",
+          "remarks": ""
+        }
+      ],
+      "properties": [],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": false
+    },
+    {
+      "name": "WeakEventProxy`1",
+      "full_name": "ISD.Utilities.Helper.WeakEventProxy`1",
+      "namespace": "ISD.Utilities.Helper",
+      "kind": "class",
+      "is_public": true,
+      "is_abstract": false,
+      "is_sealed": false,
+      "base_type": "ISD.Utilities.Helper.WeakEventProxy2<System.Object, T>",
+      "interfaces": [],
+      "summary": "Default WeakEventProxy. This is the .net default Eventhandler.",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "OnEvent",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "sender",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            },
+            {
+              "name": "arguments",
+              "type": "T",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetOnEventAction",
+          "return_type": "System.Action<System.Object, T>",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [
+        {
+          "parameters": [
+            {
+              "name": "callee",
+              "type": "System.Action<System.Object, T>",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "Construct WeakEventProxy with .net Eventhandler",
+          "remarks": ""
+        }
+      ],
+      "properties": [],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": false
+    },
+    {
+      "name": "XmlNodeHelper",
+      "full_name": "ISD.Utilities.Helper.XmlNodeHelper",
+      "namespace": "ISD.Utilities.Helper",
+      "kind": "class",
+      "is_public": true,
+      "is_abstract": false,
+      "is_sealed": false,
+      "base_type": "System.Object",
+      "interfaces": [],
+      "summary": "XmlNodeHelper",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "GetText",
+          "return_type": "System.String",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "xmlNode",
+              "type": "System.Xml.XmlNode",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            },
+            {
+              "name": "attrName",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            },
+            {
+              "name": "defaultString",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "GetInnerText",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetInt",
+          "return_type": "System.Int32",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "xmlNode",
+              "type": "System.Xml.XmlNode",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            },
+            {
+              "name": "attrName",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            },
+            {
+              "name": "defaultValue",
+              "type": "System.Int32",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "GetInnerInt",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetDouble",
+          "return_type": "System.Double",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "xmlNode",
+              "type": "System.Xml.XmlNode",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            },
+            {
+              "name": "attrName",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            },
+            {
+              "name": "defaultValue",
+              "type": "System.Double",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "GetInnerDouble",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [
+        {
+          "parameters": [],
+          "summary": "",
+          "remarks": ""
+        }
+      ],
+      "properties": [],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": false
+    }
+  ],
+  "statistics": {
+    "types_total": 34,
+    "classes_total": 25,
+    "interfaces_total": 6,
+    "enums_total": 0,
+    "structs_total": 3,
+    "methods_total": 258,
+    "properties_total": 18,
+    "events_total": 0
+  },
+  "type_load_errors": []
+}

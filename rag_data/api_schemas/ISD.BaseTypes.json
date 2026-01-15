@@ -1,0 +1,4255 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-01-15T15:10:23.704406+00:00",
+  "assembly": {
+    "name": "ISD.BaseTypes",
+    "full_name": "ISD.BaseTypes, Version=17.0.0.0, Culture=neutral, PublicKeyToken=bb553eeeaa4136af",
+    "path": "C:\\HiCAD\\exe\\API\\ISD.BaseTypes.dll"
+  },
+  "xml_doc_path": "C:\\HiCAD\\exe\\API\\ISD.BaseTypes.xml",
+  "namespaces": [
+    "ISD.BaseTypes",
+    "ISD.BaseTypes.Serialization"
+  ],
+  "classes": [
+    {
+      "name": "Angle",
+      "full_name": "ISD.BaseTypes.Angle",
+      "namespace": "ISD.BaseTypes",
+      "kind": "struct",
+      "is_public": true,
+      "is_abstract": false,
+      "is_sealed": true,
+      "base_type": "System.ValueType",
+      "interfaces": [
+        "ISD.BaseTypes.IValidableNumber",
+        "ISD.BaseTypes.IValidable"
+      ],
+      "summary": "Struct representing a angular value. Reading an invalid angle value causes an InvalidValueException.",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "op_Implicit",
+          "return_type": "ISD.BaseTypes.Angle",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "aValue",
+              "type": "System.Double",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "op_Implicit",
+          "return_type": "System.Double",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "aValue",
+              "type": "ISD.BaseTypes.Angle",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_Degrees",
+          "return_type": "System.Double",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "set_Degrees",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "value",
+              "type": "System.Double",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_Radiants",
+          "return_type": "System.Double",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "set_Radiants",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "value",
+              "type": "System.Double",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_Valid",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "FromRadian",
+          "return_type": "ISD.BaseTypes.Angle",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "rad",
+              "type": "System.Double",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Radiant"
+            }
+          ],
+          "summary": "Constructs an angle from its radian value",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "Override of object.ToString.",
+          "remarks": "",
+          "returns": "String representation of value"
+        },
+        {
+          "name": "FromDouble",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "value",
+              "type": "System.Double",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "The value."
+            }
+          ],
+          "summary": "Fills the value from the given double value.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [
+        {
+          "parameters": [
+            {
+              "name": "value",
+              "type": "System.Double",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "double value representing the angle in degrees"
+            }
+          ],
+          "summary": "Constructor.",
+          "remarks": ""
+        }
+      ],
+      "properties": [
+        {
+          "name": "Degrees",
+          "type": "System.Double",
+          "has_getter": true,
+          "has_setter": true,
+          "getter_public": true,
+          "setter_public": true,
+          "is_static": false,
+          "summary": "Property providing access to the stored value. Read access checks the validity of the stored value before returning anything.",
+          "remarks": "",
+          "value": ""
+        },
+        {
+          "name": "Radiants",
+          "type": "System.Double",
+          "has_getter": true,
+          "has_setter": true,
+          "getter_public": true,
+          "setter_public": true,
+          "is_static": false,
+          "summary": "Property providing access to the stored value. Read access checks the validity of the stored value before returning anything. Additionally, the value returned is converted from degrees to radians.",
+          "remarks": "",
+          "value": ""
+        },
+        {
+          "name": "Valid",
+          "type": "System.Boolean",
+          "has_getter": true,
+          "has_setter": false,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": false,
+          "summary": "Checks whether the stored value is valid or not. Implementation of IValidable. This method also updates the value to a valid measure m with 0.0 <= m < 360.0. Is false if angle is NaN or Inf, true otherwise. Please note that it is not possible to assign invalid values to the struct as long as the given double value is not NaN or Inf. IsValid will internally adjust the angle value to restrict it to [0..360) degrees.",
+          "remarks": "",
+          "value": ""
+        }
+      ],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": false
+    },
+    {
+      "name": "OrientedAngle",
+      "full_name": "ISD.BaseTypes.OrientedAngle",
+      "namespace": "ISD.BaseTypes",
+      "kind": "struct",
+      "is_public": true,
+      "is_abstract": false,
+      "is_sealed": true,
+      "base_type": "System.ValueType",
+      "interfaces": [
+        "ISD.BaseTypes.IValidableNumber",
+        "ISD.BaseTypes.IValidable"
+      ],
+      "summary": "Struct representing a angular value. Values can be negative. Reading an invalid angle value causes an InvalidValueException.",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "op_Implicit",
+          "return_type": "ISD.BaseTypes.OrientedAngle",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "aValue",
+              "type": "System.Double",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "op_Implicit",
+          "return_type": "System.Double",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "aValue",
+              "type": "ISD.BaseTypes.OrientedAngle",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_Degrees",
+          "return_type": "System.Double",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "set_Degrees",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "value",
+              "type": "System.Double",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_Radiants",
+          "return_type": "System.Double",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "set_Radiants",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "value",
+              "type": "System.Double",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_Valid",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "FromRadian",
+          "return_type": "ISD.BaseTypes.OrientedAngle",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "rad",
+              "type": "System.Double",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Radiant"
+            }
+          ],
+          "summary": "Constructs an angle from its radian value",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "Override of object.ToString.",
+          "remarks": "",
+          "returns": "String representation of value"
+        },
+        {
+          "name": "FromDouble",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "value",
+              "type": "System.Double",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "The value."
+            }
+          ],
+          "summary": "Fills the value from the given double value.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [
+        {
+          "parameters": [
+            {
+              "name": "value",
+              "type": "System.Double",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "double value representing the angle in degrees"
+            }
+          ],
+          "summary": "Constructor.",
+          "remarks": ""
+        }
+      ],
+      "properties": [
+        {
+          "name": "Degrees",
+          "type": "System.Double",
+          "has_getter": true,
+          "has_setter": true,
+          "getter_public": true,
+          "setter_public": true,
+          "is_static": false,
+          "summary": "Property providing access to the stored value. Read access checks the validity of the stored value before returning anything.",
+          "remarks": "",
+          "value": ""
+        },
+        {
+          "name": "Radiants",
+          "type": "System.Double",
+          "has_getter": true,
+          "has_setter": true,
+          "getter_public": true,
+          "setter_public": true,
+          "is_static": false,
+          "summary": "Property providing access to the stored value. Read access checks the validity of the stored value before returning anything. Additionally, the value returned is converted from degrees to radians.",
+          "remarks": "",
+          "value": ""
+        },
+        {
+          "name": "Valid",
+          "type": "System.Boolean",
+          "has_getter": true,
+          "has_setter": false,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": false,
+          "summary": "False if the angle value is NaN or Inf, true otherwise. This method also updates the value to a valid measure m with -360.0 < m < 360.0.",
+          "remarks": "",
+          "value": ""
+        }
+      ],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": false
+    },
+    {
+      "name": "OrientedExtent",
+      "full_name": "ISD.BaseTypes.OrientedExtent",
+      "namespace": "ISD.BaseTypes",
+      "kind": "struct",
+      "is_public": true,
+      "is_abstract": false,
+      "is_sealed": true,
+      "base_type": "System.ValueType",
+      "interfaces": [
+        "ISD.BaseTypes.IValidableNumber",
+        "ISD.BaseTypes.IValidable"
+      ],
+      "summary": "Struct representing an oriented extent. Only values not equal to 0 are accepted as valid extents. Reading an invalid extent value causes an InvalidValueException.",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "op_Implicit",
+          "return_type": "ISD.BaseTypes.OrientedExtent",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "aValue",
+              "type": "System.Double",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "op_Implicit",
+          "return_type": "System.Double",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "aValue",
+              "type": "ISD.BaseTypes.OrientedExtent",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "Override of object.ToString.",
+          "remarks": "",
+          "returns": "String representation of value"
+        },
+        {
+          "name": "FromDouble",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "value",
+              "type": "System.Double",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "The value."
+            }
+          ],
+          "summary": "Fills the value from the given double value.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_Value",
+          "return_type": "System.Double",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "set_Value",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "value",
+              "type": "System.Double",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_Valid",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [
+        {
+          "parameters": [
+            {
+              "name": "value",
+              "type": "System.Double",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "initial value"
+            }
+          ],
+          "summary": "Constructor.",
+          "remarks": ""
+        }
+      ],
+      "properties": [
+        {
+          "name": "Value",
+          "type": "System.Double",
+          "has_getter": true,
+          "has_setter": true,
+          "getter_public": true,
+          "setter_public": true,
+          "is_static": false,
+          "summary": "Property providing access to the stored value. Read access checks the validity of the stored value before returning anything.",
+          "remarks": "",
+          "value": ""
+        },
+        {
+          "name": "Valid",
+          "type": "System.Boolean",
+          "has_getter": true,
+          "has_setter": false,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": false,
+          "summary": "Checks whether the stored value is valid or not. True if extent is not equal to zero.",
+          "remarks": "",
+          "value": ""
+        }
+      ],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": false
+    },
+    {
+      "name": "Diameter",
+      "full_name": "ISD.BaseTypes.Diameter",
+      "namespace": "ISD.BaseTypes",
+      "kind": "struct",
+      "is_public": true,
+      "is_abstract": false,
+      "is_sealed": true,
+      "base_type": "System.ValueType",
+      "interfaces": [
+        "ISD.BaseTypes.IValidableNumber",
+        "ISD.BaseTypes.IValidable"
+      ],
+      "summary": "Struct representing a diameter. Only values >= 0 are accepted as valid radii. Reading an invalid diameter value causes an InvalidValueException.",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "op_Implicit",
+          "return_type": "ISD.BaseTypes.Diameter",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "aValue",
+              "type": "System.Double",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "op_Implicit",
+          "return_type": "System.Double",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "aValue",
+              "type": "ISD.BaseTypes.Diameter",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_Radius",
+          "return_type": "System.Double",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "set_Radius",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "value",
+              "type": "System.Double",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_Value",
+          "return_type": "System.Double",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "set_Value",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "value",
+              "type": "System.Double",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_Valid",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "Override of object.ToString.",
+          "remarks": "",
+          "returns": "String representation of value"
+        },
+        {
+          "name": "FromDouble",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "value",
+              "type": "System.Double",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "The value."
+            }
+          ],
+          "summary": "Fills the value from the given double value.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [
+        {
+          "parameters": [
+            {
+              "name": "value",
+              "type": "System.Double",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "initial value"
+            }
+          ],
+          "summary": "Constructor.",
+          "remarks": ""
+        }
+      ],
+      "properties": [
+        {
+          "name": "Radius",
+          "type": "System.Double",
+          "has_getter": true,
+          "has_setter": true,
+          "getter_public": true,
+          "setter_public": true,
+          "is_static": false,
+          "summary": "Property providing access to the stored value as a diameter. Read access checks the validity of the stored value before returning anything.",
+          "remarks": "",
+          "value": ""
+        },
+        {
+          "name": "Value",
+          "type": "System.Double",
+          "has_getter": true,
+          "has_setter": true,
+          "getter_public": true,
+          "setter_public": true,
+          "is_static": false,
+          "summary": "Property providing access to the stored value. Read access checks the validity of the stored value before returning anything.",
+          "remarks": "",
+          "value": ""
+        },
+        {
+          "name": "Valid",
+          "type": "System.Boolean",
+          "has_getter": true,
+          "has_setter": false,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": false,
+          "summary": "Checks whether the stored value is valid or not. True if is greater or equal to zero.",
+          "remarks": "",
+          "value": ""
+        }
+      ],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": false
+    },
+    {
+      "name": "Extent",
+      "full_name": "ISD.BaseTypes.Extent",
+      "namespace": "ISD.BaseTypes",
+      "kind": "struct",
+      "is_public": true,
+      "is_abstract": false,
+      "is_sealed": true,
+      "base_type": "System.ValueType",
+      "interfaces": [
+        "ISD.BaseTypes.IValidableNumber",
+        "ISD.BaseTypes.IValidable"
+      ],
+      "summary": "Struct representing an extent. Only values > 0 are accepted as valid extents. Reading an invalid extent value causes an InvalidValueException.",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "op_Implicit",
+          "return_type": "ISD.BaseTypes.Extent",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "aValue",
+              "type": "System.Double",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "op_Implicit",
+          "return_type": "System.Double",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "aValue",
+              "type": "ISD.BaseTypes.Extent",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "op_Implicit",
+          "return_type": "ISD.BaseTypes.OrientedExtent",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "aValue",
+              "type": "ISD.BaseTypes.Extent",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "Override of object.ToString.",
+          "remarks": "",
+          "returns": "String representation of value"
+        },
+        {
+          "name": "FromDouble",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "value",
+              "type": "System.Double",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "The value."
+            }
+          ],
+          "summary": "Fills the value from the given double value.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_Value",
+          "return_type": "System.Double",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "set_Value",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "value",
+              "type": "System.Double",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_Valid",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [
+        {
+          "parameters": [
+            {
+              "name": "value",
+              "type": "System.Double",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "initial value"
+            }
+          ],
+          "summary": "Constructor.",
+          "remarks": ""
+        }
+      ],
+      "properties": [
+        {
+          "name": "Value",
+          "type": "System.Double",
+          "has_getter": true,
+          "has_setter": true,
+          "getter_public": true,
+          "setter_public": true,
+          "is_static": false,
+          "summary": "Property providing access to the stored value. Read access checks the validity of the stored value before returning anything.",
+          "remarks": "",
+          "value": ""
+        },
+        {
+          "name": "Valid",
+          "type": "System.Boolean",
+          "has_getter": true,
+          "has_setter": false,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": false,
+          "summary": "Checks whether the stored value is valid or not. True if extent is greater than zero.",
+          "remarks": "",
+          "value": ""
+        }
+      ],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": false
+    },
+    {
+      "name": "Interval",
+      "full_name": "ISD.BaseTypes.Interval",
+      "namespace": "ISD.BaseTypes",
+      "kind": "struct",
+      "is_public": true,
+      "is_abstract": false,
+      "is_sealed": true,
+      "base_type": "System.ValueType",
+      "interfaces": [
+        "ISD.BaseTypes.IValidable"
+      ],
+      "summary": "Struct representing an possibly unbounded Interval.",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "get_Start",
+          "return_type": "System.Double",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "set_Start",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "value",
+              "type": "System.Double",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_End",
+          "return_type": "System.Double",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "set_End",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "value",
+              "type": "System.Double",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_Boundedness",
+          "return_type": "ISD.BaseTypes.Interval.BoundednessType",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_Valid",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "Override of object.ToString.",
+          "remarks": "",
+          "returns": "String representation of interval"
+        },
+        {
+          "name": "Includes",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "aValue",
+              "type": "System.Double",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "value to check"
+            },
+            {
+              "name": "expansion",
+              "type": "System.Double",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Expansion of the interval for this check"
+            }
+          ],
+          "summary": "Checks if a value is included in the interval",
+          "remarks": "",
+          "returns": "Is the value included in the interval"
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [
+        {
+          "parameters": [
+            {
+              "name": "start",
+              "type": "System.Double",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Start of the interval"
+            },
+            {
+              "name": "end",
+              "type": "System.Double",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "End of the interval"
+            }
+          ],
+          "summary": "Constructor.",
+          "remarks": ""
+        }
+      ],
+      "properties": [
+        {
+          "name": "Start",
+          "type": "System.Double",
+          "has_getter": true,
+          "has_setter": true,
+          "getter_public": true,
+          "setter_public": true,
+          "is_static": false,
+          "summary": "Access to interval start",
+          "remarks": "",
+          "value": ""
+        },
+        {
+          "name": "End",
+          "type": "System.Double",
+          "has_getter": true,
+          "has_setter": true,
+          "getter_public": true,
+          "setter_public": true,
+          "is_static": false,
+          "summary": "Access to interval end",
+          "remarks": "",
+          "value": ""
+        },
+        {
+          "name": "Boundedness",
+          "type": "ISD.BaseTypes.Interval.BoundednessType",
+          "has_getter": true,
+          "has_setter": false,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": false,
+          "summary": "Boundedness of the interval.",
+          "remarks": "",
+          "value": ""
+        },
+        {
+          "name": "Valid",
+          "type": "System.Boolean",
+          "has_getter": true,
+          "has_setter": false,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": false,
+          "summary": "Checks whether the stored value is valid or not. True if Start <= End",
+          "remarks": "",
+          "value": ""
+        }
+      ],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [
+        "ISD.BaseTypes.Interval.BoundednessType"
+      ],
+      "is_priority_namespace": false
+    },
+    {
+      "name": "InvalidValueException",
+      "full_name": "ISD.BaseTypes.InvalidValueException",
+      "namespace": "ISD.BaseTypes",
+      "kind": "class",
+      "is_public": true,
+      "is_abstract": false,
+      "is_sealed": false,
+      "base_type": "System.Exception",
+      "interfaces": [
+        "System.Runtime.Serialization.ISerializable",
+        "System.Runtime.InteropServices._Exception"
+      ],
+      "summary": "Exception that is thrown on read access to an invalid data struct value.",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "get_Data",
+          "return_type": "System.Collections.IDictionary",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetBaseException",
+          "return_type": "System.Exception",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_InnerException",
+          "return_type": "System.Exception",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_TargetSite",
+          "return_type": "System.Reflection.MethodBase",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_StackTrace",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_HelpLink",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "set_HelpLink",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "value",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_Source",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "set_Source",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "value",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_HResult",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_Message",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetObjectData",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "info",
+              "type": "System.Runtime.Serialization.SerializationInfo",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            },
+            {
+              "name": "context",
+              "type": "System.Runtime.Serialization.StreamingContext",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [
+        {
+          "parameters": [
+            {
+              "name": "message",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Custom exception message"
+            }
+          ],
+          "summary": "Constructor with custom message",
+          "remarks": ""
+        },
+        {
+          "parameters": [
+            {
+              "name": "message",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Custom exception message"
+            },
+            {
+              "name": "inner",
+              "type": "System.Exception",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Inner exception"
+            }
+          ],
+          "summary": "Constructor with custom message",
+          "remarks": ""
+        },
+        {
+          "parameters": [],
+          "summary": "Standard constructor.",
+          "remarks": ""
+        }
+      ],
+      "properties": [],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": false
+    },
+    {
+      "name": "IValidable",
+      "full_name": "ISD.BaseTypes.IValidable",
+      "namespace": "ISD.BaseTypes",
+      "kind": "interface",
+      "is_public": true,
+      "is_abstract": true,
+      "is_sealed": false,
+      "base_type": "",
+      "interfaces": [],
+      "summary": "Basic interface for all data structs with a build-in validator",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "get_Valid",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [],
+      "properties": [
+        {
+          "name": "Valid",
+          "type": "System.Boolean",
+          "has_getter": true,
+          "has_setter": false,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": false,
+          "summary": "Checks whether the stored value is valid or not.",
+          "remarks": "",
+          "value": ""
+        }
+      ],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": false
+    },
+    {
+      "name": "IValidableNumber",
+      "full_name": "ISD.BaseTypes.IValidableNumber",
+      "namespace": "ISD.BaseTypes",
+      "kind": "interface",
+      "is_public": true,
+      "is_abstract": true,
+      "is_sealed": false,
+      "base_type": "",
+      "interfaces": [
+        "ISD.BaseTypes.IValidable"
+      ],
+      "summary": "Basic interface for all data structs with a build-in validator which can be filled from a double value.",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "FromDouble",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "value",
+              "type": "System.Double",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "The value."
+            }
+          ],
+          "summary": "Fills the value from the given double value.",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [],
+      "properties": [],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": false
+    },
+    {
+      "name": "Length",
+      "full_name": "ISD.BaseTypes.Length",
+      "namespace": "ISD.BaseTypes",
+      "kind": "struct",
+      "is_public": true,
+      "is_abstract": false,
+      "is_sealed": true,
+      "base_type": "System.ValueType",
+      "interfaces": [
+        "ISD.BaseTypes.IValidableNumber",
+        "ISD.BaseTypes.IValidable"
+      ],
+      "summary": "Struct representing a length value. Only values >= 0 are accepted as valid lengths. Reading an invalid length value causes an InvalidValueException.",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "op_Implicit",
+          "return_type": "System.Double",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "aValue",
+              "type": "ISD.BaseTypes.Length",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "op_Implicit",
+          "return_type": "ISD.BaseTypes.Length",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "aValue",
+              "type": "System.Double",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_Value",
+          "return_type": "System.Double",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "set_Value",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "value",
+              "type": "System.Double",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_Valid",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "Override of object.ToString.",
+          "remarks": "",
+          "returns": "String representation of value"
+        },
+        {
+          "name": "FromDouble",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "value",
+              "type": "System.Double",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "The value."
+            }
+          ],
+          "summary": "Fills the value from the given double value.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [
+        {
+          "parameters": [
+            {
+              "name": "value",
+              "type": "System.Double",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "initial value"
+            }
+          ],
+          "summary": "Constructor.",
+          "remarks": ""
+        }
+      ],
+      "properties": [
+        {
+          "name": "Value",
+          "type": "System.Double",
+          "has_getter": true,
+          "has_setter": true,
+          "getter_public": true,
+          "setter_public": true,
+          "is_static": false,
+          "summary": "Property providing access to the stored value. Read access checks the validity of the stored value before returning anything.",
+          "remarks": "",
+          "value": ""
+        },
+        {
+          "name": "Valid",
+          "type": "System.Boolean",
+          "has_getter": true,
+          "has_setter": false,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": false,
+          "summary": "Checks whether the stored value is valid or not. True if length if greater or equal to zero.",
+          "remarks": "",
+          "value": ""
+        }
+      ],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": false
+    },
+    {
+      "name": "Radius",
+      "full_name": "ISD.BaseTypes.Radius",
+      "namespace": "ISD.BaseTypes",
+      "kind": "struct",
+      "is_public": true,
+      "is_abstract": false,
+      "is_sealed": true,
+      "base_type": "System.ValueType",
+      "interfaces": [
+        "ISD.BaseTypes.IValidableNumber",
+        "ISD.BaseTypes.IValidable"
+      ],
+      "summary": "Struct representing a radius. Only values >= 0 are accepted as valid radii. Reading an invalid radius value causes an InvalidValueException.",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "op_Implicit",
+          "return_type": "ISD.BaseTypes.Radius",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "aValue",
+              "type": "System.Double",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "op_Implicit",
+          "return_type": "System.Double",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "aValue",
+              "type": "ISD.BaseTypes.Radius",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_Diameter",
+          "return_type": "System.Double",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "set_Diameter",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "value",
+              "type": "System.Double",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_Value",
+          "return_type": "System.Double",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "set_Value",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "value",
+              "type": "System.Double",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_Valid",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "Override of object.ToString.",
+          "remarks": "",
+          "returns": "String representation of value"
+        },
+        {
+          "name": "FromDouble",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "value",
+              "type": "System.Double",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "The value."
+            }
+          ],
+          "summary": "Fills the value from the given double value.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [
+        {
+          "parameters": [
+            {
+              "name": "value",
+              "type": "System.Double",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "initial value"
+            }
+          ],
+          "summary": "Constructor.",
+          "remarks": ""
+        }
+      ],
+      "properties": [
+        {
+          "name": "Diameter",
+          "type": "System.Double",
+          "has_getter": true,
+          "has_setter": true,
+          "getter_public": true,
+          "setter_public": true,
+          "is_static": false,
+          "summary": "Property providing access to the stored value as a diameter. Read access checks the validity of the stored value before returning anything.",
+          "remarks": "",
+          "value": ""
+        },
+        {
+          "name": "Value",
+          "type": "System.Double",
+          "has_getter": true,
+          "has_setter": true,
+          "getter_public": true,
+          "setter_public": true,
+          "is_static": false,
+          "summary": "Property providing access to the stored value. Read access checks the validity of the stored value before returning anything.",
+          "remarks": "",
+          "value": ""
+        },
+        {
+          "name": "Valid",
+          "type": "System.Boolean",
+          "has_getter": true,
+          "has_setter": false,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": false,
+          "summary": "Checks whether the stored value is valid or not. True if radius is greater or equal to zero.",
+          "remarks": "",
+          "value": ""
+        }
+      ],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": false
+    },
+    {
+      "name": "StandardItem",
+      "full_name": "ISD.BaseTypes.StandardItem",
+      "namespace": "ISD.BaseTypes",
+      "kind": "class",
+      "is_public": true,
+      "is_abstract": false,
+      "is_sealed": false,
+      "base_type": "System.MarshalByRefObject",
+      "interfaces": [
+        "ISD.Utilities.IAssignable<ISD.BaseTypes.StandardItem>",
+        "System.ComponentModel.INotifyPropertyChanged",
+        "ISD.BaseTypes.IValidable"
+      ],
+      "summary": "Codified representation of a standard item which is part of a specific standard definition.",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "Assign",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "data",
+              "type": "ISD.BaseTypes.StandardItem",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "Assigns the properties of another StandardItem to this instance.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_Empty",
+          "return_type": "ISD.BaseTypes.StandardItem",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "IsNullOrEmpty",
+          "return_type": "System.Boolean",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "item",
+              "type": "ISD.BaseTypes.StandardItem",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "Returns true if the item is null or uninitialized",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "op_Equality",
+          "return_type": "System.Boolean",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "si1",
+              "type": "ISD.BaseTypes.StandardItem",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            },
+            {
+              "name": "si2",
+              "type": "ISD.BaseTypes.StandardItem",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "Equality operator",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "op_Inequality",
+          "return_type": "System.Boolean",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "si1",
+              "type": "ISD.BaseTypes.StandardItem",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            },
+            {
+              "name": "si2",
+              "type": "ISD.BaseTypes.StandardItem",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "Inequality operator",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "Overriden",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "Overriden",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "Overridden",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_StandardId",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "set_StandardId",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "value",
+              "type": "System.Int32",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_ItemId",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "set_ItemId",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "value",
+              "type": "System.Int32",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_Valid",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "add_PropertyChanged",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "value",
+              "type": "System.ComponentModel.PropertyChangedEventHandler",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "remove_PropertyChanged",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "value",
+              "type": "System.ComponentModel.PropertyChangedEventHandler",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetLifetimeService",
+          "return_type": "System.Object",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "InitializeLifetimeService",
+          "return_type": "System.Object",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "CreateObjRef",
+          "return_type": "System.Runtime.Remoting.ObjRef",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "requestedType",
+              "type": "System.Type",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [
+        {
+          "parameters": [
+            {
+              "name": "standardId",
+              "type": "System.Int32",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Standard id"
+            },
+            {
+              "name": "itemId",
+              "type": "System.Int32",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Item id"
+            }
+          ],
+          "summary": "Constructor",
+          "remarks": ""
+        },
+        {
+          "parameters": [],
+          "summary": "Standard constructor. Initializes TableID and ItemID with 0.",
+          "remarks": ""
+        },
+        {
+          "parameters": [
+            {
+              "name": "item",
+              "type": "ISD.BaseTypes.StandardItem",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "The StandardItem to copy"
+            }
+          ],
+          "summary": "Copy constructor",
+          "remarks": ""
+        }
+      ],
+      "properties": [
+        {
+          "name": "Empty",
+          "type": "ISD.BaseTypes.StandardItem",
+          "has_getter": true,
+          "has_setter": false,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": true,
+          "summary": "Returns an empty StandardItem",
+          "remarks": "",
+          "value": ""
+        },
+        {
+          "name": "StandardId",
+          "type": "System.Int32",
+          "has_getter": true,
+          "has_setter": true,
+          "getter_public": true,
+          "setter_public": true,
+          "is_static": false,
+          "summary": "Gets or sets the standard id.",
+          "remarks": "",
+          "value": ""
+        },
+        {
+          "name": "ItemId",
+          "type": "System.Int32",
+          "has_getter": true,
+          "has_setter": true,
+          "getter_public": true,
+          "setter_public": true,
+          "is_static": false,
+          "summary": "Gets or sets the item id.",
+          "remarks": "",
+          "value": ""
+        },
+        {
+          "name": "Valid",
+          "type": "System.Boolean",
+          "has_getter": true,
+          "has_setter": false,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": false,
+          "summary": "IValidable",
+          "remarks": "",
+          "value": ""
+        }
+      ],
+      "events": [
+        {
+          "name": "PropertyChanged",
+          "handler_type": "System.ComponentModel.PropertyChangedEventHandler",
+          "summary": "Implement INotifyChanged",
+          "remarks": ""
+        }
+      ],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": false
+    },
+    {
+      "name": "Strings",
+      "full_name": "ISD.BaseTypes.Strings",
+      "namespace": "ISD.BaseTypes",
+      "kind": "class",
+      "is_public": true,
+      "is_abstract": false,
+      "is_sealed": true,
+      "base_type": "System.Object",
+      "interfaces": [],
+      "summary": "A strongly-typed resource class, for looking up localized strings, formatting them, etc.",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "get_ResourceManager",
+          "return_type": "System.Resources.ResourceManager",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_Culture",
+          "return_type": "System.Globalization.CultureInfo",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "set_Culture",
+          "return_type": "System.Void",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "value",
+              "type": "System.Globalization.CultureInfo",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_InvalidAngleValue",
+          "return_type": "System.String",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_InvalidConstrainedDoubleValue",
+          "return_type": "System.String",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_InvalidExtentValue",
+          "return_type": "System.String",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_InvalidLengthValue",
+          "return_type": "System.String",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_InvalidRadiusValue",
+          "return_type": "System.String",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_InvalidValue",
+          "return_type": "System.String",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "get_InvalidInterval",
+          "return_type": "System.String",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "InvalidAngleValueFormat",
+          "return_type": "System.String",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "arg0",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "An object (0) to format."
+            }
+          ],
+          "summary": "Formats a localized string similar to 'The following value represents no valid angle {0}'.",
+          "remarks": "",
+          "returns": "A copy of format string in which the format items have been replaced by the String equivalent of the corresponding instances of Object in arguments."
+        },
+        {
+          "name": "InvalidConstrainedDoubleValueFormat",
+          "return_type": "System.String",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "arg0",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "An object (0) to format."
+            }
+          ],
+          "summary": "Formats a localized string similar to 'Constrained double is not inside defined interval {0}'.",
+          "remarks": "",
+          "returns": "A copy of format string in which the format items have been replaced by the String equivalent of the corresponding instances of Object in arguments."
+        },
+        {
+          "name": "InvalidExtentValueFormat",
+          "return_type": "System.String",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "arg0",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "An object (0) to format."
+            }
+          ],
+          "summary": "Formats a localized string similar to 'The following value represents no valid extent {0}'.",
+          "remarks": "",
+          "returns": "A copy of format string in which the format items have been replaced by the String equivalent of the corresponding instances of Object in arguments."
+        },
+        {
+          "name": "InvalidLengthValueFormat",
+          "return_type": "System.String",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "arg0",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "An object (0) to format."
+            }
+          ],
+          "summary": "Formats a localized string similar to 'The following value represents no valid length {0}'.",
+          "remarks": "",
+          "returns": "A copy of format string in which the format items have been replaced by the String equivalent of the corresponding instances of Object in arguments."
+        },
+        {
+          "name": "InvalidRadiusValueFormat",
+          "return_type": "System.String",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "arg0",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "An object (0) to format."
+            }
+          ],
+          "summary": "Formats a localized string similar to 'The following value represents no valid radius {0}'.",
+          "remarks": "",
+          "returns": "A copy of format string in which the format items have been replaced by the String equivalent of the corresponding instances of Object in arguments."
+        },
+        {
+          "name": "InvalidIntervalValueFormat",
+          "return_type": "System.String",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "arg0",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "An object (0) to format."
+            },
+            {
+              "name": "arg1",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "An object (1) to format."
+            }
+          ],
+          "summary": "Formats a localized string similar to 'The following value represents no valid radius {0}'.",
+          "remarks": "",
+          "returns": "A copy of format string in which the format items have been replaced by the String equivalent of the corresponding instances of Object in arguments."
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [],
+      "properties": [
+        {
+          "name": "ResourceManager",
+          "type": "System.Resources.ResourceManager",
+          "has_getter": true,
+          "has_setter": false,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": true,
+          "summary": "Returns the cached ResourceManager instance used by this class.",
+          "remarks": "",
+          "value": ""
+        },
+        {
+          "name": "Culture",
+          "type": "System.Globalization.CultureInfo",
+          "has_getter": true,
+          "has_setter": true,
+          "getter_public": true,
+          "setter_public": true,
+          "is_static": true,
+          "summary": "Overrides the current thread's CurrentUICulture property for all resource lookups using this strongly typed resource class.",
+          "remarks": "",
+          "value": ""
+        },
+        {
+          "name": "InvalidAngleValue",
+          "type": "System.String",
+          "has_getter": true,
+          "has_setter": false,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": true,
+          "summary": "Looks up a localized string similar to 'The following value represents no valid angle {0}'.",
+          "remarks": "",
+          "value": ""
+        },
+        {
+          "name": "InvalidConstrainedDoubleValue",
+          "type": "System.String",
+          "has_getter": true,
+          "has_setter": false,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": true,
+          "summary": "Looks up a localized string similar to 'Constrained double is not inside defined interval {0}'.",
+          "remarks": "",
+          "value": ""
+        },
+        {
+          "name": "InvalidExtentValue",
+          "type": "System.String",
+          "has_getter": true,
+          "has_setter": false,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": true,
+          "summary": "Looks up a localized string similar to 'The following value represents no valid extent {0}'.",
+          "remarks": "",
+          "value": ""
+        },
+        {
+          "name": "InvalidLengthValue",
+          "type": "System.String",
+          "has_getter": true,
+          "has_setter": false,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": true,
+          "summary": "Looks up a localized string similar to 'The following value represents no valid length {0}'.",
+          "remarks": "",
+          "value": ""
+        },
+        {
+          "name": "InvalidRadiusValue",
+          "type": "System.String",
+          "has_getter": true,
+          "has_setter": false,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": true,
+          "summary": "Looks up a localized string similar to 'The following value represents no valid radius {0}'.",
+          "remarks": "",
+          "value": ""
+        },
+        {
+          "name": "InvalidValue",
+          "type": "System.String",
+          "has_getter": true,
+          "has_setter": false,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": true,
+          "summary": "Looks up a localized string similar to 'The stored value is invalid!'.",
+          "remarks": "",
+          "value": ""
+        },
+        {
+          "name": "InvalidInterval",
+          "type": "System.String",
+          "has_getter": true,
+          "has_setter": false,
+          "getter_public": true,
+          "setter_public": false,
+          "is_static": true,
+          "summary": "Looks up a localized string similar to 'Invalid Intervall!'.",
+          "remarks": "",
+          "value": ""
+        }
+      ],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": false
+    },
+    {
+      "name": "IFromDouble",
+      "full_name": "ISD.BaseTypes.IFromDouble",
+      "namespace": "ISD.BaseTypes",
+      "kind": "interface",
+      "is_public": true,
+      "is_abstract": true,
+      "is_sealed": false,
+      "base_type": "",
+      "interfaces": [],
+      "summary": "Interface for values that can be initialized by a double",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "FromDouble",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "d",
+              "type": "System.Double",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "The d."
+            }
+          ],
+          "summary": "Convert the given double into the actual value.",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [],
+      "properties": [],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": false
+    },
+    {
+      "name": "Valid`1",
+      "full_name": "ISD.BaseTypes.Valid`1",
+      "namespace": "ISD.BaseTypes",
+      "kind": "class",
+      "is_public": true,
+      "is_abstract": false,
+      "is_sealed": false,
+      "base_type": "System.Object",
+      "interfaces": [],
+      "summary": "Generic to encapsulate validable types to ensure correctness",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "op_Implicit",
+          "return_type": "ISD.BaseTypes.Valid<T>",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "aValue",
+              "type": "T",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "op_Implicit",
+          "return_type": "T",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "aValue",
+              "type": "ISD.BaseTypes.Valid<T>",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [
+        {
+          "parameters": [
+            {
+              "name": "aValue",
+              "type": "T",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Value to encapsulate"
+            }
+          ],
+          "summary": "Constructor.",
+          "remarks": ""
+        }
+      ],
+      "properties": [],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": false
+    },
+    {
+      "name": "ValidNumber`1",
+      "full_name": "ISD.BaseTypes.ValidNumber`1",
+      "namespace": "ISD.BaseTypes",
+      "kind": "class",
+      "is_public": true,
+      "is_abstract": false,
+      "is_sealed": false,
+      "base_type": "ISD.BaseTypes.Valid<T>",
+      "interfaces": [],
+      "summary": "Represents a numeric value which will automatically be validated.",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "op_Implicit",
+          "return_type": "ISD.BaseTypes.ValidNumber<T>",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "aValue",
+              "type": "System.Double",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "op_Implicit",
+          "return_type": "ISD.BaseTypes.ValidNumber<T>",
+          "is_static": true,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "aValue",
+              "type": "T",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [
+        {
+          "parameters": [
+            {
+              "name": "aValue",
+              "type": "T",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Value to encapsulate"
+            }
+          ],
+          "summary": "Constructor.",
+          "remarks": ""
+        }
+      ],
+      "properties": [],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": false
+    },
+    {
+      "name": "StandardItemXmlReader",
+      "full_name": "ISD.BaseTypes.Serialization.StandardItemXmlReader",
+      "namespace": "ISD.BaseTypes.Serialization",
+      "kind": "class",
+      "is_public": true,
+      "is_abstract": false,
+      "is_sealed": false,
+      "base_type": "System.Object",
+      "interfaces": [
+        "ISD.Utilities.Serialization.IReader"
+      ],
+      "summary": "Reader to read a StandardItem.",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "Read",
+          "return_type": "System.Object",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "Read a Standarditem from xml.",
+          "remarks": "",
+          "returns": "StandardItem"
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [
+        {
+          "parameters": [
+            {
+              "name": "xmlreader",
+              "type": "System.Xml.XmlReader",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "XmlReader continues reading with reader."
+            }
+          ],
+          "summary": "Constructor of StandardItemXmlReader",
+          "remarks": ""
+        }
+      ],
+      "properties": [],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": false
+    },
+    {
+      "name": "StandardItemXmlWriter",
+      "full_name": "ISD.BaseTypes.Serialization.StandardItemXmlWriter",
+      "namespace": "ISD.BaseTypes.Serialization",
+      "kind": "class",
+      "is_public": true,
+      "is_abstract": false,
+      "is_sealed": false,
+      "base_type": "System.Object",
+      "interfaces": [
+        "ISD.Utilities.Serialization.IWriter"
+      ],
+      "summary": "Writer to write a StandardItem as XML.",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "Write",
+          "return_type": "System.Void",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "itemToWrite",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "Object that should be written."
+            }
+          ],
+          "summary": "Serialize the object (StandardItem) as xml.",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [
+        {
+          "parameters": [
+            {
+              "name": "xmlwriter",
+              "type": "System.Xml.XmlWriter",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": "writer for xml serialization"
+            }
+          ],
+          "summary": "Construct a StandardItemXmlWriter with a XmlWriter.",
+          "remarks": ""
+        }
+      ],
+      "properties": [],
+      "events": [],
+      "enum_values": [],
+      "referenced_enums": [],
+      "is_priority_namespace": false
+    },
+    {
+      "name": "BoundednessType",
+      "full_name": "ISD.BaseTypes.Interval.BoundednessType",
+      "namespace": "ISD.BaseTypes",
+      "kind": "enum",
+      "is_public": true,
+      "is_abstract": false,
+      "is_sealed": true,
+      "base_type": "System.Enum",
+      "interfaces": [
+        "System.IComparable",
+        "System.IFormattable",
+        "System.IConvertible"
+      ],
+      "summary": "Boundednes type",
+      "remarks": "",
+      "methods": [
+        {
+          "name": "GetHashCode",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "format",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            },
+            {
+              "name": "provider",
+              "type": "System.IFormatProvider",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "CompareTo",
+          "return_type": "System.Int32",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "target",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "provider",
+              "type": "System.IFormatProvider",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "HasFlag",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "flag",
+              "type": "System.Enum",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetTypeCode",
+          "return_type": "System.TypeCode",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "Equals",
+          "return_type": "System.Boolean",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "obj",
+              "type": "System.Object",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "ToString",
+          "return_type": "System.String",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [
+            {
+              "name": "format",
+              "type": "System.String",
+              "is_optional": false,
+              "default": null,
+              "is_out": false,
+              "is_ref": false,
+              "is_params": false,
+              "doc": ""
+            }
+          ],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        },
+        {
+          "name": "GetType",
+          "return_type": "System.Type",
+          "is_static": false,
+          "is_generic": false,
+          "generic_args": [],
+          "parameters": [],
+          "summary": "",
+          "remarks": "",
+          "returns": ""
+        }
+      ],
+      "constructors": [],
+      "properties": [],
+      "events": [],
+      "enum_values": [
+        {
+          "name": "Bounded",
+          "value": 0
+        },
+        {
+          "name": "StartUnbounded",
+          "value": 1
+        },
+        {
+          "name": "EndUnbounded",
+          "value": 2
+        },
+        {
+          "name": "CompletelyUnbounded",
+          "value": 3
+        }
+      ],
+      "referenced_enums": [
+        "System.TypeCode"
+      ],
+      "is_priority_namespace": false
+    }
+  ],
+  "statistics": {
+    "types_total": 19,
+    "classes_total": 7,
+    "interfaces_total": 3,
+    "enums_total": 1,
+    "structs_total": 8,
+    "methods_total": 183,
+    "properties_total": 36,
+    "events_total": 1
+  },
+  "type_load_errors": []
+}

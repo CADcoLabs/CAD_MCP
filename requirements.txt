@@ -5,9 +5,9 @@
 qwen-agent[gui,mcp,rag]>=0.1.0
 python-dotenv>=1.0.0
 
-# HiCAD Integration (install one based on Phase 1 findings)
-# pythonnet>=3.0.0  # If .NET API (uncomment after Phase 1)
-# comtypes>=1.2.0   # If COM API (uncomment after Phase 1)
+# HiCAD Integration
+pythonnet>=3.0.0  # .NET API integration (confirmed by Task 1.1)
+# comtypes>=1.2.0   # Not needed - HiCAD uses .NET Assembly API
 
 # MCP Server
 fastmcp>=0.1.0

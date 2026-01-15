@@ -1,7 +1,7 @@
 # Task 1.2: API Schema Generation - DELEGATION TO GPT-5.2 CODEX
 
 **Created**: 2026-01-15
-**Assigned To**: GPT-5.2 Codex
+**Assigned To**: YOU
 **Validator**: Claude Sonnet 4.5
 **Status**: READY TO START
 

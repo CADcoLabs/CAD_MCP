@@ -1,6 +1,6 @@
 # Session Handoff
 
-**Last Updated**: 2026-01-15 (Session 2) | **Current Phase**: 2 (MCP Server Development)
+**Last Updated**: 2026-01-16 (Session 3) | **Current Phase**: 2 (MCP Server Development)
 
 ---
 
@@ -10,9 +10,9 @@
 |-------|--------|-------|
 | Phase 0 | COMPLETE | Environment setup done |
 | Phase 1 | COMPLETE | All 4 research tasks done (1.1-1.4) |
-| Phase 2 | IN PROGRESS | Task 2.1a complete, FastMCP issue discovered |
+| Phase 2 | IN PROGRESS | Tasks 2.1, 2.1a, 2.1b complete. MCP Server functional |
 
-**Active Task**: Task 2.1b - FastMCP Lifecycle Fix (needs assignment)
+**Active Task**: Task 2.2 - Tool Development (ready to start)
 
 ---
 
@@ -31,26 +31,27 @@
 
 ---
 
-## CURRENT TASK: 2.1b - COMPLETE
+## CURRENT TASK: 2.2 - Tool Development
 
-**Status**: ✅ Fixed by Claude Opus 4.5 (this session)
+**Status**: Ready to start
 
-**What Was Fixed**:
-1. `server.py` - Replaced `@mcp.on_startup/@mcp.on_shutdown` with `lifespan` context manager
-2. All tool files - Removed `parameters={}` from `@mcp.tool()` (FastMCP 2.x infers from type hints)
-3. Tool functions - Moved from inner functions to module-level for testability
-4. Tests - Updated to use FastMCP 2.x API (`_tool_manager._tools`, singleton via `__new__`)
+**Objective**: Expand HiCAD MCP tools and test with live HiCAD connection
 
-**Test Results**: 11/11 tests pass, 33% coverage (expected without live HiCAD)
+**Prerequisites Met**:
+- ✅ MCP Server functional (Task 2.1b complete)
+- ✅ All 11 integration tests pass
+- ✅ FastMCP 2.14.3 API compatibility resolved
+- ✅ Connection manager singleton working
 
 ---
 
 ## ENVIRONMENT
 
-- **Python**: 3.12.3
+- **Python**: 3.13.11 (in .venv)
+- **FastMCP**: 2.14.3
 - **HiCAD 2025**: `C:\HiCAD\exe\API\` (64 DLLs)
-- **Primary venv**: `.venv/` (Codex using this)
-- **Worker venv**: `.venv-worker/` ✅ Created by Claude Opus this session
+- **Primary venv**: `.venv/`
+- **Worker venv**: `.venv-worker/`
 
 ---
 
@@ -94,7 +95,7 @@ MCP Server is now functional. All tests pass.
 
 ---
 
-## THIS SESSION (Opus)
+## LAST SESSION (Session 3 - Opus 4.5)
 
 **Task 2.1a Validation:**
 - Validated Task 2.1a from GPT-5.2 Codex: **B+ (89.5%) - APPROVED**
@@ -118,10 +119,23 @@ MCP Server is now functional. All tests pass.
 
 ---
 
+## FOR NEXT SESSION
+
+MCP Server is now fully functional with FastMCP 2.14.3. Ready for Task 2.2.
+
+**Quick Verification:**
+```bash
+cd C:\Users\cadco\source\repos\CAD_MCP
+.venv\Scripts\python.exe -m pytest tests/integration/test_mcp_server.py -v
+# Expected: 11 passed
+```
+
+---
+
 ## ARCHIVED
 
 Full session history archived to: `docs/SessionHandoff_archived_2026-01-15.md`
 
 ---
 
-**End of Handoff** | 93 lines
+**End of Handoff** | Updated 2026-01-16

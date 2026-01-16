@@ -174,3 +174,8 @@ tmp/
 
 # Keep templates
 !templates/**/*
+
+# ============================================
+# Ignored Documentation Sources
+# ============================================
+rag_data/official_docs/drive-download-20260116T030338Z-1-001/NotebookLM_Export/

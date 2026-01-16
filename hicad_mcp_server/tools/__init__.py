@@ -8,7 +8,7 @@ Provides a centralized way to register and manage tools.
 import logging
 from typing import Any
 from fastmcp import FastMCP
-from .connection_manager import HiCADConnectionManager
+from ..connection_manager import HiCADConnectionManager
 
 # Configure logging
 logging.basicConfig(level=logging.INFO)
@@ -26,23 +26,23 @@ def register_all_tools(mcp: FastMCP, connection_manager: HiCADConnectionManager)
     logger.info("Registering HiCAD tools...")
     
     # Import and register version tools
-    from .tools.version_tools import register_version_tools
+    from .version_tools import register_version_tools
     register_version_tools(mcp, connection_manager)
     
     # Import and register geometry tools
-    from .tools.geometry_tools import register_geometry_tools
+    from .geometry_tools import register_geometry_tools
     register_geometry_tools(mcp, connection_manager)
     
     # Import and register data tools (if available)
     try:
-        from .tools.data_tools import register_data_tools
+        from .data_tools import register_data_tools
         register_data_tools(mcp, connection_manager)
     except ImportError:
         logger.info("Data tools not available, skipping registration")
     
     # Import and register file tools (if available)
     try:
-        from .tools.file_tools import register_file_tools
+        from .file_tools import register_file_tools
         register_file_tools(mcp, connection_manager)
     except ImportError:
         logger.info("File tools not available, skipping registration")

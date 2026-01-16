@@ -30,25 +30,7 @@ def register_file_tools(mcp: FastMCP, connection_manager: HiCADConnectionManager
     # Register hicad_import_file tool
     @mcp.tool(
         name="hicad_import_file",
-        description="Import a file into HiCAD (STEP, DXF, DWG, etc.)",
-        parameters={
-            "type": "object",
-            "properties": {
-                "file_path": {
-                    "type": "string",
-                    "description": "Path to the file to import"
-                },
-                "file_format": {
-                    "type": "string",
-                    "description": "Format of the file to import (step, dxf, dwg, etc.)"
-                },
-                "options": {
-                    "type": "object",
-                    "description": "Import options specific to the file format"
-                }
-            },
-            "required": ["file_path", "file_format"]
-        }
+        description="Import a file into HiCAD (STEP, DXF, DWG, etc.)"
     )
     def hicad_import_file(file_path: str, file_format: str, options: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
         """Import a file into HiCAD."""
@@ -122,33 +104,10 @@ def register_file_tools(mcp: FastMCP, connection_manager: HiCADConnectionManager
     # Register hicad_export_file tool
     @mcp.tool(
         name="hicad_export_file",
-        description="Export current document or selected entities to a file format",
-        parameters={
-            "type": "object",
-            "properties": {
-                "file_path": {
-                    "type": "string",
-                    "description": "Path where the file should be exported"
-                },
-                "file_format": {
-                    "type": "string",
-                    "description": "Format to export to (step, dxf, dwg, iges, etc.)"
-                },
-                "export_scope": {
-                    "type": "string",
-                    "description": "Scope of export ('document', 'selected', 'visible')",
-                    "default": "document"
-                },
-                "options": {
-                    "type": "object",
-                    "description": "Export options specific to the file format"
-                }
-            },
-            "required": ["file_path", "file_format"]
-        }
+        description="Export current document or selected entities to a file format"
     )
-    def hicad_export_file(file_path: str, file_format: str, 
-                         export_scope: str = "document", 
+    def hicad_export_file(file_path: str, file_format: str,
+                         export_scope: str = "document",
                          options: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
         """Export current document or selected entities to a file format."""
         def operation():

@@ -30,31 +30,7 @@ def register_data_tools(mcp: FastMCP, connection_manager: HiCADConnectionManager
     # Register hicad_query_parts tool
     @mcp.tool(
         name="hicad_query_parts",
-        description="Query parts in the current HiCAD document with optional filters",
-        parameters={
-            "type": "object",
-            "properties": {
-                "filters": {
-                    "type": "object",
-                    "description": "Filters to apply when querying parts",
-                    "properties": {
-                        "part_type": {
-                            "type": "string",
-                            "description": "Filter by part type"
-                        },
-                        "material": {
-                            "type": "string",
-                            "description": "Filter by material"
-                        },
-                        "name_pattern": {
-                            "type": "string",
-                            "description": "Filter by name pattern (supports wildcards)"
-                        }
-                    }
-                }
-            },
-            "required": []
-        }
+        description="Query parts in the current HiCAD document with optional filters"
     )
     def hicad_query_parts(filters: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
         """Query parts in the current HiCAD document."""
@@ -147,17 +123,7 @@ def register_data_tools(mcp: FastMCP, connection_manager: HiCADConnectionManager
     # Register hicad_get_part_properties tool
     @mcp.tool(
         name="hicad_get_part_properties",
-        description="Get detailed properties for a specific part in HiCAD",
-        parameters={
-            "type": "object",
-            "properties": {
-                "part_id": {
-                    "type": "string",
-                    "description": "Unique identifier of the part to query"
-                }
-            },
-            "required": ["part_id"]
-        }
+        description="Get detailed properties for a specific part in HiCAD"
     )
     def hicad_get_part_properties(part_id: str) -> Dict[str, Any]:
         """Get detailed properties for a specific part."""
@@ -238,22 +204,7 @@ def register_data_tools(mcp: FastMCP, connection_manager: HiCADConnectionManager
     # Register hicad_traverse_assembly tool
     @mcp.tool(
         name="hicad_traverse_assembly",
-        description="Traverse the assembly structure in HiCAD and return hierarchical information",
-        parameters={
-            "type": "object",
-            "properties": {
-                "assembly_id": {
-                    "type": "string",
-                    "description": "ID of the assembly to traverse (defaults to active assembly)"
-                },
-                "max_depth": {
-                    "type": "integer",
-                    "description": "Maximum depth to traverse in the assembly tree",
-                    "default": 5
-                }
-            },
-            "required": []
-        }
+        description="Traverse the assembly structure in HiCAD and return hierarchical information"
     )
     def hicad_traverse_assembly(assembly_id: Optional[str] = None, max_depth: int = 5) -> Dict[str, Any]:
         """Traverse the assembly structure in HiCAD."""

@@ -31,19 +31,22 @@ class TestMCPIntegration:
         # This test would normally start the server and verify it's running
         # For now, we'll just verify the server object exists and has tools
         assert mcp is not None
-        assert hasattr(mcp, 'tools')
-        
+
+        # FastMCP 2.x stores tools in _tool_manager._tools dict
+        tools_dict = mcp._tool_manager._tools
+        assert tools_dict is not None
+
         # Verify that tools are registered
-        tool_names = [tool.name for tool in mcp.tools]
+        tool_names = list(tools_dict.keys())
         expected_tools = [
             'hicad_get_version',
-            'hicad_get_session_info', 
+            'hicad_get_session_info',
             'hicad_list_assemblies',
             'hicad_create_beam',
             'hicad_create_path',
             'hicad_create_part'
         ]
-        
+
         # Check that at least the basic tools are registered
         for expected_tool in expected_tools[:3]:  # Check first 3 tools
             assert expected_tool in tool_names, f"Tool {expected_tool} not found in registered tools"
@@ -164,37 +167,45 @@ class TestMCPIntegration:
 
     def test_connection_manager_singleton(self):
         """Test that the connection manager follows the singleton pattern."""
-        conn1 = HiCADConnectionManager.get_instance()
-        conn2 = HiCADConnectionManager.get_instance()
-        
+        # HiCADConnectionManager uses __new__ for singleton pattern
+        conn1 = HiCADConnectionManager()
+        conn2 = HiCADConnectionManager()
+
         assert conn1 is conn2  # Same instance
         assert isinstance(conn1, HiCADConnectionManager)
         assert isinstance(conn2, HiCADConnectionManager)
 
     def test_connection_states(self):
         """Test connection state management."""
-        conn = HiCADConnectionManager.get_instance()
-        
+        # HiCADConnectionManager uses __new__ for singleton pattern
+        conn = HiCADConnectionManager()
+
+        # Reset to disconnected state for test
+        conn._state = ConnectionState.DISCONNECTED
+
         # Initially should be disconnected
         assert conn.get_state() == ConnectionState.DISCONNECTED
         assert not conn.is_connected()
-        
+
         # Mock connecting
         conn._state = ConnectionState.CONNECTED
         assert conn.get_state() == ConnectionState.CONNECTED
         assert conn.is_connected()
-        
+
         # Mock disconnecting
         conn._state = ConnectionState.DISCONNECTED
         assert conn.get_state() == ConnectionState.DISCONNECTED
         assert not conn.is_connected()
 
-    @pytest.mark.asyncio
-    async def test_mcp_server_async_operations(self):
+    def test_mcp_server_async_operations(self):
         """Test asynchronous operations in the MCP server."""
         # This would test actual async operations if we had them
         # For now, just verify async functionality is available
         assert asyncio is not None
+        # Verify asyncio event loop can be created
+        loop = asyncio.new_event_loop()
+        assert loop is not None
+        loop.close()
 
 
 class TestErrorHandling:

@@ -253,14 +253,81 @@ codex --dangerously-bypass-approvals-and-sandbox
   All delegation materials ready. You can now hand off task_2.2a_delegation_document.md to GPT-5.2 Codex whenever you're ready!       
 
 
+● Perfect! Here's the cleaned-up situation:
+
+  ✅ Setup Complete
+
+  In Root (Your Tracking System):
+  - task_2.2a_delegation_document.md ← START HERE (no completion report = needs to run)
+  - task_2.2b_delegation_document.md ← Run after 2.2a
+  - task_2.2c_delegation_document.md ← Run after 2.2b
+
+  Removed:
+  - task_2.2_delegation_document.md → Moved to DELETED/ (superseded)
+
+  Committed:
+  6759d7a - refactor(task-2.2): keep only sub-tasks 2.2a/b/c
+
+  ---
+  🚀 Ready to Start Task 2.2a
+
+  What Codex needs:
+  1. Read: task_2.2a_delegation_document.md
+  2. Environment: .venv-worker/ (already confirmed ready)
+  3. HiCAD: Running in background
+  4. Objective: Implement Version + Geometry Tools (6 tools, 60% coverage)
+
+  Your tracking system will show:
+  - ✅ task_2.2a_completion_report.md appears = 2.2a done
+  - ✅ task_2.2b_completion_report.md appears = 2.2b done
+  - ✅ task_2.2c_completion_report.md appears = 2.2c done (Task 2.2 complete)
+
+  Ready to hand off task_2.2a_delegation_document.md to GPT-5.2 Codex?
 
 
 
 
+❯ take in @project_genesis.md and @SessionHandoff.md .  I'm running dangerously low on my allotted usage.  I may need to get          
+  Gemini 3.0 to validate.  What are your thoughts?  Does Gemini need any special preparation before validating work from Codex?       
+  Answer briefly because I am seriously about to run out of allotted usage time with you.                                             
+  ⎿  Read project_genesis.md (359 lines)
+  ⎿  Read SessionHandoff.md (199 lines)
+
+● Quick answer:
+
+  Yes, Gemini 3.0 can validate. Give Gemini:
+
+  1. Required reads (in order):
+    - project_genesis.md
+    - AI_coding_standards.md
+    - SessionHandoff.md
+    - docs/task_2.2a_delegation_document.md
+    - docs/task_completion_reports/task_completion_report_template.md
+  2. Validation checklist:
+    - Run tests: .venv-worker\Scripts\python.exe -m pytest tests/integration/test_mcp_server.py -v
+    - Verify 60% coverage target reached
+    - Check coding standards (no PY in root, proper error handling)
+    - Grade using template rubric
+    - Create task_2.2a_completion_report.md
+  3. Key instruction: "Follow the validation rubric in the template. Check tests pass, coverage ≥60%, and code follows AI_coding_standards.md. Be strict but fair like Sonnet would be."
+
+  Cost-effective approach - Gemini is fine for validation work. Good call given usage constraints.
 
 
 
+1. Rename the current local branch to "002b"
+   git branch -m 002d
 
+2. Stage all current changes (modified files, deletions, and new/untracked files)
+   git add -A
+
+3. Commit the staged changes with a descriptive message
+   git commit -m "Commit message describing the changes (replace this with actual description)"
+
+   # If there are no changes to commit, Git will tell you "nothing to commit" and you can skip to step 4.
+
+4. Push the branch "002d" to the remote (origin) as a new branch and set upstream tracking
+   git push -u origin 002d
 
 
 

@@ -254,5 +254,55 @@ class TestErrorHandling:
         assert result["error"]["error_code"] == "hicad_validation_error"
 
 
+def _ensure_live_connection():
+    if not connection_manager.is_connected():
+        if not connection_manager.connect():
+            pytest.skip("HiCAD is not running or connection failed")
+
+
+def test_hicad_get_version_live():
+    _ensure_live_connection()
+    result = hicad_get_version()
+    assert result["success"] is True
+    assert result["result"]["connected"] is True
+
+
+def test_hicad_get_session_info_live():
+    _ensure_live_connection()
+    result = hicad_get_session_info()
+    assert result["success"] is True
+    assert result["result"]["connected"] is True
+
+
+def test_hicad_list_assemblies_live():
+    _ensure_live_connection()
+    result = hicad_list_assemblies()
+    assert result["success"] is True
+    assert result["result"]["total_count"] > 0
+
+
+def test_hicad_create_beam_live():
+    _ensure_live_connection()
+    result = hicad_create_beam("IPE200", 3000.0, 200.0, [0, 0, 0])
+    assert result["success"] is True
+    assert result["result"]["beam_id"] != "unknown"
+
+
+def test_hicad_create_path_live():
+    _ensure_live_connection()
+    points = [[0, 0], [100, 0], [100, 100], [0, 100]]
+    result = hicad_create_path(points, closed=True)
+    assert result["success"] is True
+    assert result["result"]["point_count"] == 4
+
+
+def test_hicad_create_part_box_live():
+    _ensure_live_connection()
+    params = {"width": 100.0, "height": 50.0, "depth": 75.0}
+    result = hicad_create_part("box", params, [0, 0, 0])
+    assert result["success"] is True
+    assert result["result"]["part_type"] == "box"
+
+
 if __name__ == "__main__":
     pytest.main([__file__, "-v"])

@@ -20,6 +20,45 @@ logger = logging.getLogger(__name__)
 _connection_manager: HiCADConnectionManager = None
 
 
+def _ensure_math_loaded():
+    """Ensure ISD.Math assembly is loaded for Point2D/Point3D usage."""
+    try:
+        clr.AddReference("ISD.Math")
+    except Exception as exc:
+        raise RuntimeError(f"Failed to load ISD.Math assembly: {exc}") from exc
+
+
+def _build_point2d_list(points: List[List[float]]):
+    """Create a .NET List[Point2D] from a list of [x, y] values."""
+    _ensure_math_loaded()
+    from System.Collections.Generic import List
+    from ISD.Math import Point2D
+
+    dotnet_points = List[Point2D]()
+    for x_val, y_val in points:
+        point = Point2D()
+        point.X = float(x_val)
+        point.Y = float(y_val)
+        dotnet_points.Add(point)
+    return dotnet_points
+
+
+def _build_point3d_list(points: List[List[float]]):
+    """Create a .NET List[Point3D] from a list of [x, y, z] values."""
+    _ensure_math_loaded()
+    from System.Collections.Generic import List
+    from ISD.Math import Point3D
+
+    dotnet_points = List[Point3D]()
+    for x_val, y_val, z_val in points:
+        point = Point3D()
+        point.X = float(x_val)
+        point.Y = float(y_val)
+        point.Z = float(z_val)
+        dotnet_points.Add(point)
+    return dotnet_points
+
+
 def hicad_create_beam(profile: str, height: float, width: Optional[float] = None,
                      position: Optional[List[float]] = None) -> Dict[str, Any]:
     """Create a structural beam in HiCAD."""
@@ -28,6 +67,18 @@ def hicad_create_beam(profile: str, height: float, width: Optional[float] = None
         position = [0, 0, 0]
 
     def operation():
+        if not profile or not isinstance(profile, str):
+            raise ValueError("Profile must be a non-empty string")
+        if height <= 0:
+            raise ValueError("Height must be positive")
+        if width is not None and width <= 0:
+            raise ValueError("Width must be positive when provided")
+        if len(position) != 3:
+            raise ValueError("Position must have exactly 3 coordinates [x, y, z]")
+
+        beam_length = float(height)
+        section_size = float(width) if width is not None else 100.0
+
         # Create context manager for this operation
         ctx_mgr = HiCADContextManager(_connection_manager)
 
@@ -39,39 +90,42 @@ def hicad_create_beam(profile: str, height: float, width: Optional[float] = None
 
             ctx_mgr.begin_context(context)
 
-            # Create the beam using HiCAD API
             try:
-                from ISD.CAD.Creators import CreatorFactory
+                from ISD.CAD.Creators import PathSweepCreator
+                from ISD.CAD.Creators.Paths import PolygonCreator
 
-                beam_creator = CreatorFactory.CreateBeam if hasattr(CreatorFactory, 'CreateBeam') else None
+                pos_x, pos_y, pos_z = position
+                half = section_size / 2.0
 
-                if beam_creator:
-                    beam_params = {
-                        'profile': profile,
-                        'height': height,
-                        'width': width if width is not None else height * 0.5
-                    }
+                cross_section_points = [
+                    [-half, -half],
+                    [half, -half],
+                    [half, half],
+                    [-half, half],
+                    [-half, -half]
+                ]
+                cross_section = PolygonCreator.CreatePath(_build_point2d_list(cross_section_points))
 
-                    pos_x, pos_y, pos_z = position
-                    beam = beam_creator(beam_params, (pos_x, pos_y, pos_z))
+                sweepline_points = [
+                    [pos_x, pos_y, pos_z],
+                    [pos_x, pos_y, pos_z + beam_length]
+                ]
+                sweepline = PolygonCreator.CreatePath(_build_point3d_list(sweepline_points))
 
-                    return {
-                        "success": True,
-                        "beam_id": str(beam.GetHashCode()) if hasattr(beam, 'GetHashCode') else "unknown",
-                        "profile": profile,
-                        "dimensions": {"height": height, "width": beam_params['width']},
-                        "position": position,
-                        "message": f"Successfully created beam with profile {profile}"
-                    }
-                else:
-                    return {
-                        "success": True,
-                        "beam_id": "simulated_beam_id_12345",
-                        "profile": profile,
-                        "dimensions": {"height": height, "width": width or height * 0.5},
-                        "position": position,
-                        "message": f"Simulated creation of beam with profile {profile}. Actual API implementation needed."
-                    }
+                creator = PathSweepCreator()
+                creator.CrossSection = cross_section
+                creator.Sweepline = sweepline
+
+                beam = context.CreatePart(creator)
+
+                return {
+                    "success": True,
+                    "beam_id": str(beam.GetHashCode()) if hasattr(beam, 'GetHashCode') else "unknown",
+                    "profile": profile,
+                    "dimensions": {"height": section_size, "width": section_size, "length": beam_length},
+                    "position": position,
+                    "message": f"Successfully created beam sweep for profile {profile}"
+                }
 
             finally:
                 ctx_mgr.end_context()
@@ -87,6 +141,13 @@ def hicad_create_beam(profile: str, height: float, width: Optional[float] = None
 def hicad_create_path(points: List[List[float]], closed: bool = False) -> Dict[str, Any]:
     """Create a 2D path in HiCAD."""
     def operation():
+        if len(points) < 2:
+            raise ValueError("At least 2 points are required to create a path")
+
+        for i, point in enumerate(points):
+            if len(point) != 2:
+                raise ValueError(f"Point {i} must have exactly 2 coordinates [x, y]")
+
         ctx_mgr = HiCADContextManager(_connection_manager)
 
         try:
@@ -96,35 +157,21 @@ def hicad_create_path(points: List[List[float]], closed: bool = False) -> Dict[s
 
             ctx_mgr.begin_context(context)
 
-            if len(points) < 2:
-                raise ValueError("At least 2 points are required to create a path")
-
-            for i, point in enumerate(points):
-                if len(point) != 2:
-                    raise ValueError(f"Point {i} must have exactly 2 coordinates [x, y]")
-
             try:
-                from ISD.CAD.Creators import CreatorFactory
+                from ISD.CAD.Creators.Paths import PolygonCreator
 
-                path_creator = CreatorFactory.CreatePath if hasattr(CreatorFactory, 'CreatePath') else None
+                path_points = points
+                if closed and points[0] != points[-1]:
+                    path_points = points + [points[0]]
 
-                if path_creator:
-                    path = path_creator(points, closed)
-                    return {
-                        "success": True,
-                        "path_id": str(path.GetHashCode()) if hasattr(path, 'GetHashCode') else "unknown",
-                        "point_count": len(points),
-                        "closed": closed,
-                        "message": f"Successfully created path with {len(points)} points"
-                    }
-                else:
-                    return {
-                        "success": True,
-                        "path_id": "simulated_path_id_67890",
-                        "point_count": len(points),
-                        "closed": closed,
-                        "message": f"Simulated creation of path with {len(points)} points. Actual API implementation needed."
-                    }
+                path = PolygonCreator.CreatePath(_build_point2d_list(path_points))
+                return {
+                    "success": True,
+                    "path_id": str(path.GetHashCode()) if hasattr(path, 'GetHashCode') else "unknown",
+                    "point_count": len(points),
+                    "closed": closed,
+                    "message": f"Successfully created path with {len(points)} points"
+                }
 
             finally:
                 ctx_mgr.end_context()
@@ -144,6 +191,36 @@ def hicad_create_part(part_type: str, parameters: Dict[str, Any],
         position = [0, 0, 0]
 
     def operation():
+        if not part_type or not isinstance(part_type, str):
+            raise ValueError("Part type must be a non-empty string")
+        if len(position) != 3:
+            raise ValueError("Position must have exactly 3 coordinates [x, y, z]")
+
+        normalized_type = part_type.lower()
+        if normalized_type == 'box':
+            width = float(parameters.get('width', 100.0))
+            height = float(parameters.get('height', 100.0))
+            depth = float(parameters.get('depth', 100.0))
+            if width <= 0 or height <= 0 or depth <= 0:
+                raise ValueError("Box dimensions must be positive")
+        elif normalized_type == 'cylinder':
+            radius = float(parameters.get('radius', 50.0))
+            height = float(parameters.get('height', 100.0))
+            if radius <= 0 or height <= 0:
+                raise ValueError("Cylinder radius and height must be positive")
+        elif normalized_type == 'extrusion':
+            profile_points = parameters.get('profile', [])
+            height = float(parameters.get('height', 100.0))
+            if height <= 0:
+                raise ValueError("Extrusion height must be positive")
+            if not isinstance(profile_points, list) or len(profile_points) < 3:
+                raise ValueError("Extrusion profile must contain at least 3 points")
+            for i, point in enumerate(profile_points):
+                if len(point) != 2:
+                    raise ValueError(f"Profile point {i} must have exactly 2 coordinates [x, y]")
+        else:
+            raise ValueError(f"Unsupported part type: {part_type}")
+
         ctx_mgr = HiCADContextManager(_connection_manager)
 
         try:
@@ -154,37 +231,42 @@ def hicad_create_part(part_type: str, parameters: Dict[str, Any],
             ctx_mgr.begin_context(context)
 
             try:
-                from ISD.CAD.Creators import CreatorFactory
+                if normalized_type == 'box':
+                    from ISD.CAD.Creators import BlockCreator
 
-                if part_type.lower() == 'box':
-                    creator_method = getattr(CreatorFactory, 'CreateBox', None)
-                    if creator_method:
-                        width = parameters.get('width', 100.0)
-                        height = parameters.get('height', 100.0)
-                        depth = parameters.get('depth', 100.0)
-                        part = creator_method(width, height, depth)
-                    else:
-                        part = f"simulated_box"
+                    creator = BlockCreator()
+                    creator.Length = depth
+                    creator.Width = width
+                    creator.Height = height
+                    part = context.CreatePart(creator)
 
-                elif part_type.lower() == 'cylinder':
-                    creator_method = getattr(CreatorFactory, 'CreateCylinder', None)
-                    if creator_method:
-                        radius = parameters.get('radius', 50.0)
-                        height = parameters.get('height', 100.0)
-                        part = creator_method(radius, height)
-                    else:
-                        part = f"simulated_cylinder"
+                elif normalized_type == 'cylinder':
+                    from ISD.CAD.Creators import CylinderCreator
 
-                elif part_type.lower() == 'extrusion':
-                    creator_method = getattr(CreatorFactory, 'CreateExtrusion', None)
-                    if creator_method:
-                        profile_points = parameters.get('profile', [])
-                        height = parameters.get('height', 100.0)
-                        part = creator_method(profile_points, height)
-                    else:
-                        part = f"simulated_extrusion"
-                else:
-                    raise ValueError(f"Unsupported part type: {part_type}")
+                    creator = CylinderCreator()
+                    creator.Radius = radius
+                    creator.Height = height
+                    part = context.CreatePart(creator)
+
+                elif normalized_type == 'extrusion':
+                    from ISD.CAD.Creators import PathSweepCreator
+                    from ISD.CAD.Creators.Paths import PolygonCreator
+
+                    if profile_points[0] != profile_points[-1]:
+                        profile_points = profile_points + [profile_points[0]]
+
+                    cross_section = PolygonCreator.CreatePath(_build_point2d_list(profile_points))
+                    pos_x, pos_y, pos_z = position
+                    sweepline_points = [
+                        [pos_x, pos_y, pos_z],
+                        [pos_x, pos_y, pos_z + height]
+                    ]
+                    sweepline = PolygonCreator.CreatePath(_build_point3d_list(sweepline_points))
+
+                    creator = PathSweepCreator()
+                    creator.CrossSection = cross_section
+                    creator.Sweepline = sweepline
+                    part = context.CreatePart(creator)
 
                 return {
                     "success": True,

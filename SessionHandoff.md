@@ -1,6 +1,6 @@
 # Session Handoff
 
-**Last Updated**: 2026-01-16 (Session 6) | **Current Phase**: 2 (MCP Server Development)
+**Last Updated**: 2026-01-16 (Session 7) | **Current Phase**: 2 (MCP Server Development)
 
 ---
 
@@ -106,42 +106,24 @@ MCP Server is now functional. All tests pass.
 
 ---
 
-## LAST SESSION (Session 6 - Sonnet 4.5)
+## LAST SESSION (Session 7 - Sonnet 4.5)
 
-**Task Delegation Planning:**
-User requested Task 2.2 broken into smaller sub-tasks to allow proper context clearing between work sessions.
+**Brief Planning Session:**
+User running low on Sonnet usage. Planned Gemini 3.0 validation for Task 2.2a.
 
 **Key Decision:**
-- Break Task 2.2 into 3 sub-tasks (2.2a, 2.2b, 2.2c) for better context management
-- Each sub-task 1-2 hours, allowing Codex to complete with fresh context
+- Gemini 3.0 will validate Codex's Task 2.2a work
+- Required reads: project_genesis.md, AI_coding_standards.md, SessionHandoff.md, task_2.2a_delegation_document.md, task_completion_report_template.md
 
 **Deliverables:**
-1. **Task 2.2a Delegation Document** - Version + Geometry Tools (6 tools)
-   - Target: 60% coverage after completion
-   - Estimated: 1.5-2 hours, $15-20
-
-2. **Task 2.2b Delegation Document** - Data Tools (3 tools)
-   - Target: 75% coverage after completion
-   - Estimated: 1.5-2 hours, $15-20
-
-3. **Task 2.2c Delegation Document** - File Tools + Documentation (2 tools)
-   - Target: 85% coverage after completion
-   - Estimated: 1-1.5 hours, $10-15
-
-4. **SessionHandoff.md Updates** - Reflected task breakdown, corrected Python version (3.12.3)
-
-**HiCAD Status:**
-- ✅ HiCAD 2025 running in background for automated testing
-- ✅ User too busy for manual validation today (automated tests sufficient)
-
-**Project Status:**
-- ✅ Ready to delegate Task 2.2a to GPT-5.2 Codex
-- ✅ Codex confirmed ready in `.venv-worker/`
-- ✅ All delegation documents created and ready for handoff
+- SessionHandoff.md update (this document)
 
 ---
 
 ## ARCHIVED SESSIONS
+
+### Session 6 (Sonnet 4.5)
+**Task Delegation Planning:** Broke Task 2.2 into 3 sub-tasks (2.2a/b/c) for context management. Created delegation documents for all 3 sub-tasks.
 
 ### Session 5 (Sonnet 4.5)
 
@@ -157,23 +139,17 @@ Recreated `.venv-worker/` after branch 002c1 update with identical package versi
 
 ## FOR NEXT SESSION
 
-**Task 2.2 - Tool Development** is ready to begin.
+**Gemini 3.0 Validation of Task 2.2a** (after Codex completes)
 
-**Environment Status:**
-- MCP Server functional with FastMCP 2.9.2
-- Both venvs verified and operational
-- 11/11 integration tests passing
+**Validation Checklist:**
+1. Run: `.venv-worker\Scripts\python.exe -m pytest tests/integration/test_mcp_server.py -v`
+2. Verify ≥60% coverage target reached
+3. Check AI_coding_standards.md compliance
+4. Grade using task_completion_report_template.md rubric
+5. Create task_2.2a_completion_report.md
 
-**Critical Instruction for Delegated AIs:**
-Use `.venv-worker/` for ALL test execution and MCP server operations:
-```bash
-.venv-worker\Scripts\python.exe -m pytest tests/integration/test_mcp_server.py -v
-```
-
-**Task 2.2 Objectives:**
-1. Implement additional HiCAD tools
-2. Test with live HiCAD connection
-3. Expand test coverage
+**Key Instruction for Gemini:**
+"Follow validation rubric in template. Check tests pass, coverage ≥60%, code follows AI_coding_standards.md. Be strict but fair."
 
 ---
 
@@ -195,4 +171,4 @@ Full session history archived to: `docs/SessionHandoff_archived_2026-01-15.md`
 
 ---
 
-**End of Handoff** | Updated 2026-01-16 (Session 5)
+**End of Handoff** | Updated 2026-01-16 (Session 7)

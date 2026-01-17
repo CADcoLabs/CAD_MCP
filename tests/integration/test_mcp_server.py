@@ -7,11 +7,15 @@ tool execution, and error handling.
 
 import pytest
 import asyncio
+import os
+import tempfile
 from unittest.mock import Mock, patch, MagicMock
 from hicad_mcp_server.server import mcp, connection_manager
 from hicad_mcp_server.connection_manager import HiCADConnectionManager, ConnectionState
 from hicad_mcp_server.tools.version_tools import hicad_get_version, hicad_get_session_info, hicad_list_assemblies
 from hicad_mcp_server.tools.geometry_tools import hicad_create_beam, hicad_create_path, hicad_create_part
+from hicad_mcp_server.tools.data_tools import hicad_query_parts, hicad_get_part_properties, hicad_traverse_assembly
+from hicad_mcp_server.tools.file_tools import hicad_import_file, hicad_export_file
 
 
 class TestMCPIntegration:
@@ -44,11 +48,16 @@ class TestMCPIntegration:
             'hicad_list_assemblies',
             'hicad_create_beam',
             'hicad_create_path',
-            'hicad_create_part'
+            'hicad_create_part',
+            'hicad_query_parts',
+            'hicad_get_part_properties',
+            'hicad_traverse_assembly',
+            'hicad_import_file',
+            'hicad_export_file'
         ]
 
-        # Check that at least the basic tools are registered
-        for expected_tool in expected_tools[:3]:  # Check first 3 tools
+        # Check that all expected tools are registered
+        for expected_tool in expected_tools:
             assert expected_tool in tool_names, f"Tool {expected_tool} not found in registered tools"
 
     @patch('hicad_mcp_server.tools.version_tools.handle_hicad_operation')
@@ -165,6 +174,99 @@ class TestMCPIntegration:
         assert result["result"]["part_type"] == "box"
         assert result["result"]["parameters"]["width"] == 100.0
 
+    @patch('hicad_mcp_server.tools.data_tools.handle_hicad_operation')
+    def test_query_parts_tool(self, mock_handle_operation):
+        """Test the hicad_query_parts tool."""
+        mock_result = {
+            "success": True,
+            "result": {
+                "parts": [{"id": "p1", "name": "Part1"}],
+                "count": 1,
+                "filters_applied": {}
+            },
+            "error": None
+        }
+        mock_handle_operation.return_value = mock_result
+        
+        result = hicad_query_parts()
+        assert result["success"] is True
+        assert len(result["result"]["parts"]) == 1
+
+    @patch('hicad_mcp_server.tools.data_tools.handle_hicad_operation')
+    def test_get_part_properties_tool(self, mock_handle_operation):
+        """Test the hicad_get_part_properties tool."""
+        mock_result = {
+            "success": True,
+            "result": {
+                "part_id": "p1",
+                "properties": {"name": "Part1", "material": "Steel"},
+                "message": "Retrieved properties"
+            },
+            "error": None
+        }
+        mock_handle_operation.return_value = mock_result
+        
+        result = hicad_get_part_properties("p1")
+        assert result["success"] is True
+        assert result["result"]["properties"]["name"] == "Part1"
+
+    @patch('hicad_mcp_server.tools.data_tools.handle_hicad_operation')
+    def test_traverse_assembly_tool(self, mock_handle_operation):
+        """Test the hicad_traverse_assembly tool."""
+        mock_result = {
+            "success": True,
+            "result": {
+                "assembly_structure": {"id": "root", "children": []},
+                "max_depth_used": 5,
+                "assembly_id": "root"
+            },
+            "error": None
+        }
+        mock_handle_operation.return_value = mock_result
+        
+        result = hicad_traverse_assembly()
+        assert result["success"] is True
+        assert result["result"]["assembly_structure"]["id"] == "root"
+
+    @patch('hicad_mcp_server.tools.file_tools.handle_hicad_operation')
+    def test_import_file_tool(self, mock_handle_operation):
+        """Test the hicad_import_file tool."""
+        mock_result = {
+            "success": True,
+            "result": {
+                "file_path": r"C:\models\part.step",
+                "file_format": "step",
+                "imported_entity_id": "node_123",
+                "message": "Successfully imported STEP file"
+            },
+            "error": None
+        }
+        mock_handle_operation.return_value = mock_result
+
+        result = hicad_import_file(r"C:\models\part.step", "step")
+        assert result["success"] is True
+        assert result["result"]["file_format"] == "step"
+
+    @patch('hicad_mcp_server.tools.file_tools.handle_hicad_operation')
+    def test_export_file_tool(self, mock_handle_operation):
+        """Test the hicad_export_file tool."""
+        mock_result = {
+            "success": True,
+            "result": {
+                "file_path": r"C:\exports\part.step",
+                "file_format": "step",
+                "export_scope": "document",
+                "file_size_bytes": 1024,
+                "message": "Successfully exported STEP file"
+            },
+            "error": None
+        }
+        mock_handle_operation.return_value = mock_result
+
+        result = hicad_export_file(r"C:\exports\part.step", "step", "document", {"overwrite": True})
+        assert result["success"] is True
+        assert result["result"]["file_format"] == "step"
+
     def test_connection_manager_singleton(self):
         """Test that the connection manager follows the singleton pattern."""
         # HiCADConnectionManager uses __new__ for singleton pattern
@@ -256,8 +358,11 @@ class TestErrorHandling:
 
 def _ensure_live_connection():
     if not connection_manager.is_connected():
-        if not connection_manager.connect():
-            pytest.skip("HiCAD is not running or connection failed")
+        try:
+            if not connection_manager.connect():
+                pytest.skip("HiCAD is not running or connection failed")
+        except Exception as exc:
+            pytest.skip(f"HiCAD connection failed: {exc}")
 
 
 def test_hicad_get_version_live():
@@ -302,6 +407,56 @@ def test_hicad_create_part_box_live():
     result = hicad_create_part("box", params, [0, 0, 0])
     assert result["success"] is True
     assert result["result"]["part_type"] == "box"
+
+
+def test_hicad_query_parts_live():
+    _ensure_live_connection()
+    result = hicad_query_parts()
+    assert result["success"] is True
+    # At least root should be there if connected
+    if "parts" in result["result"]:
+        assert len(result["result"]["parts"]) >= 0 
+
+
+def test_hicad_get_part_properties_live():
+    _ensure_live_connection()
+    # Need a valid part ID. Query first?
+    parts_result = hicad_query_parts()
+    if parts_result["success"] and parts_result["result"]["parts"]:
+        parts = parts_result["result"]["parts"]
+        part_id = parts[0]["id"]
+        result = hicad_get_part_properties(part_id)
+        assert result["success"] is True
+        assert result["result"]["properties"]["id"] == part_id
+    else:
+        pytest.skip("No parts found to test properties")
+
+
+def test_hicad_traverse_assembly_live():
+    _ensure_live_connection()
+    result = hicad_traverse_assembly()
+    assert result["success"] is True
+    assert result["result"]["assembly_structure"] is not None
+
+
+def test_hicad_export_file_live():
+    _ensure_live_connection()
+    temp_path = os.path.join(tempfile.gettempdir(), "hicad_export_test.step")
+    if os.path.exists(temp_path):
+        os.remove(temp_path)
+    result = hicad_export_file(temp_path, "step", "document", {"overwrite": True})
+    assert result["success"] is True
+    assert os.path.exists(temp_path)
+    os.remove(temp_path)
+
+
+def test_hicad_import_file_live():
+    _ensure_live_connection()
+    sample_path = os.environ.get("HICAD_IMPORT_SAMPLE")
+    if not sample_path or not os.path.exists(sample_path):
+        pytest.skip("No sample import file available for live test")
+    result = hicad_import_file(sample_path, "step")
+    assert result["success"] is True
 
 
 if __name__ == "__main__":

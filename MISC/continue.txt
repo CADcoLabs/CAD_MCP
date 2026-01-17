@@ -350,3 +350,76 @@ codex --dangerously-bypass-approvals-and-sandbox
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Implemented real FileIO-based import/export with selection handling and overwrite safety in hicad_mcp_server/tools/ 
+  file_tools.py, added full tool specs in docs/tool_specifications.md, and expanded tests to reach 89% coverage       
+  (passes the 85% target).                                                                                            
+                                                                                                                      
+  - File tools now use ISD.CAD.IO.FileIO with StepImportSettings, DXFImportSettings, and CADfix*Settings; selection   
+    exports use Scene.SelectedNodes when export_scope=selection in hicad_mcp_server/tools/file_tools.py.              
+  - Integration coverage for the 2 file tools is added in tests/integration/test_mcp_server.py, including live export/    import that skip cleanly if HiCAD/ISD isn’t available.                                                            
+  - New/expanded unit coverage added in tests/unit/test_file_tools_unit.py, tests/unit/                               
+    test_connection_manager_unit.py, tests/unit/test_config_unit.py, tests/unit/test_error_mapper_unit.py, tests/unit/    test_server_unit.py, and tests/unit/test_tool_registry_unit.py.                                                   
+  - Completion report created at docs/task_completion_reports/task_2.2_completion_report.md.                          
+                                                                                                                      
+  Tests                                                                                                               
+                                                                                                                      
+  - PYTHONPATH=. pytest tests/unit -v (88 passed)                                                                     
+  - PYTHONPATH=. pytest tests -v --cov=hicad_mcp_server --cov-report=term-missing (104 passed, 11 skipped, total      
+    coverage 89%)                                                                                                     
+                                                                                                                      
+  Unrelated Changes Noticed                                                                                           
+  I noticed modified/untracked/deleted files I didn’t touch: AI_PERFORMANCE_LOG.md, SessionHandoff.md, docs/          
+  task_completion_reports/task_2.2a_completion_report.md, hicad_mcp_server/tools/data_tools.py,                       
+  task_2.2b_delegation_document.md, docs/task_completion_reports/task_2.2b_completion_report.md, tests/unit/          
+  test_data_tools_unit.py. How would you like to proceed with those?                                                  
+                                                                                                                      
+  If you want next steps, I can:                                                                                      
+                                                                                                                      
+  1. Run the live import test once you set HICAD_IMPORT_SAMPLE to a valid STEP path.                                  
+  2. Update docs/api/mcp_server_api.md to reflect the new file tool payloads (imported entity IDs, file size,         
+     overwrite behavior).                                                                                             
+ 
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

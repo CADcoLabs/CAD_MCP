@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "hicad": {
+      "command": "C:/Users/cadco/source/repos/CAD_MCP/.venv-worker/scripts/python.exe",
+      "args": [
+        "-m",
+        "hicad_mcp_server.server",
+        "--stdio"
+      ],
+      "cwd": "C:/Users/cadco/source/repos/CAD_MCP",
+      "env": {
+        "PYTHONPATH": "C:/Users/cadco/source/repos/CAD_MCP",
+        "HICAD_API_PATH": "C:/HiCAD/exe/API"
+      },
+      "disabled": false,
+      "timeout": 30000
+    }
+  }
+}

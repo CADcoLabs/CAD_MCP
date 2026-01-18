@@ -1,0 +1,105 @@
+TASK: Build HiCAD RAG Database (Task 2.4)
+
+CONTEXT:
+- You are helping build a RAG (Retrieval-Augmented Generation) database for the HiCAD AI Assistant
+- The HiCAD help website (https://help.isdgroup.com/help/1033/2025/hicad/hicad.html) contains valuable API/COM documentation
+- The website uses JavaScript navigation (javascript:void(0) links) and frames
+- You need to extract the Table of Contents, scrape high-priority pages, and build a FAISS search index
+- The user has vision difficulties, so be extra careful and validate each step
+
+YOUR MISSION:
+Run the automated RAG setup pipeline and report results.
+
+INSTRUCTIONS:
+
+1. Change to the project directory:
+   cd C:\Users\cadco\source\repos\CAD_MCP
+
+2. Verify dependencies (optional - the script will check):
+   pip list | grep -E "playwright|sentence-transformers|faiss|beautifulsoup4"
+
+3. Run the automated setup:
+   python qwen_agent_config/run_rag_setup.py --full
+
+4. Watch for errors. The script will:
+   - Extract TOC from help site (5 min)
+   - Remove duplicate NotebookLM files (2 min)
+   - Scrape priority 5 API/COM pages (2-5 min)
+   - Update RAG configuration (instant)
+   - Build FAISS index (10-15 min)
+   - Run integration tests (2 min)
+
+   Total time: 20-30 minutes
+
+5. If it completes successfully, report:
+   - Total pages found in TOC
+   - Number of COM_FUNC pages
+   - Number of API pages
+   - Pages scraped
+   - Index file size
+   - Test results
+
+6. If it fails at any step:
+   - Copy the full error message
+   - Note which step failed
+   - Check the relevant log file:
+     * TOC extraction: Terminal output
+     * Scraping: Terminal output
+     * Index building: rag_ingestion.log
+   - Report back with: step number, error message, last successful output
+
+VALIDATION CHECKLIST:
+After completion, verify these files exist:
+- docs/hicad_help_toc_analysis.md (TOC analysis report)
+- docs/hicad_help_toc.json (TOC data)
+- rag_data/dedup_report.txt (deduplication report)
+- rag_data/official_docs/help_scraped/*.html (scraped pages)
+- rag_data/qwen_rag.index (FAISS index)
+- rag_data/qwen_rag.meta (metadata)
+
+EXPECTED RESULTS:
+- TOC should find 200-400 pages
+- 40-60 priority 5 pages (COM_FUNC, API methods)
+- 80-150 priority 4 pages (Geometry, Actions)
+- Index should be 10-50 MB
+- Tests should mostly PASS (some may SKIP)
+
+WHAT TO DO IF ERRORS OCCUR:
+
+If "Playwright not installed":
+  python -m playwright install chromium
+
+If "Module not found":
+  pip install sentence-transformers faiss-cpu beautifulsoup4 playwright
+
+If TOC extraction fails:
+  Try: python qwen_agent_config/run_rag_setup.py --toc-only
+  Then check: docs/hicad_help_toc_analysis.md
+
+If scraping fails:
+  The TOC extraction should still succeed
+  You can scrape manually later
+
+If index building fails:
+  Check: rag_ingestion.log
+  Look for memory errors or missing files
+
+IMPORTANT NOTES:
+- This is a long-running task (20-30 min), be patient
+- The embedding generation step is slowest (10-15 min)
+- If interrupted, you can resume from failed step using manual prompts in PROMPTS_FOR_HAIKU.md
+- The user cannot see well, so be descriptive in your reports
+
+ALTERNATIVE (if full script fails):
+Run just the TOC extraction to see what's available:
+  python qwen_agent_config/run_rag_setup.py --toc-only
+
+Then review the analysis:
+  cat docs/hicad_help_toc_analysis.md | head -100
+
+This will show what API/COM pages are available on the help site.
+
+DETAILED INSTRUCTIONS (if needed):
+See: PROMPTS_FOR_HAIKU.md for 7 detailed prompts with step-by-step validation.
+
+BEGIN TASK NOW.

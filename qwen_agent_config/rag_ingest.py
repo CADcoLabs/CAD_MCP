@@ -129,30 +129,87 @@ class HiCADRAG:
         else:
             logging.warning("No existing database found.")
 
-    def query(self, query_text: str, top_k: int = 5) -> List[Dict[str, Any]]:
+    def query(self, query_text: str, top_k: int = 5,
+              include_types: List[str] = None,
+              exclude_types: List[str] = None) -> List[Dict[str, Any]]:
+        """
+        Query the RAG database with optional type filtering.
+
+        Args:
+            query_text: The search query
+            top_k: Number of results to return (before filtering)
+            include_types: Only include these types (e.g., ["api_doc", "api_class"])
+            exclude_types: Exclude these types (e.g., ["code_example", "code_snippet"])
+
+        Returns:
+            List of results with score and metadata
+
+        Notes:
+            - By default, excludes code examples to prevent pollution
+            - Pass exclude_types=[] to include all types
+            - include_types takes precedence over exclude_types
+        """
+        # Smart default: exclude code unless explicitly requested
+        if exclude_types is None and include_types is None:
+            exclude_types = ["code_example", "code_snippet"]
+
         embedding = self.model.encode([query_text]).astype('float32')
-        distances, indices = self.index.search(embedding, top_k)
-        
+
+        # Retrieve more candidates for filtering (3x top_k)
+        search_k = min(top_k * 3, len(self.metadata))
+        distances, indices = self.index.search(embedding, search_k)
+
         results = []
         for i, idx in enumerate(indices[0]):
             if idx != -1 and idx < len(self.metadata):
                 meta = self.metadata[idx]
+                doc_type = meta.get('type', 'unknown')
+
+                # Apply filtering
+                if include_types is not None:
+                    if doc_type not in include_types:
+                        continue
+                elif exclude_types is not None:
+                    if doc_type in exclude_types:
+                        continue
+
                 results.append({
                     "score": float(distances[0][i]),
                     "metadata": meta
-                    # We could store content in metadata if we want to return it, 
-                    # but usually we want to return the content. 
-                    # Wait, I didn't save the content in metadata in ingest().
-                    # I should fix that to make the RAG useful!
                 })
+
+                # Stop once we have enough filtered results
+                if len(results) >= top_k:
+                    break
+
         return results
 
 if __name__ == "__main__":
     rag = HiCADRAG("qwen_agent_config/rag_config.json")
     rag.ingest()
-    
-    # Test Query
-    print("\nTesting Query: 'Create a beam'")
+
+    # Test Query - Default (excludes code)
+    print("\n=== Test 1: Default Query (docs only) ===")
+    print("Query: 'Create a beam'")
     results = rag.query("Create a beam")
     for r in results:
         print(f"[{r['score']:.4f}] {r['metadata'].get('class_name', 'Unknown')} - {r['metadata'].get('type')}")
+
+    # Test Query - Include All Types
+    print("\n=== Test 2: Include All Types (with code) ===")
+    print("Query: 'Create a beam'")
+    results = rag.query("Create a beam", exclude_types=[])
+    for r in results:
+        source = r['metadata'].get('source', 'Unknown')
+        doc_type = r['metadata'].get('type')
+        print(f"[{r['score']:.4f}] {doc_type} - {source}")
+
+    # Test Query - Code Examples Only
+    print("\n=== Test 3: Code Examples Only ===")
+    print("Query: 'HiCAD connection'")
+    results = rag.query("HiCAD connection", include_types=["code_example", "code_snippet"])
+    for r in results:
+        source = r['metadata'].get('source', 'Unknown')
+        doc_type = r['metadata'].get('type')
+        name = r['metadata'].get('name', 'N/A')
+        print(f"[{r['score']:.4f}] {doc_type} - {name} ({os.path.basename(source)})")

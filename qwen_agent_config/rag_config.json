@@ -28,14 +28,26 @@
       "processor": "html_processor"
     },
     {
+      "type": "notebooklm_exports",
+      "path": "rag_data/official_docs/NotebookLM_Export/Sources/*.html",
+      "processor": "html_processor",
+      "notes": "NotebookLM exports from training PDFs, YouTube transcripts, and help pages"
+    },
+    {
       "type": "code_examples",
-      "path": "docs/docs_gemini/HicadCommunity/**/*.cs",
+      "path": "rag_data/HicadCommunity/*.cs",
       "processor": "example_processor"
     },
     {
       "type": "code_examples_python",
       "path": "hicad_mcp_server/prototypes/*.py",
       "processor": "example_processor"
+    },
+    {
+      "type": "web_scraped_help",
+      "path": "rag_data/official_docs/help_scraped/*.html",
+      "processor": "html_processor",
+      "notes": "Priority COM/API pages from help.isdgroup.com"
     }
   ]
 }

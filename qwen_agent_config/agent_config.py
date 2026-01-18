@@ -1,0 +1,162 @@
+"""
+Qwen-Agent configuration for HiCAD AI Assistant
+
+This module initializes the Qwen-Agent with:
+1. MCP client connection to HiCAD MCP server
+2. RAG database integration (from Task 1.4)
+3. System prompt defining agent behavior
+4. Local LLM configuration (LM Studio endpoint)
+"""
+
+import os
+import json
+import logging
+from typing import Optional, Dict, Any, List
+from qwen_agent.agents import Assistant
+from qwen_agent.tools import MCPManager
+
+# Set up logging
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
+
+# Project paths
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CONFIG_DIR = os.path.join(PROJECT_ROOT, "qwen_agent_config")
+MCP_CONFIG_PATH = os.path.join(CONFIG_DIR, "mcp_servers.json")
+SYSTEM_PROMPT_PATH = os.path.join(CONFIG_DIR, "system_prompt.txt")
+RAG_INDEX_PATH = os.path.join(PROJECT_ROOT, "rag_data", "hicad_faiss.index")
+
+def load_system_prompt() -> str:
+    """Load system prompt from file"""
+    if os.path.exists(SYSTEM_PROMPT_PATH):
+        with open(SYSTEM_PROMPT_PATH, "r", encoding="utf-8") as f:
+            return f.read()
+    return "You are a helpful assistant."
+
+def create_agent(
+    model_server: str = "http://localhost:1234/v1",  # LM Studio default
+    model_name: str = "qwen3-7b-thinking",
+    use_rag: bool = True,
+    verbose: bool = True
+) -> Assistant:
+    """
+    Create and configure the HiCAD AI Assistant agent
+
+    Args:
+        model_server: OpenAI-compatible API endpoint (LM Studio)
+        model_name: Model identifier
+        use_rag: Whether to enable RAG for HiCAD API knowledge
+        verbose: Enable debug logging
+
+    Returns:
+        Configured Qwen-Agent Assistant instance
+    """
+    if verbose:
+        logger.setLevel(logging.DEBUG)
+
+    # 1. Initialize MCP Tools
+    mcp_tools = []
+    if os.path.exists(MCP_CONFIG_PATH):
+        try:
+            with open(MCP_CONFIG_PATH, "r") as f:
+                mcp_config = json.load(f)
+            
+            logger.info(f"Loading MCP config from {MCP_CONFIG_PATH}")
+            mcp_manager = MCPManager()
+            # initConfig returns a list of tool instances
+            mcp_tools = mcp_manager.initConfig(mcp_config)
+            logger.info(f"Loaded {len(mcp_tools)} MCP tools: {[t.name for t in mcp_tools]}")
+        except Exception as e:
+            logger.error(f"Failed to load MCP tools: {e}")
+            # Do not crash, just continue without MCP tools (or raise if critical)
+            # raising to ensure we catch issues in tests
+            raise e
+    else:
+        logger.warning(f"MCP config not found at {MCP_CONFIG_PATH}")
+
+    # 2. Configure LLM
+    llm_cfg = {
+        "model": model_name,
+        "model_server": model_server,
+        "api_key": "not-needed",
+        "generate_cfg": {
+            "top_p": 0.8,
+            "temperature": 0.7,
+            "max_tokens": 2000,
+            "repetition_penalty": 1.05,
+        }
+    }
+
+    # 3. Configure RAG (Knowledge Base)
+    # Qwen-Agent can use a custom knowledge base with pre-built FAISS index
+    # We load the HiCAD RAG database built from Task 2.4
+
+    extra_kwargs = {}
+    if use_rag:
+        # Check for pre-built FAISS index from rag_ingest.py
+        rag_index_file = os.path.join(PROJECT_ROOT, "rag_data", "qwen_rag.index")
+        rag_meta_file = os.path.join(PROJECT_ROOT, "rag_data", "qwen_rag.meta")
+
+        if os.path.exists(rag_index_file) and os.path.exists(rag_meta_file):
+            logger.info(f"Found RAG index at {rag_index_file}")
+            # Qwen-Agent's Assistant can accept 'files' parameter for RAG
+            # For pre-built index, we may need a custom retrieval wrapper
+            # For now, we'll note this is available but may need custom integration
+            extra_kwargs['rag_available'] = True
+            logger.warning("RAG index exists but custom integration may be needed")
+        else:
+            logger.warning(f"RAG index not found. Run: python qwen_agent_config/rag_ingest.py")
+            extra_kwargs['rag_available'] = False
+
+    # 4. Load System Prompt
+    system_prompt = load_system_prompt()
+
+    # 5. Create Agent
+    agent = Assistant(
+        llm=llm_cfg,
+        function_list=mcp_tools,  # Pass MCP tools here
+        system_message=system_prompt,
+        name="HiCAD Assistant",
+        description="AI assistant for HiCAD 2025 automation",
+        **extra_kwargs
+    )
+
+    return agent
+
+def get_agent_info(agent: Assistant) -> Dict[str, Any]:
+    """Get agent configuration and available tools"""
+    tools = agent.function_map.keys() if hasattr(agent, 'function_map') else []
+
+    # Check if RAG index exists
+    rag_index_file = os.path.join(PROJECT_ROOT, "rag_data", "qwen_rag.index")
+    rag_enabled = os.path.exists(rag_index_file)
+
+    return {
+        "name": agent.name,
+        "description": agent.description,
+        "tools_available": len(tools),
+        "tool_names": list(tools),
+        "rag_enabled": rag_enabled,
+        "rag_index_path": rag_index_file if rag_enabled else None
+    }
+
+if __name__ == "__main__":
+    # Test agent initialization
+    print("Initializing HiCAD AI Assistant...")
+
+    try:
+        agent = create_agent(verbose=True)
+        info = get_agent_info(agent)
+
+        print("\n✅ Agent initialized successfully!")
+        print(f"Name: {info['name']}")
+        print(f"Tools available: {info['tools_available']}")
+        print(f"Tool names: {info['tool_names']}")
+        
+        # We don't run a query here to avoid hanging if no LLM server is up
+        # unless we mock it.
+
+    except Exception as e:
+        print(f"\n❌ Error initializing agent: {e}")
+        import traceback
+        traceback.print_exc()

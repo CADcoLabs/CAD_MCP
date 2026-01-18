@@ -73,12 +73,26 @@ mcp_server.log
 exports/temp/
 
 # ============================================
-# RAG Database
+# RAG Database & Generated Data
 # ============================================
 # Vector database files (large binaries)
 rag_data/*.db
 rag_data/*.index
+rag_data/*.meta
 rag_data/vectorstore/
+
+# Scraped web pages (2,359+ HTML files, ~10MB)
+rag_data/official_docs/help_scraped/
+rag_data/scraping_checkpoint.json
+
+# NotebookLM exports (large HTML files)
+rag_data/official_docs/NotebookLM_Export/
+
+# Deduplication reports
+rag_data/dedup_report.txt
+
+# RAG ingestion logs
+rag_ingestion.log
 
 # Keep structure and examples
 !rag_data/.gitkeep
@@ -176,6 +190,34 @@ tmp/
 !templates/**/*
 
 # ============================================
-# Ignored Documentation Sources
+# Large Documentation Sources
 # ============================================
+# HiCAD API HTML documentation (8,731 files, ~4-5MB)
+docs/docs_codex/HiCAD_API/
+
+# Old NotebookLM exports
 rag_data/official_docs/drive-download-20260116T030338Z-1-001/NotebookLM_Export/
+
+# TOC extraction files
+docs/hicad_help_toc.json
+docs/hicad_help_toc_OLD.json
+
+# ============================================
+# Web Scraping & Authentication
+# ============================================
+# Browser cookies (sensitive)
+cookies.txt
+*.cookies
+
+# Scraping scripts output
+rag_data/official_docs/*.json
+
+# ============================================
+# Large Tool Output Files
+# ============================================
+# Claude Code persisted outputs (can be large)
+.claude/
+
+# Tool result caches
+tool-results/
+*.txt.large

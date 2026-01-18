@@ -77,10 +77,15 @@ register_all_tools(mcp, connection_manager)
 
 
 if __name__ == "__main__":
+    import sys
+    
     # Load configuration for server host/port
     config = ServerConfig.load_from_env()
 
-    logger.info(f"Starting HiCAD MCP Server on {config.host}:{config.port}")
-
-    # Run the server
-    mcp.run(host=config.host, port=config.port)
+    if "--stdio" in sys.argv:
+        logger.info("Starting HiCAD MCP Server in Stdio mode")
+        mcp.run(transport="stdio")
+    else:
+        logger.info(f"Starting HiCAD MCP Server on {config.host}:{config.port}")
+        # Run the server
+        mcp.run(host=config.host, port=config.port)

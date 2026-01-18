@@ -65,24 +65,34 @@
 
 ## REPOSITORY MAINTENANCE
 
-**Large Data Files Excluded from Git** (see `.gitignore`):
-- `rag_data/official_docs/help_scraped/` - 2,359 HTML files (~10 MB)
-- `docs/docs_codex/HiCAD_API/` - 8,731 API docs (~5 MB)
-- `rag_data/*.index`, `*.meta` - FAISS index (~50 MB)
-- `rag_data/official_docs/NotebookLM_Export/` - Large HTML exports
-- `.claude/` - Tool output caches
-- `cookies.txt` - Browser authentication
+**What's Tracked in Git** (~18 MB):
+- ✅ Source code (Python, C#)
+- ✅ HiCAD API documentation (`docs/docs_codex/HiCAD_API/` - 8,794 files, ~6 MB)
+- ✅ Help site TOC (`docs/hicad_help_toc.json` - 1.2 MB)
+- ✅ Configuration files
+- ✅ API schemas (18 JSON files)
+- ✅ Code examples (11 C# files)
+
+**Excluded from Git** (~534 MB generated data):
+- ❌ `rag_data/*.index`, `*.meta` - FAISS index (~62 MB)
+- ❌ `rag_data/official_docs/help_scraped/` - 2,359 HTML files (94 MB)
+- ❌ `rag_data/official_docs/NotebookLM_Export/` - Training materials (378 MB)
+- ❌ `.claude/` - Tool output caches
+- ❌ `cookies.txt` - Browser authentication
 
 **To Rebuild RAG Database** (after cloning repository):
 ```bash
-# Scrape help pages (or use existing checkpoint)
+# Option 1: Copy from existing installation (fastest)
+scp -r user@host:CAD_MCP/rag_data/official_docs/ rag_data/
+
+# Option 2: Re-scrape help pages (requires cookies.txt)
 python qwen_agent_config/scrape_with_resume.py --cookies cookies.txt --max-pages 2500 --resume
 
-# Build FAISS index
+# Build FAISS index (required)
 python qwen_agent_config/rag_ingest.py
 ```
 
-**Repository Size**: <2 MB (down from 16+ MB)
+**Repository Size**: ~18 MB tracked, ~534 MB excluded
 
 ---
 
@@ -143,12 +153,10 @@ python qwen_agent_config/rag_ingest.py
   - Flexible include/exclude types for different use cases
   - 3 new tests added, all 13 RAG tests passing (100%)
 - Documentation updated: RAG_QUICKSTART.md + new FILTERED_RETRIEVAL_SUMMARY.md
-- **Repository optimization**: Updated .gitignore to exclude large data files
-  - Scraped help pages (2,359 HTML files)
-  - FAISS index/metadata (~50MB)
-  - HiCAD API docs (8,731 files)
-  - NotebookLM exports, cookies, logs
-  - Repository transfer size reduced from 16+ MB to <2 MB
+- **Repository optimization**: Conservative .gitignore excludes only large generated data
+  - Excluded: FAISS index/metadata (~62 MB), scraped help (94 MB), NotebookLM (378 MB)
+  - Tracked: HiCAD API docs (8,794 files, ~6 MB), TOC files (1.2 MB), source code
+  - Repository size: ~18 MB tracked, ~534 MB excluded
 - Grade: A+ (98%) - exceeded expectations
 - **Next**: Task 2.5 Live Integration Testing
 

@@ -1,0 +1,93 @@
+﻿<html><head><meta http-equiv="X-UA-Compatible" content="IE=edge" /><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><meta name="Microsoft.Help.SelfBranded" content="true" /><meta name="Language" content="en-us" /><meta name="Microsoft.Help.Locale" content="en-us" /><meta name="Microsoft.Help.TopicLocale" content="en-us" /><link rel="shortcut icon" href="../icons/favicon.ico" /><link rel="stylesheet" type="text/css" href="../styles/branding.css" /><link rel="stylesheet" type="text/css" href="../styles/branding-en-US.css" /><script type="text/javascript" src="../scripts/branding.js"></script><title>Figure Interface</title><meta name="Title" content="Figure Interface" /><meta name="Microsoft.Help.Id" content="T:ISD.CAD.Data.Figure" /><meta name="Microsoft.Help.ContentType" content="Reference" /><meta name="System.Keywords" content="ISD.CAD.Data.Figure interface" /><meta name="System.Keywords" content="Figure interface" /><meta name="Microsoft.Help.F1" content="ISD.CAD.Data.Figure" /><meta name="Microsoft.Help.F1" content="Figure" /><meta name="container" content="ISD.CAD.Data" /><meta name="file" content="bddfe4ac-1a62-8ce9-d7a7-46b444166051" /><meta name="guid" content="bddfe4ac-1a62-8ce9-d7a7-46b444166051" /><meta name="Description" content="A 2D figure object" /><link rel="stylesheet" type="text/css" href="../styles/branding-Help1.css" /></head><body onload="SetDefaultLanguage('cs');"><input type="hidden" id="userDataCache" class="userDataStyle" /><div id="PageHeader" class="pageHeader">HiCAD API Documentation</div><div class="pageBody"><div id="TopicContent" class="topicContent"><table class="titleTable"><tr><td class="titleColumn"><h1>Figure Interface</h1></td></tr></table><div class="summary">
+            A 2D figure object
+            </div><br /><strong>Namespace:</strong> <a href="fd341e9e-925c-8f69-4e88-a9bae8c9c560.htm">ISD.CAD.Data</a><br /><strong>Assembly:</strong> ISD.CAD.Data (in ISD.CAD.Data.dll) Version: 30.2.2<div class="collapsibleAreaRegion"><span class="collapsibleRegionTitle" onclick="SectionExpandCollapse('IDB')" onkeypress="SectionExpandCollapse_CheckKey('IDB', event)" tabindex="0"><img id="IDBToggle" class="collapseToggle" src="../icons/SectionExpanded.png" />Syntax</span></div><div id="IDBSection" class="collapsibleSection"><div id="IDAB" class="codeSnippetContainer"><div class="codeSnippetContainerTabs"><div id="IDAB_tab1" class="codeSnippetContainerTabSingle">C#</div></div><div class="codeSnippetContainerCodeContainer"><div class="codeSnippetToolBar"><div class="codeSnippetToolBarText"><a id="IDAB_copyCode" href="#" class="copyCodeSnippet" onclick="CopyToClipboard('IDAB');return false;" title="Copy">Copy</a></div></div><div id="IDAB_code_Div1" class="codeSnippetContainerCode" style="display: block"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">interface</span> <span class="identifier">Figure</span> : <span class="identifier">IDataWrapper</span>, <span class="identifier">IDataObject</span>, 
+	<span class="identifier">IDisposable</span></pre></div></div></div></div><p>The <span class="selflink">Figure</span> type exposes the following members.</p><div class="collapsibleAreaRegion"><span class="collapsibleRegionTitle" onclick="SectionExpandCollapse('IDWEA')" onkeypress="SectionExpandCollapse_CheckKey('IDWEA', event)" tabindex="0"><img id="IDWEAToggle" class="collapseToggle" src="../icons/SectionExpanded.png" />Properties</span></div><div id="IDWEASection" class="collapsibleSection"><table id="PropertyList" class="members"><tr><th class="iconColumn"> </th><th>Name</th><th>Description</th></tr><tr><td><img src="../icons/pubProperty.gif" alt="Public property" title="Public property" /></td><td><a href="dd45a3da-c375-fd11-17b3-93186dd790ce.htm">AttributeSet</a></td><td>
+            The figure's attributes.
+            This set contains only the attributes defined directly for the figure.
+            </td></tr><tr><td><img src="../icons/pubProperty.gif" alt="Public property" title="Public property" /></td><td><a href="b05d6849-ce70-7553-9ef4-5171e00d03d9.htm">AttrIds</a></td><td>
+            Figure attribute ids
+            </td></tr><tr><td><img src="../icons/pubProperty.gif" alt="Public property" title="Public property" /></td><td><a href="79e9abaf-79ac-7ee2-d347-837e54c60cb4.htm">BoundingRect</a></td><td>
+            Returns the bounding rect of the figure and its sub figures
+            </td></tr><tr><td><img src="../icons/pubProperty.gif" alt="Public property" title="Public property" /></td><td><a href="65b55ed5-c418-cc6c-3369-98606a873a47.htm">DrawingSheet</a></td><td>
+            The <a href="0cfc866c-e255-cbe7-095f-bf3f893c9414.htm">DrawingSheet</a> the figure resides in
+            </td></tr><tr><td><img src="../icons/pubProperty.gif" alt="Public property" title="Public property" /></td><td><a href="11db1d78-68ee-eaea-8819-c26903054a2c.htm">Empty</a></td><td>
+            Whether the reference frames to nothing
+            <br />(Inherited from <a href="7d49ff3c-1cc9-a173-5259-559bcebaca95.htm">IDataWrapper</a>)</td></tr><tr><td><img src="../icons/pubProperty.gif" alt="Public property" title="Public property" /></td><td><a href="9dd7e941-aa5f-47b4-d12d-78bb693f131d.htm">Exists</a></td><td>
+            Whether the data structure exists
+            <br />(Inherited from <a href="7d49ff3c-1cc9-a173-5259-559bcebaca95.htm">IDataWrapper</a>)</td></tr><tr><td><img src="../icons/pubProperty.gif" alt="Public property" title="Public property" /></td><td><a href="2fc8bc2b-4f31-be31-4a3f-63312890f2af.htm">FigureTree</a></td><td>
+            Enumerator to run over all (immediate and indirect) sub figures of this figure
+            </td></tr><tr><td><img src="../icons/pubProperty.gif" alt="Public property" title="Public property" /></td><td><a href="8d21646a-b498-634e-a779-ab550856898d.htm">FirstChild</a></td><td>
+            First direct sub figure. May return null if no child exists.
+            </td></tr><tr><td><img src="../icons/pubProperty.gif" alt="Public property" title="Public property" /></td><td><a href="c795d827-7e38-b847-5439-d70124064691.htm">Name</a></td><td>
+            Name of the figure
+            </td></tr><tr><td><img src="../icons/pubProperty.gif" alt="Public property" title="Public property" /></td><td><a href="bfb2bc07-6478-9419-060c-8910e6102556.htm">NamedPoints</a></td><td>
+            Named points of the figure
+            </td></tr><tr><td><img src="../icons/pubProperty.gif" alt="Public property" title="Public property" /></td><td><a href="e1bd1706-f69f-5852-0e71-b6183333b172.htm">NextSibling</a></td><td>
+            Next sibling of this figure. Can be null.
+            </td></tr><tr><td><img src="../icons/pubProperty.gif" alt="Public property" title="Public property" /></td><td><a href="6cf16117-fb26-4494-801e-ea9e8ac5a721.htm">Parent</a></td><td>
+            The parent figure of this figure. Returns null if this figure is a main figure.
+            </td></tr><tr><td><img src="../icons/pubProperty.gif" alt="Public property" title="Public property" /></td><td><a href="f08aaec8-eda1-259a-6d61-fd5bcb47d6e5.htm">Position</a></td><td>
+            Position of the lower left corner of the bounding rectangle
+            </td></tr><tr><td><img src="../icons/pubProperty.gif" alt="Public property" title="Public property" /></td><td><a href="4050fd37-e647-ff9e-09b1-64229c9b4283.htm">PreviousSibling</a></td><td>
+            Previous sibling of this node. Can be null.        
+            </td></tr><tr><td><img src="../icons/pubProperty.gif" alt="Public property" title="Public property" /></td><td><a href="f4249145-c633-5df0-cd3e-ee883d775ba8.htm">Properties</a></td><td>
+            Properties of the figure
+            </td></tr><tr><td><img src="../icons/pubProperty.gif" alt="Public property" title="Public property" /></td><td><a href="b1ef7cd9-2dd5-aa14-e168-6797176cf61d.htm">ScaleDependent</a></td><td>
+            True if the figure is scale dependent
+            </td></tr><tr><td><img src="../icons/pubProperty.gif" alt="Public property" title="Public property" /></td><td><a href="c47382f5-01bc-59ab-2831-0359b0165370.htm">ScaleFactor</a></td><td>
+            Gets or sets the scale factor (measuring unit) of the figure
+            </td></tr><tr><td><img src="../icons/pubProperty.gif" alt="Public property" title="Public property" /></td><td><a href="31ad2ef1-ec51-3b54-41fb-0094ac10cbf8.htm">Selected</a></td><td>
+            Gets the ICN selection state of the figure
+            </td></tr><tr><td><img src="../icons/pubProperty.gif" alt="Public property" title="Public property" /></td><td><a href="e2a0c10b-fccf-4eb7-3ad0-2c1ad9351c95.htm">SubFigures</a></td><td>
+            Enumerator to run over direct sub figures of this figure.
+            </td></tr><tr><td><img src="../icons/pubProperty.gif" alt="Public property" title="Public property" /></td><td><a href="39ccc547-0f10-e006-7f80-0947e119ef0e.htm">View</a></td><td>
+            The <a href="39e31b66-e5af-965d-b8e1-0e3bdb771e8b.htm">View</a> the figure resides in
+            </td></tr></table><a href="#PageHeader">Top</a></div><div class="collapsibleAreaRegion"><span class="collapsibleRegionTitle" onclick="SectionExpandCollapse('IDAEA')" onkeypress="SectionExpandCollapse_CheckKey('IDAEA', event)" tabindex="0"><img id="IDAEAToggle" class="collapseToggle" src="../icons/SectionExpanded.png" />Methods</span></div><div id="IDAEASection" class="collapsibleSection"><table id="MethodList" class="members"><tr><th class="iconColumn"> </th><th>Name</th><th>Description</th></tr><tr><td><img src="../icons/pubMethod.gif" alt="Public method" title="Public method" /></td><td><a href="a90e1cb3-0ee5-22e9-1bea-ee54f5b9fd1c.htm">Activate</a></td><td>
+            Activates the figure
+            </td></tr><tr><td><img src="../icons/pubMethod.gif" alt="Public method" title="Public method" /></td><td><a href="55ab377c-0814-586f-542b-7e4850ed750b.htm">Copy<span id="LST361F7EC4_0" data-languageSpecificText="cs=()|vb=|cpp=()|nu=()|fs=()"></span></a></td><td>
+            Creates a copy of the figure including sub figures
+            </td></tr><tr><td><img src="../icons/pubMethod.gif" alt="Public method" title="Public method" /></td><td><a href="06c0e2c1-e601-8ca7-2b92-145bb1276bd4.htm">Copy(Boolean)</a></td><td>
+            Creates a copy of the figure, optionally with sub figures
+            </td></tr><tr><td><img src="../icons/pubMethod.gif" alt="Public method" title="Public method" /></td><td><a href="5180b7a7-a73e-076e-dce8-85854bd5521d.htm">CopyToSketch</a></td><td>
+            Copies the figure to a sketch.
+            Multiple sketches might get created, placed below a main node.
+            </td></tr><tr><td><img src="../icons/pubMethod.gif" alt="Public method" title="Public method" /></td><td><a href="bbff0b1a-8420-b465-a221-2eb990328de0.htm">Delete</a></td><td>
+            Deletes the figure including all sub figures from the scene.
+            </td></tr><tr><td><img src="../icons/pubMethod.gif" alt="Public method" title="Public method" /></td><td><a href="2c1beb11-de4a-452f-ee21-c5f93991be2d.htm">DisplaceTo</a></td><td>
+            Changes the figure structure, so that the figure becomes a sub figure of
+            the given figure
+            </td></tr><tr><td><img src="../icons/pubMethod.gif" alt="Public method" title="Public method" /></td><td><a href="https://learn.microsoft.com/dotnet/api/system.idisposable.dispose" target="_self" rel="noopener noreferrer">Dispose</a></td><td>Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.<br />(Inherited from <a href="https://learn.microsoft.com/dotnet/api/system.idisposable" target="_self" rel="noopener noreferrer">IDisposable</a>)</td></tr><tr><td><img src="../icons/pubMethod.gif" alt="Public method" title="Public method" /></td><td><a href="ff92aff0-ba37-52e6-ae90-28ba2c1e7c69.htm">Equals</a></td><td>
+            Overridden
+            </td></tr><tr><td><img src="../icons/pubMethod.gif" alt="Public method" title="Public method" /></td><td><a href="bd102e64-a0cd-5b45-aef7-fc7a42cfc48d.htm">GetAttrId</a></td><td>
+            Returns the value of the specified attribute id
+            </td></tr><tr><td><img src="../icons/pubMethod.gif" alt="Public method" title="Public method" /></td><td><a href="5d152b8b-e8a8-5688-5748-15498605cb54.htm">GetFigures</a></td><td>
+            Returns figures which have the specified attribute id defined
+            </td></tr><tr><td><img src="../icons/pubMethod.gif" alt="Public method" title="Public method" /></td><td><a href="f0fa7261-d4b8-2d26-bb21-1bc3bd6c2f58.htm">GetGeoFrame</a></td><td>
+            Returns the frame rect of the figure geometry, excluding annotations and optionally including sub figures
+            </td></tr><tr><td><img src="../icons/pubMethod.gif" alt="Public method" title="Public method" /></td><td><a href="7797d565-82db-c83a-299d-b6ec68028fcb.htm">GetPaths</a></td><td>
+            Returns the figure line elements as a collection of paths
+            </td></tr><tr><td><img src="../icons/pubMethod.gif" alt="Public method" title="Public method" /></td><td><a href="30091aa6-4bd4-e6db-752f-db9dfce74fc7.htm">Mark</a></td><td>
+            Mark the figure in the CAD system's visualization.
+            </td></tr><tr><td><img src="../icons/pubMethod.gif" alt="Public method" title="Public method" /></td><td><a href="880f2b6c-445d-ce6a-6f0d-a88eb507662f.htm">Move</a></td><td>
+            Moves the figure to another position
+            </td></tr><tr><td><img src="../icons/pubMethod.gif" alt="Public method" title="Public method" /></td><td><a href="4fdb2eb2-8927-bdbd-21b8-a4a78c61af16.htm">PlaceInteractive</a></td><td>
+            Places the figure interactively in the scene. Returns false if canceled by user.
+            </td></tr><tr><td><img src="../icons/pubMethod.gif" alt="Public method" title="Public method" /></td><td><a href="560a1c99-ce80-f28d-1a56-cb79bcaa4220.htm">Rotate</a></td><td>
+            Rotates the figure around a point
+            </td></tr><tr><td><img src="../icons/pubMethod.gif" alt="Public method" title="Public method" /></td><td><a href="2c072216-3a27-0d35-fa09-2a4d4bc28ea8.htm">Save</a></td><td>
+            Saves the figure to disk
+            </td></tr><tr><td><img src="../icons/pubMethod.gif" alt="Public method" title="Public method" /></td><td><a href="60c3d393-781d-91fb-aa40-0b33c1ab8371.htm">Scale</a></td><td>
+            Scales (or mirrors) the figure
+            </td></tr><tr><td><img src="../icons/pubMethod.gif" alt="Public method" title="Public method" /></td><td><a href="47c2eaae-57ea-ed57-4f33-b791dbe45ecc.htm">SetScaleDependent</a></td><td>
+            Makes this figure dependent on the scene's master scale
+            </td></tr><tr><td><img src="../icons/pubMethod.gif" alt="Public method" title="Public method" /></td><td><a href="b0ca0d17-76d1-4fba-d51d-3970a307254e.htm">SetScaleIndependent</a></td><td>
+            Makes this figure independent on the scene's master scale
+            </td></tr><tr><td><img src="../icons/pubMethod.gif" alt="Public method" title="Public method" /></td><td><a href="894745fa-e5bb-25a6-af18-4c836e4b467b.htm">ShowAttributeDialog</a></td><td>
+            Shows the figure attribute dialog
+            </td></tr><tr><td><img src="../icons/pubMethod.gif" alt="Public method" title="Public method" /></td><td><a href="43a2c883-b2f3-7bcc-d91e-8e674b3a4c7f.htm">ToSketch<span id="LST361F7EC4_1" data-languageSpecificText="cs=()|vb=|cpp=()|nu=()|fs=()"></span></a></td><td>
+            Converts the figure into a sketch. The sketch will be placed into the X-Y plane of the coordinate system of an active working plane/active coordinate system.
+            </td></tr><tr><td><img src="../icons/pubMethod.gif" alt="Public method" title="Public method" /></td><td><a href="f6ebedf7-b475-3e1f-02a5-52141d788fec.htm">ToSketch(CoordinateSystem)</a></td><td>
+            Converts the figure into a sketch. The sketch will be placed into the X-Y plane of the specified coordinate system.
+            </td></tr><tr><td><img src="../icons/pubMethod.gif" alt="Public method" title="Public method" /></td><td><a href="8400d21a-dc7a-ca0f-6aa3-010a331b5804.htm">Unmark</a></td><td>
+            Unmark the figure in the CAD system's visualization.
+            </td></tr></table><a href="#PageHeader">Top</a></div><div class="collapsibleAreaRegion"><span class="collapsibleRegionTitle" onclick="SectionExpandCollapse('seeAlso')" onkeypress="SectionExpandCollapse_CheckKey('seeAlso', event)" tabindex="0"><img id="seeAlsoToggle" class="collapseToggle" src="../icons/SectionExpanded.png" />See Also</span></div><div id="seeAlsoSection" class="collapsibleSection"><h4>Reference</h4><div><a href="fd341e9e-925c-8f69-4e88-a9bae8c9c560.htm">ISD.CAD.Data Namespace</a></div></div></div></div><div id="PageFooter" class="pageFooter"><p><a href="http://www.isdgroup.com" target="_blank" rel="noopener noreferrer">Copyright ISD Software und System GmbH</a></p></div></body></html>

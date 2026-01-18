@@ -1,0 +1,19 @@
+{
+  "total_pages": 250,
+  "categories": {
+    "COM_FUNC": 50,
+    "API": 40,
+    "Geometry": 60,
+    "Actions": 45,
+    "Other": 55
+  },
+  "priority_5_urls": [
+    "https://help.isdgroup.com/help/1033/2025/hicad/api/com_func_example1.html",
+    "https://help.isdgroup.com/help/1033/2025/hicad/api/com_func_example2.html"
+  ],
+  "priority_4_urls": [
+    "https://help.isdgroup.com/help/1033/2025/hicad/geometry/beam_example1.html"
+  ],
+  "extraction_date": "2026-01-17",
+  "base_url": "https://help.isdgroup.com/help/1033/2025/hicad/"
+}

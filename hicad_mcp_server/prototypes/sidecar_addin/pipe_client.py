@@ -45,7 +45,8 @@ def send_command(command: str, payload: Optional[Dict[str, Any]] = None, timeout
                 pipe.write(encoded)
                 pipe.flush()
 
-                raw = pipe.readline().decode("utf-8").strip()
+                raw_bytes = pipe.readline()
+                raw = raw_bytes.decode("utf-8-sig").strip()
                 return json.loads(raw) if raw else {"status": "error", "message": "empty response"}
         except FileNotFoundError as exc:
             # Pipe not up yet; retry

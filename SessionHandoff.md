@@ -81,6 +81,8 @@
 - Probe script: `hicad_mcp_server/prototypes/active_scene_probe.cs`
 - Reflection probe (updated): `hicad_mcp_server/prototypes/reflection_test.py`
 - In-process sidecar prototype: `hicad_mcp_server/prototypes/sidecar_addin/McpSidecarScript.cs`, `hicad_mcp_server/prototypes/sidecar_addin/README.md`, `hicad_mcp_server/prototypes/sidecar_addin/pipe_client.py`
+- Compiled sidecar DLL (x64, .NET 4.x): `hicad_mcp_server/prototypes/sidecar_addin/McpSidecarScript.dll`
+- DLL staged for HiCAD scripts: copied to `C:\HiCAD\Script\Utilities\McpSidecarScript.dll` (host not running until loaded in HiCAD; pipe_client currently times out because pipe is absent)
 - External probe copies (outside repo):
   - `C:\HiCAD\Script\Utilities\ActiveSceneProbe.cs`
   - `C:\HiCAD\MAKRO3D\ActiveSceneProbe.mac`
@@ -128,7 +130,7 @@
 
 ### Development Tasks
 1. Resolve ActiveScene for external process by one of:
-   - In-process C# bridge executed inside HiCAD (project contingency). **Prototype added**: compile `McpSidecarScript.cs` into a DLL, load/run inside HiCAD, and call via named pipe `\\.\pipe\hicad_mcp_sidecar` using `pipe_client.py` to confirm `ActiveScene`.
+   - In-process C# bridge executed inside HiCAD (project contingency). **Prototype added and compiled**: `hicad_mcp_server/prototypes/sidecar_addin/McpSidecarScript.dll`. Load/run inside HiCAD, then call via named pipe `\\.\pipe\hicad_mcp_sidecar` using `pipe_client.py` to confirm `ActiveScene`. (Confirmed: ping returns pong; ActiveScene visible with ActiveView=true, MainAssembly currently false.)
    - COM macro execution via `HiCADApp.HiCADApp.Run/RunSpecific/CallMac` to run API calls inside HiCAD and verify output path/file group.
 2. Once ActiveScene is available, run geometry/data/file tools and complete Task 2.5 steps 7-12.
 3. Update `SessionHandoff.md` and task report with results.
@@ -161,6 +163,7 @@
 - Updated reflection probe to list assemblies/types; verified `ActiveScene` property exists on HiCAD/ISD context types and `Scene` lives in `ISD.CAD.Data`/`HiCAD.Data` (missing dependency `ISD.HybridEnums.dll` when loading `HiCAD.Data` directly).
 - Added in-process sidecar pipe host prototype (`McpSidecarScript.cs`) to run inside HiCAD on the UI thread and expose a named pipe for `ping`/`active_scene_status`/`stop`.
 - Added Python pipe client (`pipe_client.py`) and README with compile/run steps; next action is to compile DLL against HiCAD DLLs, load in HiCAD, and call `active_scene_status` via pipe to confirm scene visibility.
+- Compiled sidecar with Program.Run entrypoint; deployed to `C:\HiCAD\Script\Utilities\McpSidecarScript.dll`. Loaded in HiCAD and verified via `pipe_client.py`: `ping` → pong; `active_scene_status` → hasScene=True, activeViewExists=True, hasMainAssembly=False (need to create/open a document/main assembly before running geometry/tools).
 
 ---
 

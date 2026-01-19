@@ -1,6 +1,5 @@
 // Minimal in-process sidecar script to host a named pipe inside HiCAD.
-// This is intended to be compiled or executed as a HiCAD script so that all HiCAD API
-// calls run on the correct STA thread and can see the active document/scene.
+// Runs on HiCAD's STA thread to access ActiveScene reliably.
 // Protocol: newline-delimited JSON messages with a "command" key.
 
 using System;
@@ -19,8 +18,8 @@ namespace HiCAD.McpSidecar
     public class McpSidecarScript : ScriptBase
     {
         private const string PipeName = "hicad_mcp_sidecar";
-        private static readonly CancellationTokenSource Cancellation = new();
-        private static readonly JavaScriptSerializer Serializer = new();
+        private static readonly CancellationTokenSource Cancellation = new CancellationTokenSource();
+        private static readonly JavaScriptSerializer Serializer = new JavaScriptSerializer();
         private static SynchronizationContext _uiContext;
 
         [Context(typeof(UnconstrainedContext))]
@@ -39,7 +38,10 @@ namespace HiCAD.McpSidecar
             Task.Run(() => AcceptLoop(context));
         }
 
-        public static UnconstrainedContext Context => BaseContext as UnconstrainedContext;
+        public static UnconstrainedContext Context
+        {
+            get { return BaseContext as UnconstrainedContext; }
+        }
 
         private static void AcceptLoop(UnconstrainedContext context)
         {
@@ -47,31 +49,35 @@ namespace HiCAD.McpSidecar
             {
                 try
                 {
-                    using var server = new NamedPipeServerStream(
+                    using (var server = new NamedPipeServerStream(
                         PipeName,
                         PipeDirection.InOut,
-                        maxNumberOfServerInstances: 1,
-                        transmissionMode: PipeTransmissionMode.Message,
-                        options: PipeOptions.Asynchronous,
-                        inBufferSize: 4096,
-                        outBufferSize: 4096);
-
-                    server.WaitForConnection();
-                    WriteLog("Client connected.");
-
-                    using var reader = new StreamReader(server, Encoding.UTF8);
-                    using var writer = new StreamWriter(server, Encoding.UTF8) { AutoFlush = true };
-
-                    while (server.IsConnected && !Cancellation.IsCancellationRequested)
+                        1,
+                        PipeTransmissionMode.Message,
+                        PipeOptions.Asynchronous,
+                        4096,
+                        4096))
                     {
-                        var line = reader.ReadLine();
-                        if (line == null)
-                        {
-                            break;
-                        }
+                        server.WaitForConnection();
+                        WriteLog("Client connected.");
 
-                        var response = HandleRequest(line, context);
-                        writer.WriteLine(response);
+                        using (var reader = new StreamReader(server, Encoding.UTF8))
+                        using (var writer = new StreamWriter(server, Encoding.UTF8))
+                        {
+                            writer.AutoFlush = true;
+
+                            while (server.IsConnected && !Cancellation.IsCancellationRequested)
+                            {
+                                var line = reader.ReadLine();
+                                if (line == null)
+                                {
+                                    break;
+                                }
+
+                                var response = HandleRequest(line, context);
+                                writer.WriteLine(response);
+                            }
+                        }
                     }
                 }
                 catch (OperationCanceledException)
@@ -80,7 +86,7 @@ namespace HiCAD.McpSidecar
                 }
                 catch (Exception ex)
                 {
-                    WriteLog($"Pipe host error: {ex.GetType().Name} - {ex.Message}");
+                    WriteLog(string.Format("Pipe host error: {0} - {1}", ex.GetType().Name, ex.Message));
                     Thread.Sleep(500);
                 }
             }
@@ -88,7 +94,7 @@ namespace HiCAD.McpSidecar
 
         private static string HandleRequest(string raw, UnconstrainedContext context)
         {
-            var command = raw?.Trim();
+            var command = raw == null ? null : raw.Trim();
             var payload = new Dictionary<string, object>(StringComparer.OrdinalIgnoreCase);
 
             try
@@ -97,9 +103,13 @@ namespace HiCAD.McpSidecar
                 if (parsed != null)
                 {
                     payload = parsed;
-                    if (parsed.TryGetValue("command", out var cmdVal))
+                    object cmdVal;
+                    if (parsed.TryGetValue("command", out cmdVal))
                     {
-                        command = cmdVal?.ToString()?.Trim();
+                        if (cmdVal != null)
+                        {
+                            command = cmdVal.ToString().Trim();
+                        }
                     }
                 }
             }
@@ -108,7 +118,10 @@ namespace HiCAD.McpSidecar
                 // Fall back to raw text command.
             }
 
-            command = command?.ToLowerInvariant();
+            if (command != null)
+            {
+                command = command.ToLowerInvariant();
+            }
 
             if (string.IsNullOrEmpty(command))
             {
@@ -131,14 +144,14 @@ namespace HiCAD.McpSidecar
                 return RunOnUi(context, () => CheckActiveScene(context));
             }
 
-            return Serializer.Serialize(new { status = "error", message = $"unknown command '{command}'" });
+            return Serializer.Serialize(new { status = "error", message = string.Format("unknown command '{0}'", command) });
         }
 
         private static string RunOnUi(UnconstrainedContext context, Func<Dictionary<string, object>> action)
         {
             Dictionary<string, object> result = null;
             Exception error = null;
-            using var done = new ManualResetEvent(false);
+            var done = new ManualResetEvent(false);
 
             _uiContext.Post(
                 _ =>
@@ -159,6 +172,7 @@ namespace HiCAD.McpSidecar
                 null);
 
             done.WaitOne(TimeSpan.FromSeconds(5));
+            done.Dispose();
 
             if (error != null)
             {
@@ -181,8 +195,8 @@ namespace HiCAD.McpSidecar
             {
                 var scene = context.ActiveScene;
                 output["hasScene"] = scene != null;
-                output["hasMainAssembly"] = scene?.MainAssembly != null;
-                output["activeViewExists"] = scene?.ActiveView != null;
+                output["hasMainAssembly"] = (scene != null && scene.MainAssembly != null);
+                output["activeViewExists"] = (scene != null && scene.ActiveView != null);
             }
             catch (Exception ex)
             {
@@ -198,7 +212,7 @@ namespace HiCAD.McpSidecar
             try
             {
                 var path = Path.Combine(Path.GetTempPath(), "hicad_mcp_sidecar.log");
-                File.AppendAllText(path, $"{DateTime.Now:O} {message}{Environment.NewLine}");
+                File.AppendAllText(path, string.Format("{0:O} {1}{2}", DateTime.Now, message, Environment.NewLine));
             }
             catch
             {
@@ -206,4 +220,14 @@ namespace HiCAD.McpSidecar
             }
         }
     }
+
+    // HiCAD script runners sometimes look for Program.Run() as the entry point.
+    public static class Program
+    {
+        public static void Run()
+        {
+            McpSidecarScript.Main();
+        }
+    }
 }
+

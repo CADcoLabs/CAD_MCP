@@ -5,16 +5,22 @@ Purpose: run a tiny named-pipe server *inside* the HiCAD process so API calls ex
 ## Build (manual, no project file)
 ```powershell
 $API = 'C:\HiCAD\exe\API'
-csc /target:library /langversion:latest /out:McpSidecarScript.dll `
+$EXE = 'C:\HiCAD\exe'
+$FX  = 'C:\Windows\Microsoft.NET\Framework64\v4.0.30319' # contains System.Web.Extensions.dll
+C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe /nologo /target:library `
+  /out:hicad_mcp_server\prototypes\sidecar_addin\McpSidecarScript.dll `
   /reference:"$API\ISD.Scripting.dll" `
   /reference:"$API\ISD.CAD.Contexts.dll" `
   /reference:"$API\ISD.CAD.Data.dll" `
   /reference:"$API\ISD.CAD.Creators.dll" `
-  /reference:"$API\System.Web.Extensions.dll" `
+  /reference:"$API\ISD.CAD.Base.dll" `
+  /reference:"$API\ISD.Math.dll" `
+  /reference:"$EXE\ISD.HybridEnums.dll" `
+  /reference:"$FX\System.Web.Extensions.dll" `
   hicad_mcp_server\prototypes\sidecar_addin\McpSidecarScript.cs
 ```
-- Use the 64-bit developer command prompt so the compiled DLL matches HiCAD (x64).
-- If HiCAD ships additional dependencies (e.g., `ISD.Math.dll`), add them to `/reference`.
+- Use the 64-bit compiler so the DLL matches HiCAD (x64).
+- Keep `ISD.HybridEnums.dll` and `ISD.Math.dll` on the reference list to satisfy `HiCAD.Data` dependencies.
 
 ## Deploy / Run
 - Copy `McpSidecarScript.dll` to a HiCAD-loadable script/add-in location (e.g., `C:\HiCAD\Script\Utilities\`).

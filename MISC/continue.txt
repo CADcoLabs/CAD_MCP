@@ -217,6 +217,73 @@ Updated the connection handling to avoid hard failures when ScriptBase has no ac
 
 
 
+• Compiled and documented the in-process sidecar bridge, plus refreshed the handoff.
+                                                                                                                                      
+  - Built hicad_mcp_server/prototypes/sidecar_addin/McpSidecarScript.dll (x64, .NET 4.x) against HiCAD libs (ISD.Scripting,           
+    ISD.CAD.Contexts/Data/Creators/Base, ISD.Math, ISD.HybridEnums, System.Web.Extensions). C# code downgraded to C#4-compatible      
+    syntax.                                                                                                                           
+  - Updated hicad_mcp_server/prototypes/sidecar_addin/README.md with the exact csc command (Framework64 v4.0.30319) and dependency    
+    notes.                                                                                                                            
+  - Enhanced SessionHandoff.md with the new artifacts, reflection findings, and next-step instructions; added the compiled DLL        
+    reference.                                                                                                                        
+  - Kept pipe_client.py ready to hit \\.\pipe\hicad_mcp_sidecar and the reflection probe updated.                                     
+
+  What to do now:                                                                                                                     
+                                                                                                                                      
+  1. Copy hicad_mcp_server/prototypes/sidecar_addin/McpSidecarScript.dll to a HiCAD-loadable script/add-in location (e.g., C:         
+     \HiCAD\Script\Utilities\) and run it inside HiCAD so the pipe host starts.                                                       
+  2. From this repo, run python hicad_mcp_server/prototypes/sidecar_addin/pipe_client.py to check ping and active_scene_status while  
+     HiCAD is open; confirm hasScene/hasMainAssembly/activeViewExists turn true.                                                      
+  3. If HiCAD fails to load HiCAD.Data due to ISD.HybridEnums.dll, ensure C:\HiCAD\exe is on PATH/HiCAD probing paths when launching  
+     the add-in.   
+
+
+
+
+
+
+
+
+ Great news: the in-process sidecar is responding.
+     document/assembly or using an API call to create the main assembly is needed.
+  2. Once hasMainAssembly flips to true, we can re-run the geometry/data/file tools through the sidecar by extending commands (e.g.,  
+     create part in MainAssembly). I can draft/extend the sidecar to add a “ensure_main_assembly” and “create_block/beam” command if  
+     you’d like.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  Highlights added:                                                                                                                   
+                                                                                                                                    
+  - Sidecar DLL rebuilt with Program.Run entrypoint, compiled against HiCAD libs, and copied to C:                                    
+    \HiCAD\Script\Utilities\McpSidecarScript.dll.                                                                                     
+  - Loaded in HiCAD; pipe_client.py now returns ping -> pong and active_scene_status -> hasScene=True, activeViewExists=True,         
+    hasMainAssembly=False.                                                                                                            
+  - Next action: open/create a model so MainAssembly exists, then we can exercise geometry/data/file tools via the sidecar (extend    
+    commands as needed).    
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

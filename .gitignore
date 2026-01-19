@@ -92,6 +92,9 @@ rag_data/official_docs/NotebookLM_Export/
 rag_data/scraping_checkpoint.json
 rag_data/dedup_report.txt
 
+# RAG data directory (large generated files)
+rag_data/rag_data/
+
 # Keep small source files
 !rag_data/.gitkeep
 !rag_data/code_examples/

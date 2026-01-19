@@ -123,10 +123,18 @@ python qwen_agent_config/rag_ingest.py
 
 ## NEXT STEPS
 
-1. ⏳ **Extended scraping**: 334 more pages (optional, 5-6 hrs)
-2. **Task 2.5**: Live Integration Testing with HiCAD
-3. **Phase 4**: GUI Development
-4. **Phase 5**: Optimization & Production
+### For Work Machine Setup
+1. **At home**: Copy files to USB drive (see `USB_TRANSFER_LIST.md`)
+   - **Recommended**: Scenario B (~534 MB) - Full data transfer
+   - **Minimal**: Scenario A (~62 MB) - FAISS index only
+2. **At work**: `git pull` to get latest code
+3. **At work**: Copy USB files to project directory
+4. **At work**: Test RAG with `pytest tests/integration/test_rag_retrieval.py -v`
+
+### Development Tasks
+1. **Task 2.5**: Live Integration Testing with HiCAD
+2. **Phase 4**: GUI Development
+3. **Phase 5**: Optimization & Production
 
 ## RISKS & BLOCKERS
 

@@ -1,6 +1,6 @@
 # Session Handoff
 
-**Last Updated**: 2026-01-18 (Session 13) | **Current Phase**: 3 (RAG Configuration)
+**Last Updated**: 2026-01-18 (Session 14) | **Current Phase**: 3 (Live Integration Testing)
 
 ---
 
@@ -11,9 +11,11 @@
 | Phase 0 | COMPLETE | Environment setup done |
 | Phase 1 | COMPLETE | Tasks 1.1-1.4 done |
 | Phase 2 | COMPLETE | All tool tasks done: 2.1, 2.1a-b, 2.2a-c. 11 tools, 89% coverage |
-| Phase 3 | COMPLETE | Tasks 2.3, 2.4 done. Ready for 2.5 |
+| Phase 3 | 🔄 IN PROGRESS | Tasks 2.3, 2.4 done. 2.5 BLOCKED on connection |
 
-**Active Task**: Extended scraping (500 pages, 5-6 hours) - Optional enhancement
+**Active Task**: Task 2.5 - Live Integration Testing (BLOCKED)
+**Blocker**: HiCAD connection manager cannot connect to running HiCAD instance
+**Orchestrator Transition**: Sonnet 4.5 → Codex GPT-5.2 (3 days, token budget exhausted)
 
 ---
 
@@ -29,7 +31,8 @@
 | 2.2b Data Tools | Gemini 3 Pro | A (93.85%) | ✅ COMPLETE |
 | 2.2c File Tools | Codex | A (93.05%) | ✅ COMPLETE |
 | 2.3 Agent Integration | Gemini 3 Pro | A (93.25%) | ✅ COMPLETE |
-| 2.4 RAG Configuration | Sonnet 4.5 + User | A (95%) | ✅ COMPLETE
+| 2.4 RAG Configuration | Sonnet 4.5 + User | A (95%) | ✅ COMPLETE |
+| 2.5 Live Integration | Codex GPT-5.2 | TBD | 🔄 BLOCKED - Connection issue
 
 ---
 
@@ -53,7 +56,49 @@
 **Phase 3 Progress**:
 - ✅ **2.3**: Agent Integration (Gemini 3 Pro, A 93.25%)
 - ✅ **2.4**: RAG Configuration (Sonnet 4.5 + User, A 95%)
-- ⏭️ **2.5**: Live Integration Testing - READY
+- 🔄 **2.5**: Live Integration Testing - BLOCKED
+
+---
+
+## TASK 2.5 - Live Integration Testing 🔄 BLOCKED
+
+**Assigned**: Codex GPT-5.2 (Interim Project Orchestrator)
+**Status**: Blocked on HiCAD connection failure
+**Started**: 2026-01-18 (Session 14 by Sonnet 4.5)
+**Transition Reason**: Sonnet's token budget exhausted (~3 days until renewal)
+
+### Critical Blocker 🚨
+`hicad_mcp_server/connection_manager.py` cannot connect to running HiCAD instance:
+- ✅ HiCAD.exe running (PID 118280 confirmed)
+- ✅ ISD.Scripting.dll exists at `C:\HiCAD\exe\API\`
+- ✅ Assembly loads via `clr.AddReference("ISD.Scripting")`
+- ❌ Connection logic checks CLASS attributes instead of creating instance
+- ❌ COM ProgID `'HiCAD.Application'` invalid (-2147221005)
+
+**Root Cause**: Line 115-130 assigns `ScriptBase` class instead of instantiating it.
+
+### Task Requirements (12 Steps)
+1. ✅ Verify HiCAD running
+2. ❌ **Fix connection manager** ← START HERE
+3. Test MCP server standalone connectivity
+4. Run agent integration tests
+5. Test RAG retrieval with live queries
+6. Test version tools (3)
+7. Test geometry tools (3) - should create visible objects in HiCAD
+8. Test data query tools (3)
+9. Test file I/O tools (2)
+10. Test end-to-end workflow: NL → RAG → tool → HiCAD
+11. Test error handling and recovery
+12. Measure performance metrics
+
+### Handoff Document
+**See**: `MISC/codex_orchestrator_handoff.md` for complete context, debugging strategy, and deliverables.
+
+**Success Criteria**:
+- All 11 tools execute successfully against live HiCAD
+- At least one geometry visible in HiCAD UI (proof of integration)
+- Performance: <5s response, ≥80% RAG accuracy
+- Grade target: A (90-95%)
 
 ---
 
@@ -153,6 +198,20 @@ python qwen_agent_config/rag_ingest.py
 
 ## LAST SESSION
 
+**Session 14 - Task 2.5 Started + Connection Blocker + Orchestrator Transition**:
+- Started Task 2.5 Live Integration Testing
+- **BLOCKER DISCOVERED**: Connection manager cannot connect to HiCAD
+  - HiCAD.exe running (PID 118280), but connection logic flawed
+  - Issue: Line 115-130 checks CLASS attributes instead of instantiating ScriptBase
+  - COM ProgID 'HiCAD.Application' invalid (-2147221005)
+- **Orchestrator Transition**: Sonnet 4.5 → Codex GPT-5.2
+  - Reason: Sonnet's token budget exhausted (~3 days until renewal)
+  - Choice: Codex selected for deep debugging & .NET interop expertise
+  - Handoff: Created comprehensive `MISC/codex_orchestrator_handoff.md`
+- Updated SessionHandoff.md with Task 2.5 status and blocker details
+- Created 12-step todo list for Task 2.5 completion
+- **Next**: Codex must fix connection manager, then complete all 12 Task 2.5 steps
+
 **Session 13 - Task 2.4 Complete + Filtered Retrieval + Repository Optimization**:
 - Extended scraping: 2,359 pages scraped, 100% success
 - RAG index rebuilt: 32,457 chunks (2,361 scraped help pages)
@@ -197,4 +256,4 @@ python qwen_agent_config/rag_ingest.py
 
 ---
 
-**End of Handoff** | Updated 2026-01-18 (Session 12)
+**End of Handoff** | Updated 2026-01-18 (Session 14) | Orchestrator: Codex GPT-5.2

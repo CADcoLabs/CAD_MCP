@@ -31,6 +31,20 @@ def _install_fake_scriptbase(monkeypatch, has_expected_attrs=True):
     monkeypatch.setitem(sys.modules, "ISD.Scripting", scripting_module)
 
 
+def _install_fake_scriptbase_with_context(monkeypatch, has_context=True):
+    isd_module = types.ModuleType("ISD")
+    scripting_module = types.ModuleType("ISD.Scripting")
+    script_base = types.SimpleNamespace(
+        BaseContext=object() if has_context else None,
+        HasContext=has_context,
+        InitContext=lambda *_: None,
+    )
+    scripting_module.ScriptBase = script_base
+    isd_module.Scripting = scripting_module
+    monkeypatch.setitem(sys.modules, "ISD", isd_module)
+    monkeypatch.setitem(sys.modules, "ISD.Scripting", scripting_module)
+
+
 def _install_fake_contexts(monkeypatch):
     isd_module = types.ModuleType("ISD")
     contexts_module = types.ModuleType("ISD.CAD.Contexts")
@@ -53,6 +67,16 @@ def test_connect_success(monkeypatch):
     conn._state = ConnectionState.DISCONNECTED
     monkeypatch.setattr("hicad_mcp_server.connection_manager.clr.AddReference", lambda _: None)
     _install_fake_scriptbase(monkeypatch, has_expected_attrs=True)
+
+    assert conn.connect() is True
+    assert conn.get_state() == ConnectionState.CONNECTED
+
+
+def test_connect_success_base_context(monkeypatch):
+    conn = HiCADConnectionManager()
+    conn._state = ConnectionState.DISCONNECTED
+    monkeypatch.setattr("hicad_mcp_server.connection_manager.clr.AddReference", lambda _: None)
+    _install_fake_scriptbase_with_context(monkeypatch, has_context=True)
 
     assert conn.connect() is True
     assert conn.get_state() == ConnectionState.CONNECTED
@@ -233,19 +257,20 @@ def test_health_check_not_connected():
     assert conn.health_check() is False
 
 
-def test_health_check_exception_sets_error():
+def test_health_check_handles_base_context_error():
     conn = HiCADConnectionManager()
     conn._state = ConnectionState.CONNECTED
     conn._last_health_check = 0
 
     class _Broken:
-        def __dir__(self):
-            raise RuntimeError("dir failure")
+        @property
+        def BaseContext(self):
+            raise RuntimeError("base context failure")
 
     conn._script_base_instance = _Broken()
 
     assert conn.health_check() is False
-    assert conn.get_state() == ConnectionState.ERROR
+    assert conn.get_state() == ConnectionState.CONNECTED
 
 
 def test_execute_hicad_operation_connection_error(monkeypatch):

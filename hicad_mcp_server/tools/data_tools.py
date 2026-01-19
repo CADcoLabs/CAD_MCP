@@ -20,9 +20,20 @@ logger = logging.getLogger(__name__)
 _connection_manager: HiCADConnectionManager = None
 
 
+def _ensure_data_loaded():
+    """Ensure HiCAD data assembly factories are initialized."""
+    try:
+        clr.AddReference("HiCAD.Data")
+        from HiCAD.Data import AssemblyInit
+        AssemblyInit.InitFactories()
+    except Exception as exc:
+        logger.warning(f"Failed to initialize HiCAD data factories: {exc}")
+
+
 def hicad_query_parts(filters: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
     """Query parts in the current HiCAD document."""
     def operation():
+        _ensure_data_loaded()
         # Create context manager for this operation
         ctx_mgr = HiCADContextManager(_connection_manager)
         
@@ -111,6 +122,7 @@ def hicad_query_parts(filters: Optional[Dict[str, Any]] = None) -> Dict[str, Any
 def hicad_get_part_properties(part_id: str) -> Dict[str, Any]:
     """Get detailed properties for a specific part."""
     def operation():
+        _ensure_data_loaded()
         # Create context manager for this operation
         ctx_mgr = HiCADContextManager(_connection_manager)
         
@@ -186,6 +198,7 @@ def hicad_get_part_properties(part_id: str) -> Dict[str, Any]:
 def hicad_traverse_assembly(assembly_id: Optional[str] = None, max_depth: int = 5) -> Dict[str, Any]:
     """Traverse the assembly structure in HiCAD."""
     def operation():
+        _ensure_data_loaded()
         # Create context manager for this operation
         ctx_mgr = HiCADContextManager(_connection_manager)
         

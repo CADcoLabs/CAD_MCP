@@ -91,7 +91,7 @@ def create_agent(
     # Qwen-Agent can use a custom knowledge base with pre-built FAISS index
     # We load the HiCAD RAG database built from Task 2.4
 
-    extra_kwargs = {}
+    rag_cfg = None
     if use_rag:
         # Check for pre-built FAISS index from rag_ingest.py
         rag_index_file = os.path.join(PROJECT_ROOT, "rag_data", "qwen_rag.index")
@@ -99,14 +99,11 @@ def create_agent(
 
         if os.path.exists(rag_index_file) and os.path.exists(rag_meta_file):
             logger.info(f"Found RAG index at {rag_index_file}")
-            # Qwen-Agent's Assistant can accept 'files' parameter for RAG
-            # For pre-built index, we may need a custom retrieval wrapper
-            # For now, we'll note this is available but may need custom integration
-            extra_kwargs['rag_available'] = True
+            # Qwen-Agent's Assistant supports rag_cfg/files, but our index
+            # requires a custom retrieval wrapper. Skip rag_cfg for now.
             logger.warning("RAG index exists but custom integration may be needed")
         else:
             logger.warning(f"RAG index not found. Run: python qwen_agent_config/rag_ingest.py")
-            extra_kwargs['rag_available'] = False
 
     # 4. Load System Prompt
     system_prompt = load_system_prompt()
@@ -118,7 +115,7 @@ def create_agent(
         system_message=system_prompt,
         name="HiCAD Assistant",
         description="AI assistant for HiCAD 2025 automation",
-        **extra_kwargs
+        rag_cfg=rag_cfg
     )
 
     return agent

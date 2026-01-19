@@ -6,8 +6,10 @@ Integrates with MCP server lifecycle and provides connection pooling, health che
 and error handling for reliable HiCAD connectivity.
 """
 
+import os
 import sys
 import clr
+import importlib
 import logging
 from typing import Optional, Dict, Any, Callable
 from threading import Lock, RLock
@@ -68,6 +70,7 @@ class HiCADConnectionManager:
 
         self._initialized = True
         self._state = ConnectionState.DISCONNECTED
+        self._hicad_exe_path = r"C:\HiCAD\exe"
         self._hicad_api_path = r"C:\HiCAD\exe\API"
         self._connection_handle = None
         self._last_error = None
@@ -76,9 +79,135 @@ class HiCADConnectionManager:
         self._script_base_instance = None
         self._config = ServerConfig.load_from_env()
 
+        self._ensure_hicad_dll_paths()
+
         # Add HiCAD API path to sys.path if not already there
         if self._hicad_api_path not in sys.path:
             sys.path.append(self._hicad_api_path)
+
+    def _ensure_hicad_dll_paths(self) -> None:
+        """Ensure HiCAD DLL directories are on PATH for mixed-mode dependencies."""
+        dll_paths = [self._hicad_exe_path, self._hicad_api_path]
+        path_entries = os.environ.get("PATH", "").split(os.pathsep)
+
+        updated = False
+        for dll_path in dll_paths:
+            if dll_path not in path_entries:
+                path_entries.insert(0, dll_path)
+                updated = True
+
+        if updated:
+            os.environ["PATH"] = os.pathsep.join(path_entries)
+
+        if hasattr(os, "add_dll_directory"):
+            for dll_path in dll_paths:
+                try:
+                    os.add_dll_directory(dll_path)
+                except Exception as e:
+                    logger.warning(f"Failed to add DLL directory {dll_path}: {e}")
+
+    def _initialize_hicad_factories(self) -> None:
+        """Initialize HiCAD assembly factories when available."""
+        init_targets = [
+            ("HiCAD.Contexts", "AssemblyInit", "InitFactories"),
+            ("HiCAD.Creators", "AssemblyInit", "InitFactories"),
+            ("HiCAD.Data", "AssemblyInit", "InitFactories"),
+            ("HiCAD.IO", "AssemblyInit", "InitFactories"),
+        ]
+
+        for assembly, init_type, init_method in init_targets:
+            try:
+                clr.AddReference(assembly)
+                module = importlib.import_module(assembly)
+                init_cls = getattr(module, init_type, None)
+                init_func = getattr(init_cls, init_method, None) if init_cls else None
+                if init_func:
+                    init_func()
+                    logger.debug(f"Initialized factories for {assembly}")
+            except Exception as e:
+                logger.warning(f"Failed to initialize factories for {assembly}: {e}")
+
+    def _get_context_class(self, context_name: str):
+        """Resolve a context class from HiCAD or ISD namespaces."""
+        for module_name in ("HiCAD.Contexts", "ISD.CAD.Contexts"):
+            try:
+                module = importlib.import_module(module_name)
+            except Exception as e:
+                logger.debug(f"Context module {module_name} not available: {e}")
+                continue
+            try:
+                return getattr(module, context_name)
+            except Exception as e:
+                logger.debug(f"Context {context_name} not found in {module_name}: {e}")
+                continue
+        return None
+
+    def _get_base_context(self, script_base):
+        """Get ScriptBase.BaseContext if available."""
+        try:
+            if hasattr(script_base, "BaseContext"):
+                return script_base.BaseContext
+            return None
+        except Exception as e:
+            logger.warning(f"Failed to access ScriptBase.BaseContext: {e}")
+            return None
+
+    def _get_has_context(self, script_base) -> bool:
+        """Get ScriptBase.HasContext if available."""
+        try:
+            if hasattr(script_base, "HasContext"):
+                return bool(script_base.HasContext)
+            return False
+        except Exception as e:
+            logger.warning(f"Failed to access ScriptBase.HasContext: {e}")
+            return False
+
+    def _create_context(self) -> Optional[Any]:
+        """Create a context instance from available context types."""
+        for context_name in ("UnconstrainedContext", "DrawingContext", "PartContext"):
+            context_cls = self._get_context_class(context_name)
+            if context_cls is None:
+                continue
+            try:
+                return context_cls()
+            except Exception as e:
+                logger.warning(f"Failed to instantiate {context_name}: {e}")
+
+        return None
+
+    def _has_active_context(self, script_base) -> bool:
+        has_context = self._get_has_context(script_base)
+        if has_context:
+            base_context = self._get_base_context(script_base)
+            if base_context is not None:
+                self._connection_handle = base_context
+            return True
+
+        base_context = self._get_base_context(script_base)
+        if base_context is not None:
+            self._connection_handle = base_context
+            return True
+        return False
+
+    def _ensure_context(self, script_base) -> bool:
+        if self._has_active_context(script_base):
+            return True
+
+        if not hasattr(script_base, "InitContext"):
+            logger.warning("ScriptBase has no InitContext; cannot initialize context")
+            return False
+
+        context = self._create_context()
+        if context is None:
+            logger.warning("No available context types to initialize ScriptBase")
+            return False
+
+        script_base.InitContext(context)
+        if self._has_active_context(script_base):
+            return True
+
+        logger.warning("ScriptBase context initialization did not yield an active context")
+        return False
 
     def connect(self) -> bool:
         """
@@ -98,10 +227,17 @@ class HiCADConnectionManager:
 
                 # Load critical assemblies
                 critical_assemblies = [
+                    "ISD.Math",
+                    "ISD.BaseTypes",
+                    "ISD.Utilities",
                     "ISD.Scripting",
                     "ISD.CAD.Contexts",
                     "ISD.CAD.Data",
-                    "ISD.CAD.Creators"
+                    "ISD.CAD.Creators",
+                    "HiCAD.Contexts",
+                    "HiCAD.Creators",
+                    "HiCAD.Data",
+                    "HiCAD.IO",
                 ]
 
                 for assembly in critical_assemblies:
@@ -111,23 +247,41 @@ class HiCADConnectionManager:
                     except Exception as e:
                         logger.warning(f"Could not load assembly {assembly}: {e}")
 
+                self._initialize_hicad_factories()
+
                 # Initialize ScriptBase (main entry point)
                 from ISD.Scripting import ScriptBase
                 self._script_base_instance = ScriptBase
 
-                # Check if HiCAD is running by attempting to access ScriptBase properties
-                # This is a basic check - actual connection may require HiCAD to be running
+                # Check for ScriptBase context entry points
                 script_base_attrs = dir(self._script_base_instance)
-                has_expected_attrs = any(attr in script_base_attrs for attr in ['Run', 'Execute', 'Initialize'])
+                has_context_attrs = any(
+                    attr in script_base_attrs for attr in ['BaseContext', 'HasContext', 'InitContext']
+                )
+                has_legacy_attrs = any(
+                    attr in script_base_attrs for attr in ['Run', 'Execute', 'Initialize']
+                )
 
-                if has_expected_attrs:
+                if has_context_attrs:
+                    if not self._ensure_context(self._script_base_instance):
+                        logger.warning(
+                            "ScriptBase context not active; continuing without context"
+                        )
+                        self._last_error = "ScriptBase context not active"
+
                     self._state = ConnectionState.CONNECTED
                     logger.info("Successfully connected to HiCAD API")
                     return True
-                else:
-                    logger.error("ScriptBase does not have expected attributes - HiCAD may not be running")
-                    self._state = ConnectionState.ERROR
-                    return False
+
+                if has_legacy_attrs:
+                    self._state = ConnectionState.CONNECTED
+                    logger.info("Successfully connected to HiCAD API")
+                    return True
+
+                logger.error("ScriptBase does not have expected attributes - HiCAD may not be running")
+                self._last_error = "ScriptBase missing expected attributes"
+                self._state = ConnectionState.ERROR
+                return False
 
             except Exception as e:
                 logger.error(f"Connection failed: {e}")
@@ -229,9 +383,7 @@ class HiCADConnectionManager:
         try:
             # Simple health check - try to access a basic property
             if self._script_base_instance:
-                # Check if we can still access the ScriptBase
-                attrs = dir(self._script_base_instance)
-                return len(attrs) > 0
+                return self._has_active_context(self._script_base_instance)
 
             return False
         except Exception as e:
@@ -292,8 +444,10 @@ class HiCADContextManager:
             if not self._conn_mgr.is_connected():
                 raise HiCADConnectionError("Not connected to HiCAD")
 
-            from ISD.CAD.Contexts import UnconstrainedContext
-            context = UnconstrainedContext()
+            context_cls = self._conn_mgr._get_context_class("UnconstrainedContext")
+            if context_cls is None:
+                raise HiCADAPIError("UnconstrainedContext not available")
+            context = context_cls()
 
             # Store reference to active context
             self._active_contexts.append(context)
@@ -316,16 +470,20 @@ class HiCADContextManager:
 
             # Try different context types based on available classes
             try:
-                from ISD.CAD.Contexts import DrawingContext
-                context = DrawingContext()
+                context_cls = self._conn_mgr._get_context_class("DrawingContext")
+                if context_cls is None:
+                    raise ImportError("DrawingContext not available")
+                context = context_cls()
                 self._active_contexts.append(context)
                 return context
             except ImportError:
                 logger.warning("DrawingContext not available, trying alternative")
                 # Try other potential context classes
                 try:
-                    from ISD.CAD.Contexts import PartContext
-                    context = PartContext()
+                    context_cls = self._conn_mgr._get_context_class("PartContext")
+                    if context_cls is None:
+                        raise ImportError("PartContext not available")
+                    context = context_cls()
                     self._active_contexts.append(context)
                     return context
                 except ImportError:
@@ -356,7 +514,11 @@ class HiCADContextManager:
             elif hasattr(context_obj, 'Activate'):
                 context_obj.Activate()
             else:
-                logger.warning("Context object has no Begin/Activate method")
+                try:
+                    from ISD.Scripting import ScriptBase
+                    ScriptBase.InitContext(context_obj)
+                except Exception as e:
+                    logger.warning(f"Context object has no Begin/Activate method: {e}")
 
             return True
         except Exception as e:
@@ -385,7 +547,12 @@ class HiCADContextManager:
             elif hasattr(context_obj, 'Deactivate'):
                 context_obj.Deactivate()
             else:
-                logger.warning("Context object has no End/Deactivate method")
+                try:
+                    from ISD.Scripting import ScriptBase
+                    if hasattr(ScriptBase, "DisposeContext"):
+                        ScriptBase.DisposeContext()
+                except Exception as e:
+                    logger.warning(f"Context object has no End/Deactivate method: {e}")
 
             return True
         except Exception as e:

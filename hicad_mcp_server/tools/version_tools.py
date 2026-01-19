@@ -24,8 +24,17 @@ def hicad_get_version() -> Dict[str, Any]:
     """Get HiCAD version information."""
     def operation():
         # Access HiCAD version through ScriptBase
-        from ISD.Scripting import Session
-        version = Session.Version if hasattr(Session, 'Version') else "Unknown"
+        version = "Unknown"
+        try:
+            from ISD.Scripting import Session
+            if hasattr(Session, 'Version'):
+                version = Session.Version
+        except Exception:
+            try:
+                import win32com.client.dynamic as dyn
+                version = dyn.Dispatch("HiCAD.CadClickInterface").GetVersion()
+            except Exception as exc:
+                logger.warning(f"COM version lookup failed: {exc}")
 
         return {
             "version": str(version),
@@ -56,6 +65,13 @@ def hicad_get_session_info() -> Dict[str, Any]:
                 session_info["username"] = str(Session.UserName)
         except Exception as e:
             logger.warning(f"Could not get extended session info: {e}")
+            try:
+                import win32com.client.dynamic as dyn
+                session_info["active_document"] = dyn.Dispatch(
+                    "HiCAD.InternalInterface"
+                ).GetCurrentDrawingName()
+            except Exception as exc:
+                logger.warning(f"COM session lookup failed: {exc}")
 
         return session_info
 

@@ -28,6 +28,16 @@ def _ensure_math_loaded():
         raise RuntimeError(f"Failed to load ISD.Math assembly: {exc}") from exc
 
 
+def _ensure_creators_loaded():
+    """Ensure HiCAD creators are initialized for factory-backed creators."""
+    try:
+        clr.AddReference("HiCAD.Creators")
+        from HiCAD.Creators import AssemblyInit
+        AssemblyInit.InitFactories()
+    except Exception as exc:
+        logger.warning(f"Failed to initialize HiCAD creators: {exc}")
+
+
 def _build_point2d_list(points: List[List[float]]):
     """Create a .NET List[Point2D] from a list of [x, y] values."""
     _ensure_math_loaded()
@@ -59,6 +69,26 @@ def _build_point3d_list(points: List[List[float]]):
     return dotnet_points
 
 
+def _to_oriented_extent(value: float):
+    """Create ISD.BaseTypes.OrientedExtent from a float."""
+    try:
+        clr.AddReference("ISD.BaseTypes")
+    except Exception:
+        pass
+    from ISD.BaseTypes import OrientedExtent
+    return OrientedExtent(float(value))
+
+
+def _to_radius(value: float):
+    """Create ISD.BaseTypes.Radius from a float."""
+    try:
+        clr.AddReference("ISD.BaseTypes")
+    except Exception:
+        pass
+    from ISD.BaseTypes import Radius
+    return Radius(float(value))
+
+
 def hicad_create_beam(profile: str, height: float, width: Optional[float] = None,
                      position: Optional[List[float]] = None) -> Dict[str, Any]:
     """Create a structural beam in HiCAD."""
@@ -67,6 +97,7 @@ def hicad_create_beam(profile: str, height: float, width: Optional[float] = None
         position = [0, 0, 0]
 
     def operation():
+        _ensure_creators_loaded()
         if not profile or not isinstance(profile, str):
             raise ValueError("Profile must be a non-empty string")
         if height <= 0:
@@ -141,6 +172,7 @@ def hicad_create_beam(profile: str, height: float, width: Optional[float] = None
 def hicad_create_path(points: List[List[float]], closed: bool = False) -> Dict[str, Any]:
     """Create a 2D path in HiCAD."""
     def operation():
+        _ensure_creators_loaded()
         if len(points) < 2:
             raise ValueError("At least 2 points are required to create a path")
 
@@ -191,6 +223,7 @@ def hicad_create_part(part_type: str, parameters: Dict[str, Any],
         position = [0, 0, 0]
 
     def operation():
+        _ensure_creators_loaded()
         if not part_type or not isinstance(part_type, str):
             raise ValueError("Part type must be a non-empty string")
         if len(position) != 3:
@@ -235,17 +268,17 @@ def hicad_create_part(part_type: str, parameters: Dict[str, Any],
                     from ISD.CAD.Creators import BlockCreator
 
                     creator = BlockCreator()
-                    creator.Length = depth
-                    creator.Width = width
-                    creator.Height = height
+                    creator.Length = _to_oriented_extent(depth)
+                    creator.Width = _to_oriented_extent(width)
+                    creator.Height = _to_oriented_extent(height)
                     part = context.CreatePart(creator)
 
                 elif normalized_type == 'cylinder':
                     from ISD.CAD.Creators import CylinderCreator
 
                     creator = CylinderCreator()
-                    creator.Radius = radius
-                    creator.Height = height
+                    creator.Radius = _to_radius(radius)
+                    creator.Height = _to_oriented_extent(height)
                     part = context.CreatePart(creator)
 
                 elif normalized_type == 'extrusion':

@@ -24,6 +24,16 @@ _connection_manager: HiCADConnectionManager = None
 def _ensure_io_loaded():
     """Ensure ISD.CAD.IO assembly is loaded for file operations."""
     try:
+        clr.AddReference("HiCAD.IO")
+        try:
+            from HiCAD.IO import AssemblyInit
+            AssemblyInit.InitFactories()
+        except Exception as exc:
+            logger.warning("Failed to initialize HiCAD IO factories: %s", exc)
+    except Exception as exc:
+        logger.warning("Failed to load HiCAD.IO assembly: %s", exc)
+
+    try:
         clr.AddReference("ISD.CAD.IO")
     except Exception as exc:
         raise RuntimeError(f"Failed to load ISD.CAD.IO assembly: {exc}") from exc

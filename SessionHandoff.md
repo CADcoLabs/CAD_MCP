@@ -1,6 +1,6 @@
 # Session Handoff
 
-**Last Updated**: 2026-01-20 (Session 20) | **Current Phase**: 3 (Live Integration Testing)
+**Last Updated**: 2026-01-20 (Session 21) | **Current Phase**: 3 (Live Integration Testing)
 
 ---
 
@@ -14,7 +14,7 @@
 | Phase 3 | IN PROGRESS | Tasks 2.3, 2.4 done. 2.5 BLOCKED on ActiveScene + COM macro output |
 
 **Active Task**: Task 2.5 - Live Integration Testing (BLOCKED)
-**Blocker**: External MCP process cannot see active HiCAD scene (ActiveScene null). Sidecar now has tool handlers but requires rebuild/deploy + in-process load before tests can resume.
+**Blocker**: External MCP process cannot see active HiCAD scene (ActiveScene null). Sidecar rebuilt/deployed but still needs in-process load to bring up the pipe before tests can resume.
 **Orchestrator**: Codex GPT-5.2
 
 ---
@@ -57,6 +57,9 @@
 - Added HiCAD RAG memory integration to Qwen-Agent and optional MCP loading, plus a web UI launcher.
 - Routed geometry/data/file tools through sidecar (auto/force/off modes) with new pipe router and env flags.
 - Sidecar C# script extended to execute geometry/data/file tool commands in-process.
+- Sidecar add-in updated to compile with .NET 4 (C# 5) and corrected IO settings types; DLL rebuilt and redeployed to `C:\HiCAD\Script\Utilities\McpSidecarScript.dll`.
+- Added sidecar diagnostics runner (`hicad_mcp_server/sidecar/diagnostics.py`) and router/unit test coverage for sidecar routing/error mapping.
+- Added friendly error hints for sidecar/ActiveScene failures in error mapper.
 
 ### Current Critical Blocker
 - `HiCAD.Data.SceneManager.get_active()` returns null in the external MCP process.
@@ -64,6 +67,7 @@
 - `SceneManager.new_scene_slot(...)` triggers AccessViolation when called externally.
 - `HiCAD.Scripting.APIInit.Init()` completes but does not establish active scene; `InitContexts()` hangs externally.
 - `HiCADApp.HiCADApp` macro execution (`CallMac`/`RunSpecific`) runs but produces no observable output (probe file not created).
+- `com_macro_handshake.py` with `RunSpecific` failed to Set/Get MacString ("Parameter not optional"); direct `RunSpecific` attempt hung, so DLL still not loading in-process and pipe is absent.
 
 ### Task 2.5 Requirements Progress (12 Steps)
 1. Verify HiCAD running - DONE
@@ -81,12 +85,14 @@
 
 ### Evidence / Artifacts
 - Task report: `docs/task_completion_reports/task_2.5_completion_report.md`
+- Task report (offline sidecar/tests): `docs/task_completion_reports/task_2.5_offline_sidecar_completion_report.md`
 - Diagnostic script: `hicad_mcp_server/prototypes/diagnose_scripting.py`
 - Probe script: `hicad_mcp_server/prototypes/active_scene_probe.cs`
 - Reflection probe (updated): `hicad_mcp_server/prototypes/reflection_test.py`
 - In-process sidecar prototype: `hicad_mcp_server/prototypes/sidecar_addin/McpSidecarScript.cs`, `hicad_mcp_server/prototypes/sidecar_addin/README.md`, `hicad_mcp_server/prototypes/sidecar_addin/pipe_client.py`
 - Compiled sidecar DLL (x64, .NET 4.x): `hicad_mcp_server/prototypes/sidecar_addin/McpSidecarScript.dll`
 - Sidecar tool router: `hicad_mcp_server/sidecar/router.py`
+- Sidecar diagnostics runner: `hicad_mcp_server/sidecar/diagnostics.py`
 - COM macro handshake probe: `hicad_mcp_server/prototypes/com_macro_handshake.py`
 - DLL staged for HiCAD scripts: copied to `C:\HiCAD\Script\Utilities\McpSidecarScript.dll` (host not running until loaded in HiCAD; pipe_client currently times out because pipe is absent)
 - External probe copies (outside repo):
@@ -100,6 +106,7 @@
   - `hicad_mcp_server/tools/file_tools.py` (IO factories init)
   - `hicad_mcp_server/tools/version_tools.py` (COM fallback)
   - `hicad_mcp_server/sidecar/router.py` (sidecar tool routing, auto/force/off modes)
+  - `hicad_mcp_server/sidecar/diagnostics.py` (sidecar env/pipe/tool diagnostics)
   - `hicad_mcp_server/prototypes/sidecar_addin/McpSidecarScript.cs` (tool execution in-process)
   - `hicad_mcp_server/prototypes/com_macro_handshake.py` (COM Set/GetMacString probe)
   - `.env.template` (sidecar env flags)
@@ -110,6 +117,11 @@
   - `qwen_agent_config/hicad_rag_memory.py` (HiCAD RAG adapter for Qwen-Agent)
   - `qwen_agent_config/run_web_ui.py` (Gradio UI launcher with RAG + MCP fallback)
   - `tests/unit/test_sidecar_client_unit.py` (sidecar client tests)
+  - `tests/unit/test_sidecar_router_unit.py` (sidecar router tests)
+  - `tests/unit/test_geometry_tools_unit.py` (sidecar routing test)
+  - `tests/unit/test_data_tools_unit.py` (sidecar routing test)
+  - `tests/unit/test_file_tools_unit.py` (sidecar routing test)
+  - `tests/unit/test_error_mapper_unit.py` (sidecar/ActiveScene hints)
 
 ---
 
@@ -145,8 +157,8 @@
 ## NEXT STEPS
 
 ### Development Tasks
-1. Rebuild and redeploy the sidecar DLL with new tool handlers (`McpSidecarScript.cs`), load it inside HiCAD, then set `HICAD_SIDECAR_MODE=force` and re-run geometry/data/file tools through the pipe.
-2. If macro execution is still needed, use `hicad_mcp_server/prototypes/com_macro_handshake.py` to verify `SetMacString`/`GetMacString` and optionally `CallMac`/`RunSpecific`.
+1. Load `C:\HiCAD\Script\Utilities\McpSidecarScript.dll` inside HiCAD, then set `HICAD_SIDECAR_MODE=force` and re-run geometry/data/file tools through the pipe.
+2. If macro execution is still needed, determine correct COM invocation/signature for `CallMac`/`RunSpecific` to load the DLL (current attempts either hang or fail parameter validation).
 3. Once sidecar tools execute in-process, complete Task 2.5 steps 7-12 (geometry/data/file tools, end-to-end flow, perf metrics).
 4. Validate chat UI + RAG on non-HiCAD machines:
    - Ensure an OpenAI-compatible LLM server is running (LM Studio/vLLM/etc.).
@@ -225,6 +237,18 @@
 
 ### Notes
 - Recompile and redeploy `hicad_mcp_server/prototypes/sidecar_addin/McpSidecarScript.cs` before testing tool calls.
+
+---
+
+## RECENT CHANGES (Session 21)
+
+- Added sidecar diagnostics runner (`hicad_mcp_server/sidecar/diagnostics.py`) to validate env/pipe/tool routing.
+- Added router/unit tests for sidecar/tool routing and new error-hint tests (56 tests passing).
+- Updated sidecar C# add-in for .NET 4/C# 5 compatibility and correct IO settings constructors; rebuilt DLL and copied to `C:\HiCAD\Script\Utilities\McpSidecarScript.dll`.
+- COM macro attempt to load DLL still blocked (`RunSpecific` hang, `SetMacString` error: "Parameter not optional").
+
+### Tests / Validation
+- `PYTHONPATH=. pytest tests/unit/test_sidecar_router_unit.py tests/unit/test_geometry_tools_unit.py tests/unit/test_data_tools_unit.py tests/unit/test_file_tools_unit.py tests/unit/test_error_mapper_unit.py -q` (56/56 pass)
 
 ---
 

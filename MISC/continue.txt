@@ -378,7 +378,17 @@ Updated the connection handling to avoid hard failures when ScriptBase has no ac
 
 
 
-
+• Updated SessionHandoff.md to Session 21 with the new offline sidecar work, rebuilt DLL status, COM macro blocker, diagnostics runner,
+  and new tests.                                                                                                                       
+                                                                                                                                       
+  Tests run: PYTHONPATH=. pytest tests/unit/test_sidecar_router_unit.py tests/unit/test_geometry_tools_unit.py tests/unit/             
+  test_data_tools_unit.py tests/unit/test_file_tools_unit.py tests/unit/test_error_mapper_unit.py -q                                   
+                                                                                                                                       
+  If you want next steps:                                                                                                              
+                                                                                                                                       
+  1. Load C:\HiCAD\Script\Utilities\McpSidecarScript.dll in HiCAD and rerun HICAD_SIDECAR_MODE=force python -m                         
+     hicad_mcp_server.sidecar.diagnostics --tool hicad_query_parts --tool-args "{}".                                                   
+  2. Share the correct COM macro invocation signature for loading a DLL so I can wire it up.     
 
 
 

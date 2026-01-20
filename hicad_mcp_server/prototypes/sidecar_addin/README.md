@@ -13,8 +13,13 @@ C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe /nologo /target:library 
   /reference:"$API\ISD.CAD.Contexts.dll" `
   /reference:"$API\ISD.CAD.Data.dll" `
   /reference:"$API\ISD.CAD.Creators.dll" `
+  /reference:"$API\ISD.CAD.IO.dll" `
   /reference:"$API\ISD.CAD.Base.dll" `
+  /reference:"$API\ISD.BaseTypes.dll" `
   /reference:"$API\ISD.Math.dll" `
+  /reference:"$API\HiCAD.Creators.dll" `
+  /reference:"$API\HiCAD.Data.dll" `
+  /reference:"$API\HiCAD.IO.dll" `
   /reference:"$EXE\ISD.HybridEnums.dll" `
   /reference:"$FX\System.Web.Extensions.dll" `
   hicad_mcp_server\prototypes\sidecar_addin\McpSidecarScript.cs
@@ -28,9 +33,10 @@ C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe /nologo /target:library 
 - Log file: `%TEMP%\hicad_mcp_sidecar.log`.
 
 ## Protocol (newline-delimited JSON)
-- `{"command": "ping"}` → `{"status":"ok","message":"pong"}`
-- `{"command": "active_scene_status"}` → `{"status":"ok","hasScene":bool,"hasMainAssembly":bool,"activeViewExists":bool}`
-- `{"command": "stop"}` → shuts down the pipe host.
+- `{"command": "ping"}` -> `{"status":"ok","message":"pong"}`
+- `{"command": "active_scene_status"}` -> `{"status":"ok","hasScene":bool,"hasMainAssembly":bool,"activeViewExists":bool}`
+- `{"command": "tool", "tool": "<tool_name>", "args": {...}}` -> `{"status":"ok","result":{...}}`
+- `{"command": "stop"}` -> shuts down the pipe host.
 - Only one client at a time (NamedPipeServerStream limit = 1); connect, send a line, read a line, disconnect.
 
 ## Why this helps

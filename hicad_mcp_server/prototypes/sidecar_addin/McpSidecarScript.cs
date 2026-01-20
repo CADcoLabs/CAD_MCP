@@ -3,6 +3,7 @@
 // Protocol: newline-delimited JSON messages with a "command" key.
 
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.IO.Pipes;
@@ -10,7 +11,12 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Web.Script.Serialization;
+using ISD.BaseTypes;
 using ISD.CAD.Contexts;
+using ISD.CAD.Creators;
+using ISD.CAD.Creators.Paths;
+using ISD.CAD.IO;
+using ISD.Math;
 using ISD.Scripting;
 
 namespace HiCAD.McpSidecar
@@ -141,13 +147,29 @@ namespace HiCAD.McpSidecar
 
             if (command == "active_scene_status")
             {
-                return RunOnUi(context, () => CheckActiveScene(context));
+                return RunOnUi(context, () => CheckActiveScene(context), 5);
+            }
+
+            if (command == "tool")
+            {
+                var toolName = GetString(payload, "tool");
+                if (string.IsNullOrWhiteSpace(toolName))
+                {
+                    return Serializer.Serialize(new { status = "error", message = "missing tool name" });
+                }
+
+                var args = GetDict(payload, "args");
+                var timeoutSeconds = GetDouble(payload, "timeout") ?? 30.0;
+                return RunOnUi(context, () => ExecuteTool(toolName.Trim(), args, context), timeoutSeconds);
             }
 
             return Serializer.Serialize(new { status = "error", message = string.Format("unknown command '{0}'", command) });
         }
 
-        private static string RunOnUi(UnconstrainedContext context, Func<Dictionary<string, object>> action)
+        private static string RunOnUi(
+            UnconstrainedContext context,
+            Func<Dictionary<string, object>> action,
+            double timeoutSeconds)
         {
             Dictionary<string, object> result = null;
             Exception error = null;
@@ -171,7 +193,7 @@ namespace HiCAD.McpSidecar
                 },
                 null);
 
-            done.WaitOne(TimeSpan.FromSeconds(5));
+            done.WaitOne(TimeSpan.FromSeconds(Math.Max(0.1, timeoutSeconds)));
             done.Dispose();
 
             if (error != null)
@@ -184,7 +206,10 @@ namespace HiCAD.McpSidecar
                 return Serializer.Serialize(new { status = "error", message = "timeout or null result" });
             }
 
-            result["status"] = "ok";
+            if (!result.ContainsKey("status"))
+            {
+                result["status"] = "ok";
+            }
             return Serializer.Serialize(result);
         }
 
@@ -205,6 +230,1168 @@ namespace HiCAD.McpSidecar
                 output["exception"] = ex.GetType().Name;
             }
             return output;
+        }
+
+        private static Dictionary<string, object> ExecuteTool(
+            string toolName,
+            Dictionary<string, object> args,
+            UnconstrainedContext context)
+        {
+            if (context == null)
+            {
+                throw new InvalidOperationException("No active HiCAD context available");
+            }
+
+            var normalized = toolName == null ? string.Empty : toolName.Trim().ToLowerInvariant();
+            switch (normalized)
+            {
+                case "hicad_create_beam":
+                    return CreateBeam(args, context);
+                case "hicad_create_path":
+                    return CreatePath(args, context);
+                case "hicad_create_part":
+                    return CreatePart(args, context);
+                case "hicad_query_parts":
+                    return QueryParts(args, context);
+                case "hicad_get_part_properties":
+                    return GetPartProperties(args, context);
+                case "hicad_traverse_assembly":
+                    return TraverseAssembly(args, context);
+                case "hicad_import_file":
+                    return ImportFile(args, context);
+                case "hicad_export_file":
+                    return ExportFile(args, context);
+                default:
+                    throw new ArgumentException(string.Format("unknown tool '{0}'", toolName));
+            }
+        }
+
+        private static Dictionary<string, object> CreateBeam(
+            Dictionary<string, object> args,
+            UnconstrainedContext context)
+        {
+            EnsureCreatorFactories();
+
+            var profile = RequireString(args, "profile");
+            var height = RequireDouble(args, "height");
+            var width = GetDouble(args, "width");
+            var position = GetDoubleList(args, "position", 3) ?? new List<double> { 0, 0, 0 };
+
+            if (height <= 0)
+            {
+                throw new ArgumentException("Height must be positive");
+            }
+
+            if (width.HasValue && width.Value <= 0)
+            {
+                throw new ArgumentException("Width must be positive when provided");
+            }
+
+            var beamLength = height;
+            var sectionSize = width ?? 100.0;
+            var half = sectionSize / 2.0;
+
+            var crossSectionPoints = new List<List<double>>
+            {
+                new List<double> { -half, -half },
+                new List<double> { half, -half },
+                new List<double> { half, half },
+                new List<double> { -half, half },
+                new List<double> { -half, -half },
+            };
+            var crossSection = PolygonCreator.CreatePath(BuildPoint2DList(crossSectionPoints));
+
+            var sweeplinePoints = new List<List<double>>
+            {
+                new List<double> { position[0], position[1], position[2] },
+                new List<double> { position[0], position[1], position[2] + beamLength },
+            };
+            var sweepline = PolygonCreator.CreatePath(BuildPoint3DList(sweeplinePoints));
+
+            var creator = new PathSweepCreator();
+            creator.CrossSection = crossSection;
+            creator.Sweepline = sweepline;
+
+            var beam = context.CreatePart(creator);
+            var beamId = beam != null ? beam.GetHashCode().ToString() : "unknown";
+
+            var result = new Dictionary<string, object>(StringComparer.OrdinalIgnoreCase);
+            result["success"] = true;
+            result["beam_id"] = beamId;
+            result["profile"] = profile;
+            result["dimensions"] = new Dictionary<string, object>
+            {
+                { "height", sectionSize },
+                { "width", sectionSize },
+                { "length", beamLength },
+            };
+            result["position"] = position;
+            result["message"] = string.Format("Successfully created beam sweep for profile {0}", profile);
+            return result;
+        }
+
+        private static Dictionary<string, object> CreatePath(
+            Dictionary<string, object> args,
+            UnconstrainedContext context)
+        {
+            EnsureCreatorFactories();
+
+            var points = GetDoubleListList(args, "points", 2);
+            if (points == null || points.Count < 2)
+            {
+                throw new ArgumentException("At least 2 points are required to create a path");
+            }
+
+            var originalCount = points.Count;
+            var closed = GetBool(args, "closed", false);
+            if (closed && !PointsEqual(points[0], points[points.Count - 1]))
+            {
+                points.Add(new List<double> { points[0][0], points[0][1] });
+            }
+
+            var path = PolygonCreator.CreatePath(BuildPoint2DList(points));
+            var pathId = path != null ? path.GetHashCode().ToString() : "unknown";
+
+            var result = new Dictionary<string, object>(StringComparer.OrdinalIgnoreCase);
+            result["success"] = true;
+            result["path_id"] = pathId;
+            result["point_count"] = originalCount;
+            result["closed"] = closed;
+            result["message"] = string.Format("Successfully created path with {0} points", points.Count);
+            return result;
+        }
+
+        private static Dictionary<string, object> CreatePart(
+            Dictionary<string, object> args,
+            UnconstrainedContext context)
+        {
+            EnsureCreatorFactories();
+
+            var partType = RequireString(args, "part_type");
+            var parameters = GetDict(args, "parameters");
+            var position = GetDoubleList(args, "position", 3) ?? new List<double> { 0, 0, 0 };
+
+            var normalizedType = partType.Trim().ToLowerInvariant();
+            object part = null;
+
+            if (normalizedType == "box")
+            {
+                var width = RequireDouble(parameters, "width", 100.0);
+                var height = RequireDouble(parameters, "height", 100.0);
+                var depth = RequireDouble(parameters, "depth", 100.0);
+                if (width <= 0 || height <= 0 || depth <= 0)
+                {
+                    throw new ArgumentException("Box dimensions must be positive");
+                }
+
+                var creator = new BlockCreator();
+                creator.Length = ToExtent(depth);
+                creator.Width = ToExtent(width);
+                creator.Height = ToExtent(height);
+                part = context.CreatePart(creator);
+            }
+            else if (normalizedType == "cylinder")
+            {
+                var radius = RequireDouble(parameters, "radius", 50.0);
+                var height = RequireDouble(parameters, "height", 100.0);
+                if (radius <= 0 || height <= 0)
+                {
+                    throw new ArgumentException("Cylinder radius and height must be positive");
+                }
+
+                var creator = new CylinderCreator();
+                creator.Radius = ToRadius(radius);
+                creator.Height = ToExtent(height);
+                part = context.CreatePart(creator);
+            }
+            else if (normalizedType == "extrusion")
+            {
+                var profile = GetDoubleListList(parameters, "profile", 2);
+                var height = RequireDouble(parameters, "height", 100.0);
+                if (height <= 0)
+                {
+                    throw new ArgumentException("Extrusion height must be positive");
+                }
+                if (profile == null || profile.Count < 3)
+                {
+                    throw new ArgumentException("Extrusion profile must contain at least 3 points");
+                }
+                if (!PointsEqual(profile[0], profile[profile.Count - 1]))
+                {
+                    profile.Add(new List<double> { profile[0][0], profile[0][1] });
+                }
+
+                var crossSection = PolygonCreator.CreatePath(BuildPoint2DList(profile));
+                var sweeplinePoints = new List<List<double>>
+                {
+                    new List<double> { position[0], position[1], position[2] },
+                    new List<double> { position[0], position[1], position[2] + height },
+                };
+                var sweepline = PolygonCreator.CreatePath(BuildPoint3DList(sweeplinePoints));
+
+                var creator = new PathSweepCreator();
+                creator.CrossSection = crossSection;
+                creator.Sweepline = sweepline;
+                part = context.CreatePart(creator);
+            }
+            else
+            {
+                throw new ArgumentException(string.Format("Unsupported part type: {0}", partType));
+            }
+
+            var partId = part != null ? part.GetHashCode().ToString() : "unknown";
+            var result = new Dictionary<string, object>(StringComparer.OrdinalIgnoreCase);
+            result["success"] = true;
+            result["part_id"] = partId;
+            result["part_type"] = partType;
+            result["parameters"] = parameters;
+            result["position"] = position;
+            result["message"] = string.Format("Successfully created {0} part", partType);
+            return result;
+        }
+
+        private static Dictionary<string, object> QueryParts(
+            Dictionary<string, object> args,
+            UnconstrainedContext context)
+        {
+            EnsureDataFactories();
+
+            var filters = GetDict(args, "filters");
+            var rootAssembly = GetRootAssembly(context);
+            var parts = new List<Dictionary<string, object>>();
+
+            if (rootAssembly != null)
+            {
+                CollectParts(rootAssembly, parts);
+            }
+
+            var resultParts = new List<Dictionary<string, object>>();
+            foreach (var part in parts)
+            {
+                if (filters.Count > 0 && !MatchesFilters(part, filters))
+                {
+                    continue;
+                }
+                resultParts.Add(part);
+            }
+
+            var result = new Dictionary<string, object>(StringComparer.OrdinalIgnoreCase);
+            result["success"] = true;
+            result["parts"] = resultParts;
+            result["count"] = resultParts.Count;
+            result["filters_applied"] = filters;
+            return result;
+        }
+
+        private static Dictionary<string, object> GetPartProperties(
+            Dictionary<string, object> args,
+            UnconstrainedContext context)
+        {
+            EnsureDataFactories();
+
+            var partId = RequireString(args, "part_id");
+            var rootAssembly = GetRootAssembly(context);
+            if (rootAssembly == null)
+            {
+                throw new InvalidOperationException("No active assembly available");
+            }
+
+            var target = FindNodeById(rootAssembly, partId);
+            if (target == null)
+            {
+                throw new ArgumentException(string.Format("Part with ID {0} not found", partId));
+            }
+
+            var properties = new Dictionary<string, object>(StringComparer.OrdinalIgnoreCase);
+            properties["id"] = partId;
+            properties["name"] = GetStringProperty(target, "Name") ?? "unnamed";
+            properties["type"] = target.GetType().Name;
+            properties["material"] = GetStringProperty(target, "Material") ?? "Unknown";
+
+            var bbox = GetPropertyValue(target, "BoundingBox");
+            if (bbox != null)
+            {
+                properties["bounding_box"] = new Dictionary<string, object>
+                {
+                    { "min", BuildVector(bbox, "MinX", "MinY", "MinZ") },
+                    { "max", BuildVector(bbox, "MaxX", "MaxY", "MaxZ") },
+                };
+            }
+
+            var result = new Dictionary<string, object>(StringComparer.OrdinalIgnoreCase);
+            result["success"] = true;
+            result["part_id"] = partId;
+            result["properties"] = properties;
+            result["message"] = string.Format("Retrieved properties for part {0}", partId);
+            return result;
+        }
+
+        private static Dictionary<string, object> TraverseAssembly(
+            Dictionary<string, object> args,
+            UnconstrainedContext context)
+        {
+            EnsureDataFactories();
+
+            var assemblyId = GetString(args, "assembly_id");
+            var maxDepth = GetInt(args, "max_depth", 5);
+
+            var rootAssembly = GetRootAssembly(context);
+            if (rootAssembly == null)
+            {
+                return new Dictionary<string, object>(StringComparer.OrdinalIgnoreCase)
+                {
+                    { "success", true },
+                    { "assembly_structure", new Dictionary<string, object>() },
+                    { "message", "No active assembly found" },
+                };
+            }
+
+            var startNode = rootAssembly;
+            if (!string.IsNullOrWhiteSpace(assemblyId))
+            {
+                var found = FindNodeById(rootAssembly, assemblyId);
+                if (found == null)
+                {
+                    throw new ArgumentException(string.Format("Assembly with ID {0} not found", assemblyId));
+                }
+                startNode = found;
+            }
+
+            var structure = BuildAssemblyTree(startNode, 0, maxDepth);
+
+            var result = new Dictionary<string, object>(StringComparer.OrdinalIgnoreCase);
+            result["success"] = true;
+            result["assembly_structure"] = structure;
+            result["max_depth_used"] = maxDepth;
+            result["assembly_id"] = string.IsNullOrWhiteSpace(assemblyId) ? "root" : assemblyId;
+            return result;
+        }
+
+        private static Dictionary<string, object> ImportFile(
+            Dictionary<string, object> args,
+            UnconstrainedContext context)
+        {
+            EnsureIoFactories();
+
+            var filePath = RequireString(args, "file_path");
+            var fileFormat = RequireString(args, "file_format");
+            var options = GetDict(args, "options");
+
+            if (!File.Exists(filePath))
+            {
+                throw new FileNotFoundException("File not found", filePath);
+            }
+
+            var settings = BuildImportSettings(fileFormat, options);
+            var resultObj = FileIO.Load(filePath, settings);
+
+            InvokeIfExists(context, "EnforceBrowserUpdate");
+
+            var importedId = resultObj != null ? resultObj.GetHashCode().ToString() : null;
+            var importedType = resultObj != null ? resultObj.GetType().Name : null;
+
+            var result = new Dictionary<string, object>(StringComparer.OrdinalIgnoreCase);
+            result["success"] = true;
+            result["file_path"] = filePath;
+            result["file_format"] = fileFormat;
+            result["imported_entity_id"] = importedId;
+            result["imported_entity_type"] = importedType;
+            result["message"] = string.Format("Successfully imported {0} file: {1}", fileFormat.ToUpperInvariant(), filePath);
+            return result;
+        }
+
+        private static Dictionary<string, object> ExportFile(
+            Dictionary<string, object> args,
+            UnconstrainedContext context)
+        {
+            EnsureIoFactories();
+
+            var filePath = RequireString(args, "file_path");
+            var fileFormat = RequireString(args, "file_format");
+            var exportScope = GetString(args, "export_scope") ?? "document";
+            var options = GetDict(args, "options");
+
+            var normalizedScope = NormalizeExportScope(exportScope);
+            var overwrite = GetBool(options, "overwrite", false);
+
+            if (Directory.Exists(filePath))
+            {
+                throw new ArgumentException("file_path must be a file path, not a directory");
+            }
+
+            if (File.Exists(filePath) && !overwrite)
+            {
+                throw new ArgumentException("file_path already exists; set options.overwrite to true to replace it");
+            }
+
+            var outputDir = Path.GetDirectoryName(filePath);
+            if (!string.IsNullOrWhiteSpace(outputDir))
+            {
+                Directory.CreateDirectory(outputDir);
+            }
+
+            var settings = BuildExportSettings(fileFormat, normalizedScope, context);
+            FileIO.Save(filePath, settings);
+
+            if (!File.Exists(filePath))
+            {
+                throw new IOException("Export failed - file was not created");
+            }
+
+            var fileInfo = new FileInfo(filePath);
+
+            var result = new Dictionary<string, object>(StringComparer.OrdinalIgnoreCase);
+            result["success"] = true;
+            result["file_path"] = filePath;
+            result["file_format"] = fileFormat;
+            result["export_scope"] = normalizedScope;
+            result["file_size_bytes"] = fileInfo.Length;
+            result["message"] = string.Format("Successfully exported to {0} file: {1}", fileFormat.ToUpperInvariant(), filePath);
+            return result;
+        }
+
+        private static void EnsureCreatorFactories()
+        {
+            try
+            {
+                HiCAD.Creators.AssemblyInit.InitFactories();
+            }
+            catch (Exception ex)
+            {
+                WriteLog(string.Format("Creator factory init failed: {0}", ex.Message));
+            }
+        }
+
+        private static void EnsureDataFactories()
+        {
+            try
+            {
+                HiCAD.Data.AssemblyInit.InitFactories();
+            }
+            catch (Exception ex)
+            {
+                WriteLog(string.Format("Data factory init failed: {0}", ex.Message));
+            }
+        }
+
+        private static void EnsureIoFactories()
+        {
+            try
+            {
+                HiCAD.IO.AssemblyInit.InitFactories();
+            }
+            catch (Exception ex)
+            {
+                WriteLog(string.Format("IO factory init failed: {0}", ex.Message));
+            }
+        }
+
+        private static IFileSettings BuildImportSettings(string fileFormat, Dictionary<string, object> options)
+        {
+            var normalized = NormalizeFileFormat(fileFormat);
+
+            if (normalized == "step" || normalized == "stp")
+            {
+                return new StepImportSettings();
+            }
+
+            if (normalized == "dxf" || normalized == "dwg")
+            {
+                var dxfSettings = new DXFImportSettings();
+                var configFile = GetString(options, "configuration_file");
+                if (!string.IsNullOrWhiteSpace(configFile))
+                {
+                    dxfSettings.ConfigurationFile = configFile;
+                }
+                return dxfSettings;
+            }
+
+            if (normalized == "iges" || normalized == "igs")
+            {
+                var igesSettings = new CADfixImportSettings();
+                igesSettings.Format = CADfixImportSettings.FileFormat.IGES;
+                return igesSettings;
+            }
+
+            throw new ArgumentException(string.Format("Unsupported format: {0}", fileFormat));
+        }
+
+        private static IFileSettings BuildExportSettings(
+            string fileFormat,
+            string exportScope,
+            UnconstrainedContext context)
+        {
+            var normalized = NormalizeFileFormat(fileFormat);
+            var normalizedScope = NormalizeExportScope(exportScope);
+
+            if (normalized == "step" || normalized == "stp")
+            {
+                if (normalizedScope == "selection")
+                {
+                    return new StepExportSettings(GetSelectedNodes(context));
+                }
+                return new StepExportSettings();
+            }
+
+            if (normalized == "dxf" || normalized == "dwg" || normalized == "iges" || normalized == "igs")
+            {
+                var format = CADfixExportSettings.FileFormat.IGES;
+                if (normalized == "dxf")
+                {
+                    format = CADfixExportSettings.FileFormat.DXF;
+                }
+                else if (normalized == "dwg")
+                {
+                    format = CADfixExportSettings.FileFormat.DWG;
+                }
+
+                if (normalizedScope == "selection")
+                {
+                    return new CADfixExportSettings(format, GetSelectedNodes(context));
+                }
+
+                return new CADfixExportSettings(format);
+            }
+
+            throw new ArgumentException(string.Format("Unsupported format: {0}", fileFormat));
+        }
+
+        private static List<ISD.CAD.Data.Node> GetSelectedNodes(UnconstrainedContext context)
+        {
+            var scene = context.ActiveScene;
+            if (scene == null)
+            {
+                throw new InvalidOperationException("No active scene available for selection export");
+            }
+
+            var selected = GetPropertyValue(scene, "SelectedNodes");
+            var enumerable = selected as IEnumerable;
+            if (enumerable == null)
+            {
+                throw new InvalidOperationException("Active scene does not expose SelectedNodes");
+            }
+
+            var count = GetCollectionCount(selected);
+            if (count.HasValue && count.Value == 0)
+            {
+                throw new InvalidOperationException("No selected nodes available for selection export");
+            }
+
+            var nodes = new List<ISD.CAD.Data.Node>();
+            foreach (var item in enumerable)
+            {
+                var node = item as ISD.CAD.Data.Node;
+                if (node != null)
+                {
+                    nodes.Add(node);
+                }
+            }
+
+            if (nodes.Count == 0)
+            {
+                throw new InvalidOperationException("No selected nodes available for selection export");
+            }
+
+            return nodes;
+        }
+
+        private static string NormalizeFileFormat(string fileFormat)
+        {
+            if (string.IsNullOrWhiteSpace(fileFormat))
+            {
+                throw new ArgumentException("file_format must be a non-empty string");
+            }
+            return fileFormat.Trim().ToLowerInvariant();
+        }
+
+        private static string NormalizeExportScope(string exportScope)
+        {
+            if (string.IsNullOrWhiteSpace(exportScope))
+            {
+                throw new ArgumentException("export_scope must be a non-empty string");
+            }
+
+            var normalized = exportScope.Trim().ToLowerInvariant();
+            if (normalized != "document" && normalized != "selection")
+            {
+                throw new ArgumentException(string.Format("Unsupported export_scope: {0}", exportScope));
+            }
+            return normalized;
+        }
+
+        private static void CollectParts(object node, List<Dictionary<string, object>> parts)
+        {
+            if (node == null)
+            {
+                return;
+            }
+
+            var partInfo = new Dictionary<string, object>(StringComparer.OrdinalIgnoreCase);
+            partInfo["id"] = node.GetHashCode().ToString();
+            partInfo["name"] = GetStringProperty(node, "Name") ?? "unnamed";
+            partInfo["type"] = node.GetType().Name;
+
+            var material = GetStringProperty(node, "Material");
+            if (!string.IsNullOrWhiteSpace(material))
+            {
+                partInfo["material"] = material;
+            }
+
+            parts.Add(partInfo);
+
+            foreach (var child in GetChildren(node))
+            {
+                CollectParts(child, parts);
+            }
+        }
+
+        private static object FindNodeById(object root, string targetId)
+        {
+            if (root == null)
+            {
+                return null;
+            }
+
+            var stack = new Stack();
+            stack.Push(root);
+
+            while (stack.Count > 0)
+            {
+                var node = stack.Pop();
+                if (node == null)
+                {
+                    continue;
+                }
+
+                if (node.GetHashCode().ToString() == targetId)
+                {
+                    return node;
+                }
+
+                foreach (var child in GetChildren(node))
+                {
+                    stack.Push(child);
+                }
+            }
+
+            return null;
+        }
+
+        private static Dictionary<string, object> BuildAssemblyTree(object node, int depth, int maxDepth)
+        {
+            if (node == null)
+            {
+                return new Dictionary<string, object>();
+            }
+
+            if (depth > maxDepth)
+            {
+                return new Dictionary<string, object>(StringComparer.OrdinalIgnoreCase)
+                {
+                    { "id", node.GetHashCode().ToString() },
+                    { "name", GetStringProperty(node, "Name") ?? "unnamed" },
+                    { "max_depth_reached", true },
+                };
+            }
+
+            var tree = new Dictionary<string, object>(StringComparer.OrdinalIgnoreCase);
+            tree["id"] = node.GetHashCode().ToString();
+            tree["name"] = GetStringProperty(node, "Name") ?? "unnamed";
+            tree["type"] = node.GetType().Name;
+
+            var childrenList = new List<Dictionary<string, object>>();
+            foreach (var child in GetChildren(node))
+            {
+                childrenList.Add(BuildAssemblyTree(child, depth + 1, maxDepth));
+            }
+
+            tree["children"] = childrenList;
+            return tree;
+        }
+
+        private static object GetRootAssembly(UnconstrainedContext context)
+        {
+            var mainAssembly = GetPropertyValue(context, "MainAssembly");
+            if (mainAssembly != null)
+            {
+                return mainAssembly;
+            }
+
+            return GetPropertyValue(context, "ActivePart");
+        }
+
+        private static IEnumerable GetChildren(object node)
+        {
+            var subParts = GetPropertyValue(node, "SubParts");
+            var subEnumerable = subParts as IEnumerable;
+            if (subEnumerable != null)
+            {
+                return subEnumerable;
+            }
+
+            var parts = GetPropertyValue(node, "Parts");
+            var partsEnumerable = parts as IEnumerable;
+            if (partsEnumerable != null)
+            {
+                return partsEnumerable;
+            }
+
+            return new object[0];
+        }
+
+        private static bool MatchesFilters(Dictionary<string, object> part, Dictionary<string, object> filters)
+        {
+            foreach (var filter in filters)
+            {
+                var key = filter.Key;
+                object partValue;
+                if (!part.TryGetValue(key, out partValue))
+                {
+                    return false;
+                }
+
+                var filterValue = filter.Value;
+                if (filterValue == null && partValue == null)
+                {
+                    continue;
+                }
+
+                if (filterValue == null || partValue == null)
+                {
+                    return false;
+                }
+
+                if (!string.Equals(partValue.ToString(), filterValue.ToString(), StringComparison.Ordinal))
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        private static List<Point2D> BuildPoint2DList(List<List<double>> points)
+        {
+            var list = new List<Point2D>();
+            foreach (var coords in points)
+            {
+                var point = new Point2D();
+                point.X = coords[0];
+                point.Y = coords[1];
+                list.Add(point);
+            }
+            return list;
+        }
+
+        private static List<Point3D> BuildPoint3DList(List<List<double>> points)
+        {
+            var list = new List<Point3D>();
+            foreach (var coords in points)
+            {
+                var point = new Point3D();
+                point.X = coords[0];
+                point.Y = coords[1];
+                point.Z = coords[2];
+                list.Add(point);
+            }
+            return list;
+        }
+
+        private static OrientedExtent ToExtent(double value)
+        {
+            return new OrientedExtent(value);
+        }
+
+        private static Radius ToRadius(double value)
+        {
+            return new Radius(value);
+        }
+
+        private static bool PointsEqual(List<double> left, List<double> right)
+        {
+            if (left == null || right == null || left.Count < 2 || right.Count < 2)
+            {
+                return false;
+            }
+            return Math.Abs(left[0] - right[0]) < 1e-6 && Math.Abs(left[1] - right[1]) < 1e-6;
+        }
+
+        private static List<double> BuildVector(object source, string xName, string yName, string zName)
+        {
+            var x = GetDoubleProperty(source, xName);
+            var y = GetDoubleProperty(source, yName);
+            var z = GetDoubleProperty(source, zName);
+            return new List<double> { x ?? 0.0, y ?? 0.0, z ?? 0.0 };
+        }
+
+        private static string GetString(Dictionary<string, object> payload, string key)
+        {
+            if (payload == null)
+            {
+                return null;
+            }
+
+            object value;
+            if (!TryGetValue(payload, key, out value))
+            {
+                return null;
+            }
+            return value == null ? null : value.ToString();
+        }
+
+        private static string RequireString(Dictionary<string, object> payload, string key)
+        {
+            var value = GetString(payload, key);
+            if (string.IsNullOrWhiteSpace(value))
+            {
+                throw new ArgumentException(string.Format("{0} must be a non-empty string", key));
+            }
+            return value;
+        }
+
+        private static double? GetDouble(Dictionary<string, object> payload, string key)
+        {
+            if (payload == null)
+            {
+                return null;
+            }
+
+            object value;
+            if (!TryGetValue(payload, key, out value) || value == null)
+            {
+                return null;
+            }
+
+            return ConvertToDouble(value);
+        }
+
+        private static double RequireDouble(Dictionary<string, object> payload, string key, double defaultValue = 0)
+        {
+            var value = GetDouble(payload, key);
+            if (!value.HasValue)
+            {
+                return defaultValue;
+            }
+            return value.Value;
+        }
+
+        private static int GetInt(Dictionary<string, object> payload, string key, int defaultValue)
+        {
+            if (payload == null)
+            {
+                return defaultValue;
+            }
+
+            object value;
+            if (!TryGetValue(payload, key, out value) || value == null)
+            {
+                return defaultValue;
+            }
+
+            if (value is int)
+            {
+                return (int)value;
+            }
+            if (value is double)
+            {
+                return Convert.ToInt32((double)value);
+            }
+            int parsed;
+            if (int.TryParse(value.ToString(), out parsed))
+            {
+                return parsed;
+            }
+
+            return defaultValue;
+        }
+
+        private static bool GetBool(Dictionary<string, object> payload, string key, bool defaultValue)
+        {
+            if (payload == null)
+            {
+                return defaultValue;
+            }
+
+            object value;
+            if (!TryGetValue(payload, key, out value) || value == null)
+            {
+                return defaultValue;
+            }
+
+            if (value is bool)
+            {
+                return (bool)value;
+            }
+
+            bool parsed;
+            if (bool.TryParse(value.ToString(), out parsed))
+            {
+                return parsed;
+            }
+
+            return defaultValue;
+        }
+
+        private static Dictionary<string, object> GetDict(Dictionary<string, object> payload, string key)
+        {
+            if (payload == null)
+            {
+                return new Dictionary<string, object>(StringComparer.OrdinalIgnoreCase);
+            }
+
+            object value;
+            if (!TryGetValue(payload, key, out value) || value == null)
+            {
+                return new Dictionary<string, object>(StringComparer.OrdinalIgnoreCase);
+            }
+
+            return ToStringObjectDict(value);
+        }
+
+        private static Dictionary<string, object> ToStringObjectDict(object value)
+        {
+            var result = new Dictionary<string, object>(StringComparer.OrdinalIgnoreCase);
+
+            var dict = value as IDictionary;
+            if (dict != null)
+            {
+                foreach (DictionaryEntry entry in dict)
+                {
+                    var key = entry.Key == null ? string.Empty : entry.Key.ToString();
+                    result[key] = entry.Value;
+                }
+                return result;
+            }
+
+            var typed = value as Dictionary<string, object>;
+            if (typed != null)
+            {
+                foreach (var entry in typed)
+                {
+                    result[entry.Key] = entry.Value;
+                }
+            }
+
+            return result;
+        }
+
+        private static List<double> GetDoubleList(
+            Dictionary<string, object> payload,
+            string key,
+            int requiredLength)
+        {
+            if (payload == null)
+            {
+                return null;
+            }
+
+            object value;
+            if (!TryGetValue(payload, key, out value) || value == null)
+            {
+                return null;
+            }
+
+            var list = ToDoubleList(value);
+            if (requiredLength > 0 && list.Count != requiredLength)
+            {
+                throw new ArgumentException(string.Format("{0} must have exactly {1} values", key, requiredLength));
+            }
+            return list;
+        }
+
+        private static List<List<double>> GetDoubleListList(
+            Dictionary<string, object> payload,
+            string key,
+            int requiredLength)
+        {
+            if (payload == null)
+            {
+                return null;
+            }
+
+            object value;
+            if (!TryGetValue(payload, key, out value) || value == null)
+            {
+                return null;
+            }
+
+            var list = new List<List<double>>();
+            var enumerable = value as IEnumerable;
+            if (enumerable == null)
+            {
+                throw new ArgumentException(string.Format("{0} must be a list", key));
+            }
+
+            foreach (var item in enumerable)
+            {
+                var point = ToDoubleList(item);
+                if (requiredLength > 0 && point.Count != requiredLength)
+                {
+                    throw new ArgumentException(
+                        string.Format("Each entry in {0} must have {1} values", key, requiredLength));
+                }
+                list.Add(point);
+            }
+
+            return list;
+        }
+
+        private static List<double> ToDoubleList(object value)
+        {
+            var list = new List<double>();
+            if (value == null)
+            {
+                return list;
+            }
+
+            if (value is string)
+            {
+                throw new ArgumentException("Expected a numeric list, got string");
+            }
+
+            var enumerable = value as IEnumerable;
+            if (enumerable == null)
+            {
+                list.Add(ConvertToDouble(value));
+                return list;
+            }
+
+            foreach (var item in enumerable)
+            {
+                list.Add(ConvertToDouble(item));
+            }
+            return list;
+        }
+
+        private static double ConvertToDouble(object value)
+        {
+            if (value is double)
+            {
+                return (double)value;
+            }
+            if (value is float)
+            {
+                return (float)value;
+            }
+            if (value is int)
+            {
+                return (int)value;
+            }
+            if (value is long)
+            {
+                return (long)value;
+            }
+            if (value is decimal)
+            {
+                return (double)(decimal)value;
+            }
+            double parsed;
+            if (double.TryParse(value.ToString(), out parsed))
+            {
+                return parsed;
+            }
+
+            throw new ArgumentException("Value must be numeric");
+        }
+
+        private static bool TryGetValue(Dictionary<string, object> payload, string key, out object value)
+        {
+            if (payload.TryGetValue(key, out value))
+            {
+                return true;
+            }
+
+            foreach (var entry in payload)
+            {
+                if (string.Equals(entry.Key, key, StringComparison.OrdinalIgnoreCase))
+                {
+                    value = entry.Value;
+                    return true;
+                }
+            }
+
+            value = null;
+            return false;
+        }
+
+        private static string GetStringProperty(object target, string name)
+        {
+            var value = GetPropertyValue(target, name);
+            return value == null ? null : value.ToString();
+        }
+
+        private static double? GetDoubleProperty(object target, string name)
+        {
+            var value = GetPropertyValue(target, name);
+            if (value == null)
+            {
+                return null;
+            }
+            return ConvertToDouble(value);
+        }
+
+        private static object GetPropertyValue(object target, string name)
+        {
+            if (target == null)
+            {
+                return null;
+            }
+
+            var type = target.GetType();
+            var prop = type.GetProperty(name, System.Reflection.BindingFlags.IgnoreCase | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance);
+            if (prop == null)
+            {
+                return null;
+            }
+
+            return prop.GetValue(target, null);
+        }
+
+        private static int? GetCollectionCount(object target)
+        {
+            if (target == null)
+            {
+                return null;
+            }
+
+            var value = GetPropertyValue(target, "Count");
+            if (value == null)
+            {
+                return null;
+            }
+
+            if (value is int)
+            {
+                return (int)value;
+            }
+            if (value is double)
+            {
+                return Convert.ToInt32((double)value);
+            }
+
+            int parsed;
+            if (int.TryParse(value.ToString(), out parsed))
+            {
+                return parsed;
+            }
+
+            return null;
+        }
+
+        private static void InvokeIfExists(object target, string methodName)
+        {
+            if (target == null)
+            {
+                return;
+            }
+
+            var method = target.GetType().GetMethod(methodName);
+            if (method == null)
+            {
+                return;
+            }
+
+            method.Invoke(target, null);
         }
 
         private static void WriteLog(string message)

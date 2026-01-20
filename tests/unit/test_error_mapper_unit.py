@@ -53,3 +53,16 @@ def test_handle_hicad_operation_error():
     result = handle_hicad_operation(_boom)
     assert result["success"] is False
     assert result["error"]["error_code"] == MCPCodes.VALIDATION_ERROR
+
+
+def test_map_sidecar_connection_includes_hint():
+    error = HiCADErrorMapper.map_error(
+        HiCADConnectionError("Sidecar connection failed: pipe missing")
+    )
+    assert "sidecar" in error["message"].lower()
+    assert "sidecar" in error["details"]["hint"].lower()
+
+
+def test_map_active_scene_includes_hint():
+    error = HiCADErrorMapper.map_error(HiCADAPIError("ActiveScene is null"))
+    assert "active scene" in error["details"]["hint"].lower()

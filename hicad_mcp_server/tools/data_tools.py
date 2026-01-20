@@ -11,6 +11,7 @@ from typing import Dict, Any, List, Optional
 from fastmcp import FastMCP
 from ..connection_manager import HiCADConnectionManager, HiCADContextManager
 from ..error_mapper import handle_hicad_operation
+from ..sidecar.router import get_sidecar_router
 
 # Configure logging
 logging.basicConfig(level=logging.INFO)
@@ -18,6 +19,11 @@ logger = logging.getLogger(__name__)
 
 # Module-level connection manager reference
 _connection_manager: HiCADConnectionManager = None
+
+
+def _maybe_sidecar_result(tool_name: str, payload: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    router = get_sidecar_router()
+    return router.execute_tool(tool_name, payload)
 
 
 def _ensure_data_loaded():
@@ -34,6 +40,12 @@ def hicad_query_parts(filters: Optional[Dict[str, Any]] = None) -> Dict[str, Any
     """Query parts in the current HiCAD document."""
     def operation():
         _ensure_data_loaded()
+        sidecar_result = _maybe_sidecar_result(
+            "hicad_query_parts",
+            {"filters": filters or {}},
+        )
+        if sidecar_result is not None:
+            return sidecar_result
         # Create context manager for this operation
         ctx_mgr = HiCADContextManager(_connection_manager)
         
@@ -123,6 +135,12 @@ def hicad_get_part_properties(part_id: str) -> Dict[str, Any]:
     """Get detailed properties for a specific part."""
     def operation():
         _ensure_data_loaded()
+        sidecar_result = _maybe_sidecar_result(
+            "hicad_get_part_properties",
+            {"part_id": part_id},
+        )
+        if sidecar_result is not None:
+            return sidecar_result
         # Create context manager for this operation
         ctx_mgr = HiCADContextManager(_connection_manager)
         
@@ -199,6 +217,12 @@ def hicad_traverse_assembly(assembly_id: Optional[str] = None, max_depth: int = 
     """Traverse the assembly structure in HiCAD."""
     def operation():
         _ensure_data_loaded()
+        sidecar_result = _maybe_sidecar_result(
+            "hicad_traverse_assembly",
+            {"assembly_id": assembly_id, "max_depth": max_depth},
+        )
+        if sidecar_result is not None:
+            return sidecar_result
         # Create context manager for this operation
         ctx_mgr = HiCADContextManager(_connection_manager)
         

@@ -11,6 +11,7 @@ from typing import Dict, Any, List, Optional
 from fastmcp import FastMCP
 from ..connection_manager import HiCADConnectionManager, HiCADContextManager
 from ..error_mapper import handle_hicad_operation
+from ..sidecar.router import get_sidecar_router
 
 # Configure logging
 logging.basicConfig(level=logging.INFO)
@@ -18,6 +19,11 @@ logger = logging.getLogger(__name__)
 
 # Module-level connection manager reference (set during registration)
 _connection_manager: HiCADConnectionManager = None
+
+
+def _maybe_sidecar_result(tool_name: str, payload: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    router = get_sidecar_router()
+    return router.execute_tool(tool_name, payload)
 
 
 def _ensure_math_loaded():
@@ -110,6 +116,18 @@ def hicad_create_beam(profile: str, height: float, width: Optional[float] = None
         beam_length = float(height)
         section_size = float(width) if width is not None else 100.0
 
+        sidecar_result = _maybe_sidecar_result(
+            "hicad_create_beam",
+            {
+                "profile": profile,
+                "height": height,
+                "width": width,
+                "position": position,
+            },
+        )
+        if sidecar_result is not None:
+            return sidecar_result
+
         # Create context manager for this operation
         ctx_mgr = HiCADContextManager(_connection_manager)
 
@@ -179,6 +197,13 @@ def hicad_create_path(points: List[List[float]], closed: bool = False) -> Dict[s
         for i, point in enumerate(points):
             if len(point) != 2:
                 raise ValueError(f"Point {i} must have exactly 2 coordinates [x, y]")
+
+        sidecar_result = _maybe_sidecar_result(
+            "hicad_create_path",
+            {"points": points, "closed": closed},
+        )
+        if sidecar_result is not None:
+            return sidecar_result
 
         ctx_mgr = HiCADContextManager(_connection_manager)
 
@@ -253,6 +278,17 @@ def hicad_create_part(part_type: str, parameters: Dict[str, Any],
                     raise ValueError(f"Profile point {i} must have exactly 2 coordinates [x, y]")
         else:
             raise ValueError(f"Unsupported part type: {part_type}")
+
+        sidecar_result = _maybe_sidecar_result(
+            "hicad_create_part",
+            {
+                "part_type": part_type,
+                "parameters": parameters,
+                "position": position,
+            },
+        )
+        if sidecar_result is not None:
+            return sidecar_result
 
         ctx_mgr = HiCADContextManager(_connection_manager)
 

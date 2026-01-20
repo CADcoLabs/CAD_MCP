@@ -31,6 +31,23 @@ class HiCADErrorMapper:
     """
 
     @staticmethod
+    def _friendly_hint(exception: Exception) -> str | None:
+        message = str(exception)
+        lowered = message.lower()
+
+        if isinstance(exception, (HiCADConnectionError, HiCADTimeoutError)):
+            if "sidecar" in lowered or "pipe" in lowered:
+                return (
+                    "HiCAD sidecar unavailable or unresponsive. Ensure HiCAD is running and the "
+                    "sidecar DLL is loaded, or set HICAD_SIDECAR_MODE=off for offline use."
+                )
+
+        if "activescene" in lowered or "active scene" in lowered:
+            return "No active scene detected in HiCAD. Open or create a document and retry."
+
+        return None
+
+    @staticmethod
     def map_error(exception: Exception) -> Dict[str, Any]:
         """
         Map HiCAD exception to MCP-compliant error response.
@@ -42,43 +59,60 @@ class HiCADErrorMapper:
             Dictionary with MCP error code, message, and details
         """
         error_msg = str(exception)
+        hint = HiCADErrorMapper._friendly_hint(exception)
         
         # Determine error type and map to appropriate MCP code
         if isinstance(exception, HiCADConnectionError):
+            message = hint or error_msg
+            details = {
+                "original_error": str(type(exception).__name__),
+                "error_message": error_msg,
+            }
+            if hint:
+                details["hint"] = hint
             return {
                 "error_code": MCPCodes.CONNECTION_ERROR,
-                "message": f"HiCAD connection error: {error_msg}",
-                "details": {
-                    "original_error": str(type(exception).__name__),
-                    "error_message": error_msg
-                }
+                "message": f"HiCAD connection error: {message}",
+                "details": details,
             }
         elif isinstance(exception, HiCADAPIError):
+            message = hint or error_msg
+            details = {
+                "original_error": str(type(exception).__name__),
+                "error_message": error_msg,
+            }
+            if hint:
+                details["hint"] = hint
             return {
                 "error_code": MCPCodes.API_ERROR,
-                "message": f"HiCAD API error: {error_msg}",
-                "details": {
-                    "original_error": str(type(exception).__name__),
-                    "error_message": error_msg
-                }
+                "message": f"HiCAD API error: {message}",
+                "details": details,
             }
         elif isinstance(exception, HiCADTimeoutError):
+            message = hint or error_msg
+            details = {
+                "original_error": str(type(exception).__name__),
+                "error_message": error_msg,
+            }
+            if hint:
+                details["hint"] = hint
             return {
                 "error_code": MCPCodes.TIMEOUT_ERROR,
-                "message": f"HiCAD timeout error: {error_msg}",
-                "details": {
-                    "original_error": str(type(exception).__name__),
-                    "error_message": error_msg
-                }
+                "message": f"HiCAD timeout error: {message}",
+                "details": details,
             }
         elif isinstance(exception, ValueError):
+            message = hint or error_msg
+            details = {
+                "original_error": str(type(exception).__name__),
+                "error_message": error_msg,
+            }
+            if hint:
+                details["hint"] = hint
             return {
                 "error_code": MCPCodes.VALIDATION_ERROR,
-                "message": f"Invalid parameter: {error_msg}",
-                "details": {
-                    "original_error": str(type(exception).__name__),
-                    "error_message": error_msg
-                }
+                "message": f"Invalid parameter: {message}",
+                "details": details,
             }
         elif isinstance(exception, FileNotFoundError):
             return {
@@ -101,14 +135,18 @@ class HiCADErrorMapper:
         else:
             # For unknown exceptions, map to internal error
             logger.warning(f"Unknown exception type mapped to internal error: {type(exception)} - {exception}")
+            message = hint or error_msg
+            details = {
+                "original_error": str(type(exception).__name__),
+                "error_message": error_msg,
+                "traceback": str(exception.__traceback__) if exception.__traceback__ else None,
+            }
+            if hint:
+                details["hint"] = hint
             return {
                 "error_code": MCPCodes.INTERNAL_ERROR,
-                "message": f"Internal error: {error_msg}",
-                "details": {
-                    "original_error": str(type(exception).__name__),
-                    "error_message": error_msg,
-                    "traceback": str(exception.__traceback__) if exception.__traceback__ else None
-                }
+                "message": f"Internal error: {message}",
+                "details": details,
             }
 
     @staticmethod

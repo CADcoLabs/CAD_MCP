@@ -1,6 +1,6 @@
 # Session Handoff
 
-**Last Updated**: 2026-01-19 (Session 17) | **Current Phase**: 3 (Live Integration Testing)
+**Last Updated**: 2026-01-20 (Session 20) | **Current Phase**: 3 (Live Integration Testing)
 
 ---
 
@@ -14,7 +14,7 @@
 | Phase 3 | IN PROGRESS | Tasks 2.3, 2.4 done. 2.5 BLOCKED on ActiveScene + COM macro output |
 
 **Active Task**: Task 2.5 - Live Integration Testing (BLOCKED)
-**Blocker**: External MCP process cannot see active HiCAD scene (SceneManager.active null) + COM macro execution produces no observable output + APIInit.Init/InitContexts hang externally
+**Blocker**: External MCP process cannot see active HiCAD scene (ActiveScene null). Sidecar now has tool handlers but requires rebuild/deploy + in-process load before tests can resume.
 **Orchestrator**: Codex GPT-5.2
 
 ---
@@ -53,6 +53,10 @@
 - COM entry points discovered on `HiCADApp.HiCADApp`: `CallMac`, `Run`, `RunSpecific`, `SetMacString`, `GetMacString`.
 - COM macro execution attempted with probe macro/script; no output file created.
 - Reflection probe (`hicad_mcp_server/prototypes/reflection_test.py`) confirms `ActiveScene` property exists on ISD/HiCAD context types and `Scene` types live in `ISD.CAD.Data`/`HiCAD.Data`; `HiCAD.Data` reports missing `ISD.HybridEnums.dll` dependency when loaded directly.
+- Added sidecar client + fake server + tests to exercise the named-pipe protocol without HiCAD.
+- Added HiCAD RAG memory integration to Qwen-Agent and optional MCP loading, plus a web UI launcher.
+- Routed geometry/data/file tools through sidecar (auto/force/off modes) with new pipe router and env flags.
+- Sidecar C# script extended to execute geometry/data/file tool commands in-process.
 
 ### Current Critical Blocker
 - `HiCAD.Data.SceneManager.get_active()` returns null in the external MCP process.
@@ -82,6 +86,8 @@
 - Reflection probe (updated): `hicad_mcp_server/prototypes/reflection_test.py`
 - In-process sidecar prototype: `hicad_mcp_server/prototypes/sidecar_addin/McpSidecarScript.cs`, `hicad_mcp_server/prototypes/sidecar_addin/README.md`, `hicad_mcp_server/prototypes/sidecar_addin/pipe_client.py`
 - Compiled sidecar DLL (x64, .NET 4.x): `hicad_mcp_server/prototypes/sidecar_addin/McpSidecarScript.dll`
+- Sidecar tool router: `hicad_mcp_server/sidecar/router.py`
+- COM macro handshake probe: `hicad_mcp_server/prototypes/com_macro_handshake.py`
 - DLL staged for HiCAD scripts: copied to `C:\HiCAD\Script\Utilities\McpSidecarScript.dll` (host not running until loaded in HiCAD; pipe_client currently times out because pipe is absent)
 - External probe copies (outside repo):
   - `C:\HiCAD\Script\Utilities\ActiveSceneProbe.cs`
@@ -93,7 +99,17 @@
   - `hicad_mcp_server/tools/data_tools.py` (data factories init)
   - `hicad_mcp_server/tools/file_tools.py` (IO factories init)
   - `hicad_mcp_server/tools/version_tools.py` (COM fallback)
+  - `hicad_mcp_server/sidecar/router.py` (sidecar tool routing, auto/force/off modes)
+  - `hicad_mcp_server/prototypes/sidecar_addin/McpSidecarScript.cs` (tool execution in-process)
+  - `hicad_mcp_server/prototypes/com_macro_handshake.py` (COM Set/GetMacString probe)
+  - `.env.template` (sidecar env flags)
+  - `AGENTS.md` (repo agent instructions)
   - `qwen_agent_config/agent_config.py` (Assistant signature fix)
+  - `hicad_mcp_server/sidecar/client.py` (named-pipe client with retries/timeouts)
+  - `hicad_mcp_server/sidecar/fake_server.py` (in-memory pipe server for tests)
+  - `qwen_agent_config/hicad_rag_memory.py` (HiCAD RAG adapter for Qwen-Agent)
+  - `qwen_agent_config/run_web_ui.py` (Gradio UI launcher with RAG + MCP fallback)
+  - `tests/unit/test_sidecar_client_unit.py` (sidecar client tests)
 
 ---
 
@@ -129,11 +145,25 @@
 ## NEXT STEPS
 
 ### Development Tasks
-1. Resolve ActiveScene for external process by one of:
-   - In-process C# bridge executed inside HiCAD (project contingency). **Prototype added and compiled**: `hicad_mcp_server/prototypes/sidecar_addin/McpSidecarScript.dll`. Load/run inside HiCAD, then call via named pipe `\\.\pipe\hicad_mcp_sidecar` using `pipe_client.py` to confirm `ActiveScene`. (Confirmed: ping returns pong; ActiveScene visible with ActiveView=true, MainAssembly currently false.)
-   - COM macro execution via `HiCADApp.HiCADApp.Run/RunSpecific/CallMac` to run API calls inside HiCAD and verify output path/file group.
-2. Once ActiveScene is available, run geometry/data/file tools and complete Task 2.5 steps 7-12.
-3. Update `SessionHandoff.md` and task report with results.
+1. Rebuild and redeploy the sidecar DLL with new tool handlers (`McpSidecarScript.cs`), load it inside HiCAD, then set `HICAD_SIDECAR_MODE=force` and re-run geometry/data/file tools through the pipe.
+2. If macro execution is still needed, use `hicad_mcp_server/prototypes/com_macro_handshake.py` to verify `SetMacString`/`GetMacString` and optionally `CallMac`/`RunSpecific`.
+3. Once sidecar tools execute in-process, complete Task 2.5 steps 7-12 (geometry/data/file tools, end-to-end flow, perf metrics).
+4. Validate chat UI + RAG on non-HiCAD machines:
+   - Ensure an OpenAI-compatible LLM server is running (LM Studio/vLLM/etc.).
+   - Run `qwen_agent_config/run_web_ui.py` (set `HICAD_USE_MCP=0` to skip MCP).
+5. Update `SessionHandoff.md` and task report with results.
+
+---
+
+## RECENT CHANGES (Session 18)
+
+- Added a named-pipe client module with retries/timeouts and a fake pipe server for tests.
+- Integrated HiCAD RAG memory into Qwen-Agent; MCP is optional with graceful failure.
+- Added a Qwen-Agent web UI launcher for chat with RAG + MCP fallback.
+
+### Tests / Validation
+- `PYTHONPATH=. pytest tests/unit/test_sidecar_client_unit.py -v` (pass)
+- `python -m py_compile qwen_agent_config/hicad_rag_memory.py qwen_agent_config/run_web_ui.py` (pass)
 
 ---
 
@@ -165,6 +195,37 @@
 - Added Python pipe client (`pipe_client.py`) and README with compile/run steps; next action is to compile DLL against HiCAD DLLs, load in HiCAD, and call `active_scene_status` via pipe to confirm scene visibility.
 - Compiled sidecar with Program.Run entrypoint; deployed to `C:\HiCAD\Script\Utilities\McpSidecarScript.dll`. Loaded in HiCAD and verified via `pipe_client.py`: `ping` → pong; `active_scene_status` → hasScene=True, activeViewExists=True, hasMainAssembly=False (need to create/open a document/main assembly before running geometry/tools).
 
+**Session 18 - RAG integration + UI launcher + sidecar client tests**:
+- Added named-pipe client + fake server to exercise sidecar protocol without HiCAD.
+- Integrated HiCAD RAG memory into Qwen-Agent and made MCP optional with graceful failure.
+- Added `qwen_agent_config/run_web_ui.py` for the Qwen-Agent Gradio UI; fixed import path for direct script execution.
+- Validated sidecar unit tests and python module compilation.
+
 ---
 
-**End of Handoff** | Updated 2026-01-19 (Session 17) | Orchestrator: Codex GPT-5.2
+## RECENT CHANGES (Session 19)
+
+- Fixed UI scrolling so the page no longer scrolls; only the chat panel scrolls.
+- Replaced Chinese UI labels with English in the right panel (Agents, Plugins, Suggested prompts).
+- Added custom UI wrapper: `qwen_agent_config/custom_web_ui.py`.
+- Updated UI launcher to use the custom wrapper: `qwen_agent_config/run_web_ui.py`.
+
+### Notes
+- If `python qwen_agent_config/run_web_ui.py` fails with `No module named 'qwen_agent'`, run with `.venv-worker`:
+  - `.venv-worker\Scripts\python.exe qwen_agent_config\run_web_ui.py`
+
+---
+
+## RECENT CHANGES (Session 20)
+
+- Added sidecar tool routing in the MCP host (auto/force/off modes) and new sidecar env flags in `.env.template`.
+- Extended the in-process sidecar C# script to execute geometry/data/file tools via the pipe.
+- Added COM macro handshake probe for Set/GetMacString (`hicad_mcp_server/prototypes/com_macro_handshake.py`).
+- Added repo-level `AGENTS.md` for agent instructions.
+
+### Notes
+- Recompile and redeploy `hicad_mcp_server/prototypes/sidecar_addin/McpSidecarScript.cs` before testing tool calls.
+
+---
+
+**End of Handoff** | Updated 2026-01-20 (Session 20) | Orchestrator: Codex GPT-5.2

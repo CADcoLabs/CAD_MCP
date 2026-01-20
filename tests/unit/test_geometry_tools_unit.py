@@ -97,6 +97,24 @@ def test_create_part_rejects_unsupported_type():
     assert result["error"]["error_code"] == "hicad_validation_error"
 
 
+def test_create_beam_prefers_sidecar(monkeypatch):
+    class _Router:
+        def execute_tool(self, _tool_name, _args, **_kwargs):
+            return {"beam_id": "sidecar"}
+
+    class _FailContextManager:
+        def __init__(self, *_args, **_kwargs):
+            raise AssertionError("Context manager should not be used when sidecar returns")
+
+    monkeypatch.setattr(geometry_tools, "get_sidecar_router", lambda: _Router())
+    monkeypatch.setattr(geometry_tools, "HiCADContextManager", _FailContextManager)
+
+    result = geometry_tools.hicad_create_beam(profile="IPE200", height=100.0)
+
+    assert result["success"] is True
+    assert result["result"]["beam_id"] == "sidecar"
+
+
 def _install_fake_creators(monkeypatch):
     isd_module = types.ModuleType("ISD")
     cad_module = types.ModuleType("ISD.CAD")
@@ -172,6 +190,8 @@ def _install_fake_context_manager(monkeypatch, fake_part_cls):
     monkeypatch.setattr(geometry_tools, "HiCADContextManager", _FakeContextManager)
     monkeypatch.setattr(geometry_tools, "_build_point2d_list", lambda points: points)
     monkeypatch.setattr(geometry_tools, "_build_point3d_list", lambda points: points)
+    monkeypatch.setattr(geometry_tools, "_to_oriented_extent", lambda value: value)
+    monkeypatch.setattr(geometry_tools, "_to_radius", lambda value: value)
 
 
 def test_create_beam_success(monkeypatch):

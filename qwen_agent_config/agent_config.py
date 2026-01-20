@@ -14,6 +14,7 @@ import logging
 from typing import Optional, Dict, Any, List
 from qwen_agent.agents import Assistant
 from qwen_agent.tools import MCPManager
+from qwen_agent_config.hicad_rag_memory import HiCADRAGMemory
 
 # Set up logging
 logging.basicConfig(level=logging.INFO)
@@ -37,6 +38,8 @@ def create_agent(
     model_server: str = "http://localhost:1234/v1",  # LM Studio default
     model_name: str = "qwen3-7b-thinking",
     use_rag: bool = True,
+    use_mcp: bool = True,
+    allow_mcp_failure: bool = True,
     verbose: bool = True
 ) -> Assistant:
     """
@@ -46,6 +49,8 @@ def create_agent(
         model_server: OpenAI-compatible API endpoint (LM Studio)
         model_name: Model identifier
         use_rag: Whether to enable RAG for HiCAD API knowledge
+        use_mcp: Whether to load MCP tools
+        allow_mcp_failure: Continue without MCP tools if MCP fails to load
         verbose: Enable debug logging
 
     Returns:
@@ -56,7 +61,7 @@ def create_agent(
 
     # 1. Initialize MCP Tools
     mcp_tools = []
-    if os.path.exists(MCP_CONFIG_PATH):
+    if use_mcp and os.path.exists(MCP_CONFIG_PATH):
         try:
             with open(MCP_CONFIG_PATH, "r") as f:
                 mcp_config = json.load(f)
@@ -68,11 +73,11 @@ def create_agent(
             logger.info(f"Loaded {len(mcp_tools)} MCP tools: {[t.name for t in mcp_tools]}")
         except Exception as e:
             logger.error(f"Failed to load MCP tools: {e}")
-            # Do not crash, just continue without MCP tools (or raise if critical)
-            # raising to ensure we catch issues in tests
-            raise e
+            if not allow_mcp_failure:
+                raise
     else:
-        logger.warning(f"MCP config not found at {MCP_CONFIG_PATH}")
+        if use_mcp:
+            logger.warning(f"MCP config not found at {MCP_CONFIG_PATH}")
 
     # 2. Configure LLM
     llm_cfg = {
@@ -92,18 +97,17 @@ def create_agent(
     # We load the HiCAD RAG database built from Task 2.4
 
     rag_cfg = None
+    rag_memory = None
     if use_rag:
-        # Check for pre-built FAISS index from rag_ingest.py
-        rag_index_file = os.path.join(PROJECT_ROOT, "rag_data", "qwen_rag.index")
-        rag_meta_file = os.path.join(PROJECT_ROOT, "rag_data", "qwen_rag.meta")
-
-        if os.path.exists(rag_index_file) and os.path.exists(rag_meta_file):
-            logger.info(f"Found RAG index at {rag_index_file}")
-            # Qwen-Agent's Assistant supports rag_cfg/files, but our index
-            # requires a custom retrieval wrapper. Skip rag_cfg for now.
-            logger.warning("RAG index exists but custom integration may be needed")
+        rag_config_path = os.path.join(CONFIG_DIR, "rag_config.json")
+        if os.path.exists(rag_config_path):
+            rag_memory = HiCADRAGMemory(rag_config_path)
+            if rag_memory.available:
+                logger.info("HiCAD RAG memory initialized")
+            else:
+                logger.warning("HiCAD RAG memory unavailable: %s", rag_memory.load_error)
         else:
-            logger.warning(f"RAG index not found. Run: python qwen_agent_config/rag_ingest.py")
+            logger.warning(f"RAG config not found at {rag_config_path}")
 
     # 4. Load System Prompt
     system_prompt = load_system_prompt()
@@ -118,15 +122,27 @@ def create_agent(
         rag_cfg=rag_cfg
     )
 
+    if rag_memory is not None:
+        agent.mem = rag_memory
+
     return agent
 
 def get_agent_info(agent: Assistant) -> Dict[str, Any]:
     """Get agent configuration and available tools"""
     tools = agent.function_map.keys() if hasattr(agent, 'function_map') else []
 
-    # Check if RAG index exists
     rag_index_file = os.path.join(PROJECT_ROOT, "rag_data", "qwen_rag.index")
     rag_enabled = os.path.exists(rag_index_file)
+    rag_available = False
+    rag_error = None
+    rag_top_k = None
+
+    mem = getattr(agent, "mem", None)
+    if isinstance(mem, HiCADRAGMemory):
+        rag_enabled = True
+        rag_available = mem.available
+        rag_error = mem.load_error
+        rag_top_k = mem.top_k
 
     return {
         "name": agent.name,
@@ -134,6 +150,9 @@ def get_agent_info(agent: Assistant) -> Dict[str, Any]:
         "tools_available": len(tools),
         "tool_names": list(tools),
         "rag_enabled": rag_enabled,
+        "rag_available": rag_available,
+        "rag_error": rag_error,
+        "rag_top_k": rag_top_k,
         "rag_index_path": rag_index_file if rag_enabled else None
     }
 

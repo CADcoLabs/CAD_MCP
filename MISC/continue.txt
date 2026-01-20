@@ -305,6 +305,29 @@ Updated the connection handling to avoid hard failures when ScriptBase has no ac
 
 
 
+ Added sidecar-first execution for geometry/data/file tools so the MCP host can route scene‑dependent operations through the
+  in‑process pipe, and expanded the C# sidecar to execute those tool calls. Also added a COM macro handshake probe and documented the  
+  new sidecar build/usage knobs while updating the session handoff.                                                                    
+                                                                                                                                       
+  - Sidecar routing and env controls live in hicad_mcp_server/sidecar/router.py and are wired into hicad_mcp_server/tools/             
+    geometry_tools.py, hicad_mcp_server/tools/data_tools.py, and hicad_mcp_server/tools/file_tools.py so tools attempt the pipe first  
+    and fall back when the sidecar is unavailable.
+  - The in‑process host now handles tool execution with context‑safe UI thread dispatch in hicad_mcp_server/prototypes/sidecar_addin/  
+    McpSidecarScript.cs, and build references/commands were updated in hicad_mcp_server/prototypes/sidecar_addin/README.md.
+  - Added a COM Set/GetMacString probe for macro visibility checks in hicad_mcp_server/prototypes/com_macro_handshake.py.
+  - Documented sidecar env flags in .env.template, added repo agent guidance in AGENTS.md, and refreshed the project status in
+    SessionHandoff.md.
+
+  Tests run:
+
+  - python -m py_compile hicad_mcp_server/sidecar/router.py hicad_mcp_server/prototypes/com_macro_handshake.py
+
+  Next steps:
+
+  1. Recompile and redeploy the sidecar DLL (hicad_mcp_server/prototypes/sidecar_addin/McpSidecarScript.cs), load it inside HiCAD, and 
+     set HICAD_SIDECAR_MODE=force to re-run geometry/data/file tools through the pipe.
+  2. If you still need macro validation, run hicad_mcp_server/prototypes/com_macro_handshake.py with a macro path/method.
+  3. Resume Task 2.5 live tests once the sidecar is loaded with an active document/assembly.
 
 
 
@@ -316,7 +339,41 @@ Updated the connection handling to avoid hard failures when ScriptBase has no ac
 
 
 
-
+ Implemented offline sidecar diagnostics and routing/error coverage, and updated the sidecar add-in to compile with the .NET 4        
+  compiler and correct IO settings types. Rebuilt and redeployed the DLL, but loading it in-process via COM is still blocked, so pipe- 
+  based tool reruns are still pending.                                                                                                 
+                                                                                                                                       
+  Details                                                                                                                              
+                                                                                                                                       
+  - hicad_mcp_server/sidecar/diagnostics.py adds an env/pipe/tool routing runner with a --fake mode for offline validation.            
+  - hicad_mcp_server/error_mapper.py now includes user-friendly hints for sidecar/ActiveScene failures, with new tests in tests/unit/  
+    test_error_mapper_unit.py.                                                                                                         
+  - hicad_mcp_server/prototypes/sidecar_addin/McpSidecarScript.cs is now C# 5-compatible and uses correct IFileSettings and CADfix     
+    constructors; rebuilt hicad_mcp_server/prototypes/sidecar_addin/McpSidecarScript.dll and copied to C:                              
+    \HiCAD\Script\Utilities\McpSidecarScript.dll.                                                                                      
+  - Sidecar/tool routing tests added in tests/unit/test_sidecar_router_unit.py, tests/unit/test_geometry_tools_unit.py, tests/unit/    
+    test_data_tools_unit.py, and tests/unit/test_file_tools_unit.py.                                                                   
+  - Task report added at docs/task_completion_reports/task_2.5_offline_sidecar_completion_report.md.                                   
+                                                                                                                                       
+  Tests                                                                                                                                
+                                                                                                                                       
+  - PYTHONPATH=. pytest tests/unit/test_sidecar_router_unit.py tests/unit/test_geometry_tools_unit.py tests/unit/                      
+    test_data_tools_unit.py tests/unit/test_file_tools_unit.py tests/unit/test_error_mapper_unit.py -q (56 passed)                     
+                                                                                                                                       
+  Blocked                                                                                                                              
+                                                                                                                                       
+  - COM macro loading: RunSpecific hung and SetMacString returned “Parameter not optional”; the pipe \\.\pipe\hicad_mcp_sidecar is     
+    still absent, so HICAD_SIDECAR_MODE=force diagnostics fail to connect.                                                             
+                                                                                                                                       
+  I noticed unrelated modified files already in the worktree (for example, .env.template, SessionHandoff.md) that I did not touch in   
+  this session. Do you want me to ignore those or reconcile them?                                                                      
+                                                                                                                                       
+  Next steps:                                                                                                                          
+                                                                                                                                       
+  1. Load C:\HiCAD\Script\Utilities\McpSidecarScript.dll inside HiCAD (manual script runner) and rerun HICAD_SIDECAR_MODE=force python 
+     -m hicad_mcp_server.sidecar.diagnostics --tool hicad_query_parts --tool-args "{}".                                                
+  2. If you want a fully non-interactive loader, point me to the preferred HiCAD macro syntax or COM invocation and I will wire it up. 
+ 
 
 
 

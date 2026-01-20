@@ -44,6 +44,27 @@ class TestDataTools:
         assert "hicad_get_part_properties" in tool_names
         assert "hicad_traverse_assembly" in tool_names
 
+    def test_query_parts_prefers_sidecar(self, monkeypatch, mock_connection_manager):
+        """Ensure data tools return sidecar result when available."""
+        import hicad_mcp_server.tools.data_tools as data_tools
+
+        class _Router:
+            def execute_tool(self, _tool_name, _args, **_kwargs):
+                return {"success": True, "parts": [], "count": 0}
+
+        class _FailContextManager:
+            def __init__(self, *_args, **_kwargs):
+                raise AssertionError("Context manager should not be used when sidecar returns")
+
+        monkeypatch.setattr(data_tools, "get_sidecar_router", lambda: _Router())
+        monkeypatch.setattr(data_tools, "HiCADContextManager", _FailContextManager)
+        data_tools._connection_manager = mock_connection_manager
+
+        response = data_tools.hicad_query_parts()
+
+        assert response["success"] is True
+        assert response["result"]["count"] == 0
+
     def test_query_parts_execution(self, mock_mcp, mock_connection_manager, mock_context_manager):
         """Test execution of hicad_query_parts"""
         registered_tools = {}

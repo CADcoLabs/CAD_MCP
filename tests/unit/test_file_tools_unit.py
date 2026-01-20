@@ -105,6 +105,26 @@ class TestFileTools:
         assert "hicad_import_file" in tool_names
         assert "hicad_export_file" in tool_names
 
+    def test_import_prefers_sidecar(self, monkeypatch):
+        """Ensure file tools return sidecar result when available."""
+        import hicad_mcp_server.tools.file_tools as file_tools
+
+        class _Router:
+            def execute_tool(self, _tool_name, _args, **_kwargs):
+                return {"imported_entity_id": "sidecar"}
+
+        class _FailContextManager:
+            def __init__(self, *_args, **_kwargs):
+                raise AssertionError("Context manager should not be used when sidecar returns")
+
+        monkeypatch.setattr(file_tools, "get_sidecar_router", lambda: _Router())
+        monkeypatch.setattr(file_tools, "HiCADContextManager", _FailContextManager)
+
+        response = file_tools.hicad_import_file("C:\\model.step", "step")
+
+        assert response["success"] is True
+        assert response["result"]["imported_entity_id"] == "sidecar"
+
     def test_import_file_not_found(self, registered_tools, mock_context):
         """Test error handling when import file is missing"""
         tool = registered_tools["hicad_import_file"]

@@ -12,6 +12,7 @@ from typing import Dict, Any, Optional
 from fastmcp import FastMCP
 from ..connection_manager import HiCADConnectionManager, HiCADContextManager
 from ..error_mapper import handle_hicad_operation
+from ..sidecar.router import get_sidecar_router
 
 # Configure logging
 logging.basicConfig(level=logging.INFO)
@@ -19,6 +20,11 @@ logger = logging.getLogger(__name__)
 
 # Module-level connection manager reference
 _connection_manager: HiCADConnectionManager = None
+
+
+def _maybe_sidecar_result(tool_name: str, payload: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    router = get_sidecar_router()
+    return router.execute_tool(tool_name, payload)
 
 
 def _ensure_io_loaded():
@@ -153,6 +159,12 @@ def hicad_import_file(file_path: str, file_format: str,
                       options: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
     """Import a file into HiCAD."""
     def operation():
+        sidecar_result = _maybe_sidecar_result(
+            "hicad_import_file",
+            {"file_path": file_path, "file_format": file_format, "options": options or {}},
+        )
+        if sidecar_result is not None:
+            return sidecar_result
         ctx_mgr = HiCADContextManager(_connection_manager)
 
         try:
@@ -207,6 +219,17 @@ def hicad_export_file(file_path: str, file_format: str,
                       options: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
     """Export current document or selected entities to a file format."""
     def operation():
+        sidecar_result = _maybe_sidecar_result(
+            "hicad_export_file",
+            {
+                "file_path": file_path,
+                "file_format": file_format,
+                "export_scope": export_scope,
+                "options": options or {},
+            },
+        )
+        if sidecar_result is not None:
+            return sidecar_result
         ctx_mgr = HiCADContextManager(_connection_manager)
 
         try:

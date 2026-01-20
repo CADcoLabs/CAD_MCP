@@ -43,3 +43,30 @@ C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe /nologo /target:library 
 - Runs in the HiCAD STA, so `Context.ActiveScene` should be populated (no COM marshalling).
 - Keeps Python MCP host out-of-proc; Python just talks JSON over the named pipe.
 - Minimal surface area: only basic probes are implemented; extend with additional commands once connectivity is proven.
+
+
+
+
+
+
+
+Run this in CMD:
+
+$env:HICAD_SIDECAR_MODE='force'                                                                                                                                
+$env:HICAD_SIDECAR_PIPE='\\.\pipe\hicad_mcp_sidecar'                                                                                                           
+$env:HICAD_SIDECAR_CONNECT_TIMEOUT='1.0'                                                                                                                       
+$env:HICAD_SIDECAR_RESPONSE_TIMEOUT='30'                                                                                                                       
+$env:HICAD_SIDECAR_RETRIES='2'                                                                                                                                 
+$env:HICAD_SIDECAR_RETRY_DELAY='0.5'                                                                                                                           
+$env:PYTHONPATH='.'                                                                                                                                            
+@'                                                                                                                                                             
+from hicad_mcp_server.sidecar.router import get_sidecar_router                                                                                                 
+router = get_sidecar_router()                                                                                                                                  
+print(router.execute_tool('hicad_create_beam', {'profile':'IPE300','height':300,'position':[0,0,0]}))                                                          
+'@ | .venv-worker\Scripts\python.exe -                                                                                                                         
+Get-Content $env:TEMP\\hicad_mcp_sidecar.log
+
+
+
+
+

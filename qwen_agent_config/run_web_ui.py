@@ -21,7 +21,7 @@ def _get_env(name: str, default: str) -> str:
 
 def main() -> None:
     model_server = _get_env("LM_STUDIO_URL", "http://localhost:1234/v1")
-    model_name = _get_env("LM_STUDIO_MODEL", "qwen3-7b-thinking")
+    model_name = _get_env("LM_STUDIO_MODEL", "qwen3-4b-instruct-2507")
     host = _get_env("QWEN_UI_HOST", "127.0.0.1")
     port = int(_get_env("QWEN_UI_PORT", "7860"))
     use_mcp = _get_env("HICAD_USE_MCP", "1") != "0"

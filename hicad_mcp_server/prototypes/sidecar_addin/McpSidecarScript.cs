@@ -288,7 +288,8 @@ namespace HiCAD.McpSidecar
             }
 
             var beamLength = height;
-            var sectionSize = width ?? 100.0;
+            // Use height as cross-section size if width not provided; this avoids tiny sections when height is large.
+            var sectionSize = width ?? height;
             var half = sectionSize / 2.0;
 
             var crossSectionPoints = new List<List<double>>
@@ -304,21 +305,118 @@ namespace HiCAD.McpSidecar
             var sweeplinePoints = new List<List<double>>
             {
                 new List<double> { position[0], position[1], position[2] },
+                // PathSweepCreator appears to require at least 3 points; repeat mid/end points to satisfy minimum
+                new List<double> { position[0], position[1], position[2] + beamLength / 2.0 },
                 new List<double> { position[0], position[1], position[2] + beamLength },
             };
-            var sweepline = PolygonCreator.CreatePath(BuildPoint3DList(sweeplinePoints));
+            WriteLog(string.Format(
+                "CreateBeam start profile={0} height={1} width={2} pos=({3},{4},{5}) sectionSize={6} sweeplinePts={7} crossSectionPts={8}",
+                profile,
+                height,
+                width.HasValue ? width.Value.ToString() : "None",
+                position[0],
+                position[1],
+                position[2],
+                sectionSize,
+                sweeplinePoints.Count,
+                crossSectionPoints.Count));
 
-            var creator = new PathSweepCreator();
-            creator.CrossSection = crossSection;
-            creator.Sweepline = sweepline;
+            try
+            {
+                var sweepline = PolygonCreator.CreatePath(BuildPoint3DList(sweeplinePoints));
+                var creator = new PathSweepCreator();
+                creator.CrossSection = crossSection;
+                creator.Sweepline = sweepline;
 
-            var beam = context.CreatePart(creator);
-            var beamId = beam != null ? beam.GetHashCode().ToString() : "unknown";
+                var beam = context.CreatePart(creator);
+                if (beam == null)
+                {
+                    WriteLog(string.Format(
+                        "CreateBeam failure profile={0} sectionSize={1} length={2} reason=CreatePart returned null",
+                        profile,
+                        sectionSize,
+                        beamLength));
+                    throw new InvalidOperationException("Beam creation failed (CreatePart returned null)");
+                }
 
+                var beamId = beam != null ? beam.GetHashCode().ToString() : "unknown";
+
+                WriteLog(string.Format(
+                    "CreateBeam success profile={0} beamId={1} sectionSize={2} length={3}",
+                    profile,
+                    beamId,
+                    sectionSize,
+                    beamLength));
+
+                var result = new Dictionary<string, object>(StringComparer.OrdinalIgnoreCase);
+                result["success"] = true;
+                result["beam_id"] = beamId;
+                result["profile"] = profile;
+                result["dimensions"] = new Dictionary<string, object>
+                {
+                    { "height", sectionSize },
+                    { "width", sectionSize },
+                    { "length", beamLength },
+                };
+                result["position"] = position;
+                result["message"] = string.Format("Successfully created beam sweep for profile {0}", profile);
+                return result;
+            }
+            catch (Exception ex)
+            {
+                WriteLog(string.Format(
+                    "CreateBeam error profile={0} message={1} exception={2}",
+                    profile,
+                    ex.Message,
+                    ex.GetType().Name));
+                // Fallback: create a rectangular block so the user sees geometry even if sweep fails.
+                try
+                {
+                    var fallback = CreateBeamFallback(profile, sectionSize, beamLength, position, context);
+                    WriteLog(string.Format(
+                        "CreateBeam fallback block success profile={0} size={1}x{2}x{3}",
+                        profile,
+                        sectionSize,
+                        sectionSize,
+                        beamLength));
+                    return fallback;
+                }
+                catch (Exception fbEx)
+                {
+                    WriteLog(string.Format(
+                        "CreateBeam fallback block failed profile={0} message={1} exception={2}",
+                        profile,
+                        fbEx.Message,
+                        fbEx.GetType().Name));
+                    throw;
+                }
+            }
+        }
+
+        private static Dictionary<string, object> CreateBeamFallback(
+            string profile,
+            double sectionSize,
+            double beamLength,
+            List<double> position,
+            UnconstrainedContext context)
+        {
+            // Simple rectangular block fallback
+            var creator = new BlockCreator();
+            creator.Length = ToExtent(beamLength);
+            creator.Width = ToExtent(sectionSize);
+            creator.Height = ToExtent(sectionSize);
+
+            var block = context.CreatePart(creator);
+            if (block == null)
+            {
+                throw new InvalidOperationException("Fallback block creation returned null");
+            }
+
+            var blockId = block.GetHashCode().ToString();
             var result = new Dictionary<string, object>(StringComparer.OrdinalIgnoreCase);
             result["success"] = true;
-            result["beam_id"] = beamId;
-            result["profile"] = profile;
+            result["beam_id"] = blockId;
+            result["profile"] = profile + " (fallback block)";
             result["dimensions"] = new Dictionary<string, object>
             {
                 { "height", sectionSize },
@@ -326,7 +424,7 @@ namespace HiCAD.McpSidecar
                 { "length", beamLength },
             };
             result["position"] = position;
-            result["message"] = string.Format("Successfully created beam sweep for profile {0}", profile);
+            result["message"] = string.Format("Fallback block created for profile {0}", profile);
             return result;
         }
 

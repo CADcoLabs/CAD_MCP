@@ -12,231 +12,6 @@ codex --dangerously-bypass-approvals-and-sandbox
 
 
 
- .venv-worker\Scripts\python.exe -m pytest tests/integration/test_rag_retrieval.py -v
-
-
-
-
-
-
-
-
-
-
-
-
-  The current challenge is low-level debugging and live system integration, which favors Codex's skillset.
-
-  My Recommendation:
-
-  Use Codex GPT-5.2 as interim Project Orchestrator with these priorities:
-  1. Fix connection_manager.py HiCAD connectivity (blocker)
-  2. Complete Task 2.5 integration testing
-  3. Maintain SessionHandoff.md rigorously
-  4. Create Task 2.5 completion report
-
-  Should I prepare a handoff document for Codex GPT-5.2 now?
-
-  Todos · ctrl+t to hide todos
-  ☐ Verify HiCAD 2025 is running and accessible
-  ☐ Test MCP server standalone connectivity to HiCAD
-  ☐ Run existing agent integration tests (test_agent_integration.py)
-  ☐ Test RAG retrieval with live agent queries
-  ☐ Test version tools (get_version, get_session_info, list_assemblies)
-  ☐ Test geometry tools (create_beam, create_path, create_part)
-  ☐ Test data query tools (query_parts, get_part_properties, traverse_assembly)
-  ☐ Test file I/O tools (import_file, export_file)
-  ☐ Test end-to-end workflow: natural language → RAG → tool selection → execution
-  ☐ Test error handling and recovery scenarios
-  ☐ Measure performance metrics (response time, RAG accuracy)
-  ☐ Document findings and create Task 2.5 completion report
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-  Handoff Complete: Sonnet 4.5 → Codex GPT-5.2
-
-  Created Documents
-
-  1. MISC/codex_orchestrator_handoff.md (comprehensive, 520 lines)
-  - Critical blocker details with debugging strategy
-  - 12-step Task 2.5 requirements
-  - Complete file references and environment setup
-  - Success criteria and performance targets
-  - Emergency resources and escalation paths
-
-  2. Updated SessionHandoff.md
-  - Task 2.5 status: BLOCKED on connection
-  - Orchestrator transition documented
-  - Blocker details clearly stated
-
-  Git Committed
-
-  commit 254e5bb
-  docs: create orchestrator handoff for Codex GPT-5.2
-  - Comprehensive handoff with debugging strategy
-  - SessionHandoff.md updated with blocker
-
-  What Codex Needs to Do
-
-  Priority 1: Fix hicad_mcp_server/connection_manager.py (lines 115-130)
-  - Problem: Assigns ScriptBase class instead of instantiating
-  - Strategy: Check API docs, C# examples, create diagnostic script
-  - Goal: Successfully connect to running HiCAD (PID 118280)
-
-  Priority 2: Complete Task 2.5 (all 12 steps)
-  - Test all 11 MCP tools against live HiCAD
-  - Validate end-to-end workflows
-  - Measure performance metrics
-  - Create completion report
-
-  Estimated Timeline
-
-  - Day 1: Fix connection, test basic tools
-  - Day 2: Complete all tool testing
-  - Day 3: Performance metrics, documentation
-
-  The project is 75% complete. Task 2.5 is the final integration milestone before GUI development (Phase 4).
-
-  You can now hand this off to Codex GPT-5.2 with confidence!
-
-
-
-
-
-
-
-
-Updated the connection handling to avoid hard failures when ScriptBase has no active context, added a diagnostic probe for ScriptBase/    
-  context behavior, and aligned agent init with the current Qwen-Agent Assistant signature so integration tests run.                        
-                                                                                                                                            
-  - hicad_mcp_server/connection_manager.py now handles ScriptBase context checks safely, avoids crashing on missing contexts, and uses      
-    importlib for context modules.                                                                                                          
-  - hicad_mcp_server/prototypes/diagnose_scripting.py added to inspect ScriptBase, BaseContext, and context initialization paths.           
-  - qwen_agent_config/agent_config.py removed the unsupported rag_available kwarg and now passes rag_cfg=None.                              
-  - tests/unit/test_connection_manager_unit.py updated to reflect the new health/context behavior.                                          
-  - docs/task_completion_reports/task_2.5_completion_report.md added with evidence and current blockers.                                    
-                                                                                                                                            
-  Tests run:                                                                                                                                
-                                                                                                                                            
-  - pytest tests/unit/test_connection_manager_unit.py -v                                                                                    
-  - pytest tests/integration/test_agent_integration.py -v (2 passed, 1 skipped)                                                             
-  - pytest tests/integration/test_rag_retrieval.py -v (13 passed, 3 warnings)                                                               
-                                                                                                                                            
-  Blockers found:                                                                                                                           
-                                                                                                                                            
-  - ISD.Math.dll fails to load (FileNotFoundException), which prevents ISD.CAD.Contexts.UnconstrainedContext from being created and leaves  
-    ScriptBase without an active context.                                                                                                   
-  - ScriptBase.BaseContext throws “Stack empty” and ScriptBase.HasContext is false; ISD.Scripting.Session is not importable, so version     
-    tools fail.                                                                                                                             
-                                                                                                                                            
-  Unexpected change: MISC/continue.txt is modified but I didn’t touch it. How would you like me to proceed with that file?                  
-                                                                                                                                            
-  Next steps (pick one):                                                                                                                    
-                                                                                                                                            
-  1. I run a dependency probe on C:\HiCAD\exe\API\ISD.Math.dll (e.g., fusion log analysis) to pinpoint the missing dependency.              
-  2. You repair/reinstall the HiCAD API components, and I rerun the diagnostics and live tool tests.                                        
-  3. I attempt alternate entry points (non-context APIs or COM) and adjust tools accordingly.                                               
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-                                                                                                                                           
-─ Worked for 26m 01s ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-
-• ISD.Math now loads reliably by updating PATH in‑process before any CLR loads, and the connection manager now resolves concrete
-  HiCAD.Contexts plus initializes HiCAD factories. Version tools succeed via COM fallback, but geometry/data/file tools still fail because  
-  HiCAD.Data.SceneManager.get_active() is null when called from the external MCP process.                                                   
-                                                                                                                                            
-  What I changed and why:                                                                                                                   
-                                                                                                                                            
-  - hicad_mcp_server/connection_manager.py sets HiCAD DLL paths early, loads HiCAD.* assemblies, initializes factory registries, and uses   
-    HiCAD.Contexts for real contexts; context begin/end now uses ScriptBase.InitContext/DisposeContext when no Begin/Activate exists.       
-  - hicad_mcp_server/tools/geometry_tools.py now uses ISD.BaseTypes.OrientedExtent and Radius for creator properties and initializes HiCAD  
-    creators before use.                                                                                                                    
-  - hicad_mcp_server/tools/data_tools.py and hicad_mcp_server/tools/file_tools.py initialize the relevant HiCAD factory registries.         
-  - hicad_mcp_server/tools/version_tools.py falls back to COM (HiCAD.CadClickInterface / HiCAD.InternalInterface) when ISD.Scripting.Session    is unavailable.                                                                                                                         
-  - qwen_agent_config/agent_config.py still avoids the unsupported rag_available kwarg.                                                     
-  - hicad_mcp_server/prototypes/diagnose_scripting.py now sets DLL paths in‑process.                                                        
-  - Updated docs/task_completion_reports/task_2.5_completion_report.md with the new findings and evidence.                                  
-                                                                                                                                            
-  Key evidence:                                                                                                                             
-                                                                                                                                            
-  - ISD.Math.dll loads once PATH is set inside the process; no longer blocks context/creator init.                                          
-  - HiCAD.Contexts.UnconstrainedContext is concrete; ISD.CAD.Contexts types are abstract.                                                   
-  - HiCAD.Creators.AssemblyInit.InitFactories() is required to instantiate creator classes.                                                 
-  - CreatePart still fails due to SceneManager.get_active() returning null from the external process.                                       
-                                                                                                                                            
-  Tests run:                                                                                                                                
-                                                                                                                                            
-  - pytest tests/unit/test_connection_manager_unit.py -v (28 passed)                                                                        
-  - pytest tests/integration/test_agent_integration.py -v (2 passed, 1 skipped)                                                             
-  - pytest tests/integration/test_rag_retrieval.py -v (13 passed, 3 warnings)                                                               
-                                                                                                                                            
-  Note: MISC/continue.txt is still modified from before; I did not touch it.                                                                
-                                                                                                                                            
-  Next steps to unblock live tool execution (pick one):                                                                                     
-                                                                                                                                            
-  1. Build an in‑process C# bridge that runs inside HiCAD and exposes the API to MCP (matches the project contingency).                     
-  2. Use COM (HiCADApp.HiCADApp.Run/RunSpecific) to execute HiCAD macros or scripts inside HiCAD, then wire MCP tools to those.             
-  3. I continue probing for a supported external API entry point that exposes the active scene (if you want more deep‑dive time).           
- 
- 
-
-
-
-
-
-
-
-
-• Compiled and documented the in-process sidecar bridge, plus refreshed the handoff.
-                                                                                                                                      
-  - Built hicad_mcp_server/prototypes/sidecar_addin/McpSidecarScript.dll (x64, .NET 4.x) against HiCAD libs (ISD.Scripting,           
-    ISD.CAD.Contexts/Data/Creators/Base, ISD.Math, ISD.HybridEnums, System.Web.Extensions). C# code downgraded to C#4-compatible      
-    syntax.                                                                                                                           
-  - Updated hicad_mcp_server/prototypes/sidecar_addin/README.md with the exact csc command (Framework64 v4.0.30319) and dependency    
-    notes.                                                                                                                            
-  - Enhanced SessionHandoff.md with the new artifacts, reflection findings, and next-step instructions; added the compiled DLL        
-    reference.                                                                                                                        
-  - Kept pipe_client.py ready to hit \\.\pipe\hicad_mcp_sidecar and the reflection probe updated.                                     
-
-  What to do now:                                                                                                                     
-                                                                                                                                      
-  1. Copy hicad_mcp_server/prototypes/sidecar_addin/McpSidecarScript.dll to a HiCAD-loadable script/add-in location (e.g., C:         
-     \HiCAD\Script\Utilities\) and run it inside HiCAD so the pipe host starts.                                                       
-  2. From this repo, run python hicad_mcp_server/prototypes/sidecar_addin/pipe_client.py to check ping and active_scene_status while  
-     HiCAD is open; confirm hasScene/hasMainAssembly/activeViewExists turn true.                                                      
-  3. If HiCAD fails to load HiCAD.Data due to ISD.HybridEnums.dll, ensure C:\HiCAD\exe is on PATH/HiCAD probing paths when launching  
-     the add-in.   
-
 
 
 
@@ -263,30 +38,28 @@ Updated the connection handling to avoid hard failures when ScriptBase has no ac
 
 
 
-
-  Highlights added:                                                                                                                   
-                                                                                                                                    
-  - Sidecar DLL rebuilt with Program.Run entrypoint, compiled against HiCAD libs, and copied to C:                                    
-    \HiCAD\Script\Utilities\McpSidecarScript.dll.                                                                                     
-  - Loaded in HiCAD; pipe_client.py now returns ping -> pong and active_scene_status -> hasScene=True, activeViewExists=True,         
-    hasMainAssembly=False.                                                                                                            
-  - Next action: open/create a model so MainAssembly exists, then we can exercise geometry/data/file tools via the sidecar (extend    
-    commands as needed).    
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+ I switched the Gradio launcher default to your preferred local model (qwen3-4b-instruct-2507): qwen_agent_config/run_web_ui.py now defaults to that when       
+  LM_STUDIO_MODEL isn’t set.                                                                                                                                     
+                                                                                                                                                                 
+  How to run the chat UI with MCP + RAG:                                                                                                                         
+                                                                                                                                                                 
+  $env:PYTHONPATH='.';                                                                                                                                           
+  $env:HICAD_SIDECAR_MODE='force'; $env:HICAD_SIDECAR_PIPE='\\.\pipe\hicad_mcp_sidecar';                                                                         
+  $env:HICAD_SIDECAR_CONNECT_TIMEOUT='1.0'; $env:HICAD_SIDECAR_RESPONSE_TIMEOUT='30';                                                                            
+  $env:HICAD_SIDECAR_RETRIES='2'; $env:HICAD_SIDECAR_RETRY_DELAY='0.5';                                                                                          
+  $env:HICAD_USE_MCP='1';                                                                                                                                        
+  $env:LM_STUDIO_URL='http://localhost:1234/v1';  # adjust if needed                                                                                             
+  # LM_STUDIO_MODEL defaults to qwen3-4b-instruct-2507; override if you like:                                                                                    
+  # $env:LM_STUDIO_MODEL='qwen3-4b-instruct-2507'                                                                                                                
+  .venv-worker\Scripts\python.exe qwen_agent_config\run_web_ui.py                                                                                                
+                                                                                                                                                                 
+  Then open http://127.0.0.1:7860.                                                                                                                               
+                                                                                                                                                                 
+  Notes:                                                                                                                                                         
+                                                                                                                                                                 
+  - MCP config now points to this workspace/venv, so the UI should load all 11 HiCAD tools when it starts (you’ll see them logged).                              
+  - RAG index is available (copied qwen_rag.index/.meta into rag_data/).                                                                                         
+  - The model is now set to the lighter qwen3-4b-instruct-2507; just make sure LM Studio has it loaded on that endpoint.   
 
 
 
@@ -294,109 +67,32 @@ Updated the connection handling to avoid hard failures when ScriptBase has no ac
 
 
 
-
-
-
-
-
-
-
-
-
-
-
- Added sidecar-first execution for geometry/data/file tools so the MCP host can route scene‑dependent operations through the
-  in‑process pipe, and expanded the C# sidecar to execute those tool calls. Also added a COM macro handshake probe and documented the  
-  new sidecar build/usage knobs while updating the session handoff.                                                                    
-                                                                                                                                       
-  - Sidecar routing and env controls live in hicad_mcp_server/sidecar/router.py and are wired into hicad_mcp_server/tools/             
-    geometry_tools.py, hicad_mcp_server/tools/data_tools.py, and hicad_mcp_server/tools/file_tools.py so tools attempt the pipe first  
-    and fall back when the sidecar is unavailable.
-  - The in‑process host now handles tool execution with context‑safe UI thread dispatch in hicad_mcp_server/prototypes/sidecar_addin/  
-    McpSidecarScript.cs, and build references/commands were updated in hicad_mcp_server/prototypes/sidecar_addin/README.md.
-  - Added a COM Set/GetMacString probe for macro visibility checks in hicad_mcp_server/prototypes/com_macro_handshake.py.
-  - Documented sidecar env flags in .env.template, added repo agent guidance in AGENTS.md, and refreshed the project status in
-    SessionHandoff.md.
-
-  Tests run:
-
-  - python -m py_compile hicad_mcp_server/sidecar/router.py hicad_mcp_server/prototypes/com_macro_handshake.py
-
-  Next steps:
-
-  1. Recompile and redeploy the sidecar DLL (hicad_mcp_server/prototypes/sidecar_addin/McpSidecarScript.cs), load it inside HiCAD, and 
-     set HICAD_SIDECAR_MODE=force to re-run geometry/data/file tools through the pipe.
-  2. If you still need macro validation, run hicad_mcp_server/prototypes/com_macro_handshake.py with a macro path/method.
-  3. Resume Task 2.5 live tests once the sidecar is loaded with an active document/assembly.
-
-
-
-
-
-
-
-
-
-
-
- Implemented offline sidecar diagnostics and routing/error coverage, and updated the sidecar add-in to compile with the .NET 4        
-  compiler and correct IO settings types. Rebuilt and redeployed the DLL, but loading it in-process via COM is still blocked, so pipe- 
-  based tool reruns are still pending.                                                                                                 
-                                                                                                                                       
-  Details                                                                                                                              
-                                                                                                                                       
-  - hicad_mcp_server/sidecar/diagnostics.py adds an env/pipe/tool routing runner with a --fake mode for offline validation.            
-  - hicad_mcp_server/error_mapper.py now includes user-friendly hints for sidecar/ActiveScene failures, with new tests in tests/unit/  
-    test_error_mapper_unit.py.                                                                                                         
-  - hicad_mcp_server/prototypes/sidecar_addin/McpSidecarScript.cs is now C# 5-compatible and uses correct IFileSettings and CADfix     
-    constructors; rebuilt hicad_mcp_server/prototypes/sidecar_addin/McpSidecarScript.dll and copied to C:                              
-    \HiCAD\Script\Utilities\McpSidecarScript.dll.                                                                                      
-  - Sidecar/tool routing tests added in tests/unit/test_sidecar_router_unit.py, tests/unit/test_geometry_tools_unit.py, tests/unit/    
-    test_data_tools_unit.py, and tests/unit/test_file_tools_unit.py.                                                                   
-  - Task report added at docs/task_completion_reports/task_2.5_offline_sidecar_completion_report.md.                                   
-                                                                                                                                       
-  Tests                                                                                                                                
-                                                                                                                                       
-  - PYTHONPATH=. pytest tests/unit/test_sidecar_router_unit.py tests/unit/test_geometry_tools_unit.py tests/unit/                      
-    test_data_tools_unit.py tests/unit/test_file_tools_unit.py tests/unit/test_error_mapper_unit.py -q (56 passed)                     
-                                                                                                                                       
-  Blocked                                                                                                                              
-                                                                                                                                       
-  - COM macro loading: RunSpecific hung and SetMacString returned “Parameter not optional”; the pipe \\.\pipe\hicad_mcp_sidecar is     
-    still absent, so HICAD_SIDECAR_MODE=force diagnostics fail to connect.                                                             
-                                                                                                                                       
-  I noticed unrelated modified files already in the worktree (for example, .env.template, SessionHandoff.md) that I did not touch in   
-  this session. Do you want me to ignore those or reconcile them?                                                                      
-                                                                                                                                       
-  Next steps:                                                                                                                          
-                                                                                                                                       
-  1. Load C:\HiCAD\Script\Utilities\McpSidecarScript.dll inside HiCAD (manual script runner) and rerun HICAD_SIDECAR_MODE=force python 
-     -m hicad_mcp_server.sidecar.diagnostics --tool hicad_query_parts --tool-args "{}".                                                
-  2. If you want a fully non-interactive loader, point me to the preferred HiCAD macro syntax or COM invocation and I will wire it up. 
- 
-
-
-
-
-• Updated SessionHandoff.md to Session 21 with the new offline sidecar work, rebuilt DLL status, COM macro blocker, diagnostics runner,
-  and new tests.                                                                                                                       
-                                                                                                                                       
-  Tests run: PYTHONPATH=. pytest tests/unit/test_sidecar_router_unit.py tests/unit/test_geometry_tools_unit.py tests/unit/             
-  test_data_tools_unit.py tests/unit/test_file_tools_unit.py tests/unit/test_error_mapper_unit.py -q                                   
-                                                                                                                                       
-  If you want next steps:                                                                                                              
-                                                                                                                                       
-  1. Load C:\HiCAD\Script\Utilities\McpSidecarScript.dll in HiCAD and rerun HICAD_SIDECAR_MODE=force python -m                         
-     hicad_mcp_server.sidecar.diagnostics --tool hicad_query_parts --tool-args "{}".                                                   
-  2. Share the correct COM macro invocation signature for loading a DLL so I can wire it up.     
-
-
-
-
-
-
-
-
+• Updated the session handoff with today’s state and changes.
+                                                                                                                                                                 
+  Key points captured in SessionHandoff.md:                                                                                                                      
+                                                                                                                                                                 
+  - Active Task 2.5 remains partially blocked: sidecar beam sweep returns “success” but HiCAD Feature tree shows “Sweep-creation not possible.” Box creation     
+    succeeds; data/query still not returning parts.                                                                                                              
+  - Sidecar beam now logs start/success/failure and, on sweep failure/null, falls back to a rectangular block. Logged/fallback DLL staged as C:                  
+    \HiCAD\Script\Utilities\McpSidecarScript_logged.dll; main DLL remains at McpSidecarScript.dll (locked while HiCAD is open).                                  
+  - Sidecar pipe is live in-process; RAG and MCP load in the UI (default model qwen3-4b-instruct-2507).                                                          
+  - Critical blockers: sweep rejection in HiCAD, occasional “All pipe instances are busy” if multiple hosts run; ensure only one sidecar DLL is loaded.          
+                                                                                                                                                                 
+  Next steps (not yet done):                                                                                                                                     
+                                                                                                                                                                 
+  - Restart/load the logged DLL in HiCAD (or replace the main DLL when closed), clear %TEMP%\hicad_mcp_sidecar.log, rerun a beam, and check if fallback block    
+    resolves the Feature tree error.                                                                                                                             
+  - If Feature tree still errors, consider forcing beam to block-only geometry by default.                                                                       
+                                                                                                                                                                 
+  Files changed this session:                                                                                                                                    
+                                                                                                                                                                 
+  - hicad_mcp_server/prototypes/sidecar_addin/McpSidecarScript.cs (+ logging, fallback block)                                                                    
+  - Rebuilt DLLs (deployed as McpSidecarScript.dll and McpSidecarScript_logged.dll)                                                                              
+  - SessionHandoff.md (status updated)                                                                                                                           
+  - qwen_agent_config/run_web_ui.py (default model qwen3-4b-instruct-2507)                                                                                       
+  - qwen_agent_config/mcp_servers.json (env path corrected earlier)                                                                                              
+                                                                                                                                                                 
+  Let me know when you’re back; we can switch the beam to block-only or keep iterating on the sweep with the fresh log. 
 
 
 

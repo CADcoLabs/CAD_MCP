@@ -1,6 +1,6 @@
 # Session Handoff
 
-**Last Updated**: 2026-01-20 (Session 21) | **Current Phase**: 3 (Live Integration Testing)
+**Last Updated**: 2026-01-20 (Session 22) | **Current Phase**: 3 (Live Integration Testing)
 
 ---
 
@@ -11,10 +11,10 @@
 | Phase 0 | COMPLETE | Environment setup done |
 | Phase 1 | COMPLETE | Tasks 1.1-1.4 done |
 | Phase 2 | COMPLETE | All tool tasks done: 2.1, 2.1a-b, 2.2a-c. 11 tools, 89% coverage |
-| Phase 3 | IN PROGRESS | Tasks 2.3, 2.4 done. 2.5 BLOCKED on ActiveScene + COM macro output |
+| Phase 3 | IN PROGRESS | Tasks 2.3, 2.4 done. 2.5 awaiting active main assembly (sidecar reachable in-process) |
 
-**Active Task**: Task 2.5 - Live Integration Testing (BLOCKED)
-**Blocker**: External MCP process cannot see active HiCAD scene (ActiveScene null). Sidecar rebuilt/deployed but still needs in-process load to bring up the pipe before tests can resume.
+**Active Task**: Task 2.5 - Live Integration Testing (PARTIAL BLOCK)
+**Blocker**: Geometry via sidecar sweep shows success but HiCAD Feature tree reports "Sweep-creation not possible" for beams. Need to switch beam to a simple block fallback and retest; sidecar logging added. RAG + MCP working; UI runs on qwen3-4b-instruct-2507.
 **Orchestrator**: Codex GPT-5.2
 
 ---
@@ -32,14 +32,14 @@
 | 2.2c File Tools | Codex | A (93.05%) | COMPLETE |
 | 2.3 Agent Integration | Gemini 3 Pro | A (93.25%) | COMPLETE |
 | 2.4 RAG Configuration | Sonnet 4.5 + User | A (95%) | COMPLETE |
-| 2.5 Live Integration | Codex GPT-5.2 | TBD | IN PROGRESS - BLOCKED on ActiveScene |
+| 2.5 Live Integration | Codex GPT-5.2 | TBD | IN PROGRESS - waiting for active main assembly |
 
 ---
 
 ## TASK 2.5 - LIVE INTEGRATION TESTING (IN PROGRESS)
 
 **Assigned**: Codex GPT-5.2 (Interim Project Orchestrator)
-**Status**: Blocked by ActiveScene null in external process
+**Status**: In progress (external process still blocked; in-process sidecar reachable but awaiting active main assembly)
 **Started**: 2026-01-18
 
 ### What Was Fixed / Verified
@@ -60,14 +60,12 @@
 - Sidecar add-in updated to compile with .NET 4 (C# 5) and corrected IO settings types; DLL rebuilt and redeployed to `C:\HiCAD\Script\Utilities\McpSidecarScript.dll`.
 - Added sidecar diagnostics runner (`hicad_mcp_server/sidecar/diagnostics.py`) and router/unit test coverage for sidecar routing/error mapping.
 - Added friendly error hints for sidecar/ActiveScene failures in error mapper.
+- Verified in-process sidecar communication from HiCAD (`ping`/`active_scene_status`) and non-destructive tool route (`hicad_query_parts` -> count=0); main assembly still absent.
 
 ### Current Critical Blocker
-- `HiCAD.Data.SceneManager.get_active()` returns null in the external MCP process.
-- `HiCAD.Contexts.UnconstrainedContext.CreatePart(...)` fails with null ActiveScene.
-- `SceneManager.new_scene_slot(...)` triggers AccessViolation when called externally.
-- `HiCAD.Scripting.APIInit.Init()` completes but does not establish active scene; `InitContexts()` hangs externally.
-- `HiCADApp.HiCADApp` macro execution (`CallMac`/`RunSpecific`) runs but produces no observable output (probe file not created).
-- `com_macro_handshake.py` with `RunSpecific` failed to Set/Get MacString ("Parameter not optional"); direct `RunSpecific` attempt hung, so DLL still not loading in-process and pipe is absent.
+- Sidecar beam sweep returns success but HiCAD Feature tree shows "Sweep-creation not possible" (geometry rejection). Sidecar logging shows success; need to change beam to block fallback.
+- Pipe host occasionally hits "All pipe instances are busy" if multiple hosts load; ensure only one sidecar DLL is loaded.
+- External-process path still avoided; focus remains on in-process sidecar.
 
 ### Task 2.5 Requirements Progress (12 Steps)
 1. Verify HiCAD running - DONE
@@ -76,9 +74,9 @@
 4. Run agent integration tests - DONE (tool discovery passes, LLM invocation skipped)
 5. Test RAG retrieval with live queries - DONE (13/13 passing)
 6. Test version tools (3) - PARTIAL (version/session ok via COM; assemblies listed ok)
-7. Test geometry tools (3) - BLOCKED (ActiveScene null)
-8. Test data query tools (3) - BLOCKED (ActiveScene null)
-9. Test file I/O tools (2) - BLOCKED (ActiveScene null)
+7. Test geometry tools (3) - PARTIAL (sidecar reachability ok; beam sweep rejected in Feature tree; box creation succeeds)
+8. Test data query tools (3) - PENDING (assembly traversal still not returning parts)
+9. Test file I/O tools (2) - PENDING (export works; import not retested live)
 10. Test end-to-end workflow - NOT STARTED
 11. Test error handling and recovery - PARTIAL (errors captured, no recovery path)
 12. Measure performance metrics - NOT STARTED
@@ -94,7 +92,9 @@
 - Sidecar tool router: `hicad_mcp_server/sidecar/router.py`
 - Sidecar diagnostics runner: `hicad_mcp_server/sidecar/diagnostics.py`
 - COM macro handshake probe: `hicad_mcp_server/prototypes/com_macro_handshake.py`
-- DLL staged for HiCAD scripts: copied to `C:\HiCAD\Script\Utilities\McpSidecarScript.dll` (host not running until loaded in HiCAD; pipe_client currently times out because pipe is absent)
+- DLL staged for HiCAD scripts: copied to `C:\HiCAD\Script\Utilities\McpSidecarScript.dll` (current sidecar); logged/fallback build also staged as `C:\HiCAD\Script\Utilities\McpSidecarScript_logged.dll`.
+- Sidecar diagnostics (`python -m hicad_mcp_server.sidecar.diagnostics` with `HICAD_SIDECAR_MODE=force`): `ping` ok; `active_scene_status` ok with `hasScene=True`, `activeViewExists=True`, `hasMainAssembly=False`.
+- Router tool probe via sidecar: `hicad_query_parts` -> success, count=0 (non-destructive sanity check).
 - External probe copies (outside repo):
   - `C:\HiCAD\Script\Utilities\ActiveSceneProbe.cs`
   - `C:\HiCAD\MAKRO3D\ActiveSceneProbe.mac`
@@ -105,11 +105,11 @@
   - `hicad_mcp_server/tools/data_tools.py` (data factories init)
   - `hicad_mcp_server/tools/file_tools.py` (IO factories init)
   - `hicad_mcp_server/tools/version_tools.py` (COM fallback)
-  - `hicad_mcp_server/sidecar/router.py` (sidecar tool routing, auto/force/off modes)
-  - `hicad_mcp_server/sidecar/diagnostics.py` (sidecar env/pipe/tool diagnostics)
-  - `hicad_mcp_server/prototypes/sidecar_addin/McpSidecarScript.cs` (tool execution in-process)
-  - `hicad_mcp_server/prototypes/com_macro_handshake.py` (COM Set/GetMacString probe)
-  - `.env.template` (sidecar env flags)
+- `hicad_mcp_server/sidecar/router.py` (sidecar tool routing, auto/force/off modes)
+- `hicad_mcp_server/sidecar/diagnostics.py` (sidecar env/pipe/tool diagnostics)
+- `hicad_mcp_server/prototypes/sidecar_addin/McpSidecarScript.cs` (tool execution in-process)
+- `hicad_mcp_server/prototypes/com_macro_handshake.py` (COM Set/GetMacString probe)
+- `.env.template` (sidecar env flags)
   - `AGENTS.md` (repo agent instructions)
   - `qwen_agent_config/agent_config.py` (Assistant signature fix)
   - `hicad_mcp_server/sidecar/client.py` (named-pipe client with retries/timeouts)
@@ -157,13 +157,13 @@
 ## NEXT STEPS
 
 ### Development Tasks
-1. Load `C:\HiCAD\Script\Utilities\McpSidecarScript.dll` inside HiCAD, then set `HICAD_SIDECAR_MODE=force` and re-run geometry/data/file tools through the pipe.
-2. If macro execution is still needed, determine correct COM invocation/signature for `CallMac`/`RunSpecific` to load the DLL (current attempts either hang or fail parameter validation).
-3. Once sidecar tools execute in-process, complete Task 2.5 steps 7-12 (geometry/data/file tools, end-to-end flow, perf metrics).
-4. Validate chat UI + RAG on non-HiCAD machines:
+1. In HiCAD, open/create a document with a main assembly, then re-run `python -m hicad_mcp_server.sidecar.diagnostics` (HICAD_SIDECAR_MODE=force) to confirm `hasMainAssembly=True`.
+2. With a main assembly active, run sidecar tool smoke tests through the pipe (e.g., `hicad_create_part` box or `hicad_create_beam`, then `hicad_query_parts`/`hicad_traverse_assembly` to verify data access). Adjust sidecar retries/timeouts if transient connect errors persist.
+3. Exercise file tools minimally (export/import) once geometry/data tools succeed, then complete Task 2.5 steps 7-12 (geometry/data/file tools, end-to-end flow, perf metrics).
+4. Validate chat UI + RAG on non-HiCAD machines if needed:
    - Ensure an OpenAI-compatible LLM server is running (LM Studio/vLLM/etc.).
    - Run `qwen_agent_config/run_web_ui.py` (set `HICAD_USE_MCP=0` to skip MCP).
-5. Update `SessionHandoff.md` and task report with results.
+5. Update `SessionHandoff.md` and task report with results (including sidecar/assembly status and tool outcomes).
 
 ---
 
@@ -182,10 +182,10 @@
 ## RISKS & BLOCKERS
 
 **Phase 3 Critical Path**:
-- ActiveScene null in external MCP process (blocks all live tool execution)
-- SceneManager calls from external process can crash (AccessViolation)
-- COM macro execution produces no observable output (cannot verify in-process execution)
-- `HiCAD.Scripting.APIInit.InitContexts` hangs externally (risk of deadlock)
+- No main assembly loaded in the active HiCAD scene yet; geometry/data/file tools remain unvalidated until a document/assembly is active.
+- External-process path still unstable (ActiveScene null / potential AccessViolation); stick to in-process sidecar until confirmed otherwise.
+- COM macro execution path remains unverified for DLL load (signatures/parameters still unclear).
+- `HiCAD.Scripting.APIInit.InitContexts` continues to hang externally (risk if external path is retried).
 
 ---
 
@@ -252,4 +252,16 @@
 
 ---
 
-**End of Handoff** | Updated 2026-01-20 (Session 20) | Orchestrator: Codex GPT-5.2
+## RECENT CHANGES (Session 22)
+
+- Confirmed sidecar communication in HiCAD with `HICAD_SIDECAR_MODE=force`: `ping`/`active_scene_status` succeeded (scene present, `activeViewExists=True`, `hasMainAssembly=False`).
+- Ran sidecar diagnostics with tool probe (`hicad_query_parts`): tool call succeeded with `count=0`; one transient pipe-open failure observed on `active_scene_status` during the same run, but immediate retry via `SidecarClient` succeeded.
+- Verified direct router tool call `hicad_query_parts` succeeds via sidecar (non-destructive read).
+
+### Tests / Validation
+- `.venv-worker\\Scripts\\python.exe -m hicad_mcp_server.sidecar.diagnostics --tool hicad_query_parts` (ping ok; query_parts ok; active_scene_status transient connect error)
+- `.venv-worker\\Scripts\\python.exe - <<'PY' ... SidecarClient ping/active_scene_status ...` (both ok; hasScene=True, hasMainAssembly=False, activeViewExists=True)
+
+---
+
+**End of Handoff** | Updated 2026-01-20 (Session 22) | Orchestrator: Codex GPT-5.2

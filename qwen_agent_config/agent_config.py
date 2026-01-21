@@ -112,6 +112,22 @@ def create_agent(
     # 4. Load System Prompt
     system_prompt = load_system_prompt()
 
+    runtime_status_lines = []
+    if rag_memory is not None:
+        rag_status = "available" if rag_memory.available else f"unavailable ({rag_memory.load_error})"
+        runtime_status_lines.append(f"- RAG: {rag_status}")
+    else:
+        runtime_status_lines.append("- RAG: disabled")
+
+    if mcp_tools:
+        runtime_status_lines.append(f"- MCP tools loaded: {len(mcp_tools)}")
+    else:
+        runtime_status_lines.append("- MCP tools loaded: 0")
+
+    if runtime_status_lines:
+        status_block = "\nRuntime startup status:\n" + "\n".join(runtime_status_lines)
+        system_prompt = f"{system_prompt}\n\n{status_block}"
+
     # 5. Create Agent
     agent = Assistant(
         llm=llm_cfg,

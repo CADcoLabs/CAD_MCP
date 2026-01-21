@@ -96,3 +96,58 @@ codex --dangerously-bypass-approvals-and-sandbox
 
 
 
+
+
+
+
+
+
+
+
+• Added a ready-to-run demo launcher: demo_run.cmd sets all needed env vars (LM Studio URL/model, MCP, RAG, sidecar force mode) and starts the Gradio UI
+  via .venv-worker\Scripts\python.exe qwen_agent_config\run_web_ui.py.                                                                                           
+                                                                                                                                                                 
+  How to demo with the logging sidecar                                                                                                                           
+                                                                                                                                                                 
+  - Use hicad_mcp_server/prototypes/sidecar_addin/McpSidecarScript_validating.dll (same code as the base DLL but with extra validation/logging). Copy/load it    
+    inside HiCAD (e.g., C:\HiCAD\Script\Utilities\) and run it so the pipe host starts; open a drawing with a Main Assembly.                                     
+  - Start LM Studio with your chosen Qwen model (defaults in the script are LM_STUDIO_URL=http://localhost:1234/v1 and LM_STUDIO_MODEL=qwen3-4b-instruct-2507;   
+    adjust inside demo_run.cmd if needed).                                                                                                                       
+  - In a cmd window, run: C:\Users\barrya\source\repos\CAD_MCP\demo_run.cmd                                                                                      
+      - The script forces sidecar routing (HICAD_SIDECAR_MODE=force, pipe \\.\pipe\hicad_mcp_sidecar) and uses the MCP config to spawn the server over stdio.    
+      - Gradio comes up at http://127.0.0.1:7860; RAG and MCP tools are enabled by default.                                                                      
+  - If you need different host/port or model, edit the QWEN_UI_HOST/QWEN_UI_PORT/LM_STUDIO_* lines in demo_run.cmd before running.                               
+                                                                                                                                                                 
+  Notes                                                                                                                                                          
+                                                                                                                                                                 
+  - Both sidecar DLLs share the same build; _validating.dll is the instrumented one you prefer.  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

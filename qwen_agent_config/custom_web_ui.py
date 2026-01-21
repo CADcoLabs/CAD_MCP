@@ -4,10 +4,11 @@ Custom WebUI wrapper for the HiCAD assistant.
 
 from __future__ import annotations
 
+import os
 import pprint
 import re
 from pathlib import Path
-from typing import List, Optional, Union
+from typing import Dict, List, Optional, Union
 
 from qwen_agent import Agent, MultiAgentHub
 from qwen_agent.agents.user_agent import PENDING_USER_INPUT
@@ -17,17 +18,8 @@ from qwen_agent.gui.utils import (
     convert_history_to_chatbot,
     get_avatar_image,
 )
-from qwen_agent.llm.schema import (
-    AUDIO,
-    CONTENT,
-    FILE,
-    IMAGE,
-    NAME,
-    ROLE,
-    USER,
-    VIDEO,
-    Message,
-)
+from qwen_agent.llm.base import ModelServiceError
+from qwen_agent.llm.schema import CONTENT, FILE, NAME, ROLE, USER, Message
 from qwen_agent.log import logger
 from qwen_agent.utils.utils import print_traceback
 
@@ -51,8 +43,8 @@ html, body {
 }
 
 .layout-root {
-  height: 100%;
-  max-height: 100%;
+  height: 100vh;
+  max-height: 100vh;
   overflow: hidden;
   min-height: 0;
   align-items: stretch;
@@ -63,6 +55,19 @@ html, body {
   flex-direction: column;
   height: 100%;
   min-height: 0;
+  gap: 4px;
+}
+.chatbot-holder {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.chat-input-row {
+  align-items: stretch;
+  gap: 8px;
+}
+.chatbot-holder .gradio-container,
+.chatbot-holder .gr-box {
+  height: 100%;
 }
 
 .side-column {
@@ -80,6 +85,10 @@ html, body {
   min-height: 0;
   overflow: hidden;
 }
+.chatbot-fixed-height {
+  height: calc(100vh - 180px);
+  min-height: 420px;
+}
 
 .chat-panel .bubble-wrap,
 .chat-panel .panel-wrap {
@@ -89,6 +98,77 @@ html, body {
 
 .chat-input {
   flex: 0 0 auto;
+}
+.input-row {
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0 6px 0;
+}
+.upload-btn button,
+.upload-btn .file-upload {
+  height: 42px;
+  min-width: 90px;
+  padding: 0 12px;
+}
+.send-btn button {
+  min-width: 96px;
+  height: 42px;
+  padding: 0 14px;
+}
+
+.status-wrapper {
+  padding: 0 0 8px 0;
+  width: 100%;
+}
+
+.status-bar {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 0;
+}
+
+.status-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 8px 10px;
+  min-width: 220px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  display: inline-block;
+}
+
+.status-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.status-label {
+  font-weight: 600;
+  font-size: 14px;
+  color: #0f172a;
+}
+
+.status-detail {
+  font-size: 12px;
+  color: #475569;
+  line-height: 1.35;
+}
+
+.status-refresh-btn {
+  align-self: center;
+  margin-left: auto;
 }
 """
 
@@ -203,60 +283,95 @@ class HiCADWebUI:
         ) as demo:
             history = gr.State([])
             with ms.Application():
-                with gr.Row(elem_classes="layout-root"):
-                    with gr.Column(scale=4, elem_classes="chat-column"):
-                        chatbot = mgr.Chatbot(
-                            value=convert_history_to_chatbot(messages=messages),
-                            avatar_images=[
-                                self.user_config,
-                                self.agent_config_list,
-                            ],
-                            avatar_image_width=80,
-                            flushing=False,
-                            show_copy_button=True,
-                            elem_classes="chat-panel",
-                            latex_delimiters=[
-                                {"left": "\\(", "right": "\\)", "display": True},
-                                {
-                                    "left": "\\begin{equation}",
-                                    "right": "\\end{equation}",
-                                    "display": True,
-                                },
-                                {
-                                    "left": "\\begin{align}",
-                                    "right": "\\end{align}",
-                                    "display": True,
-                                },
-                                {
-                                    "left": "\\begin{alignat}",
-                                    "right": "\\end{alignat}",
-                                    "display": True,
-                                },
-                                {
-                                    "left": "\\begin{gather}",
-                                    "right": "\\end{gather}",
-                                    "display": True,
-                                },
-                                {
-                                    "left": "\\begin{CD}",
-                                    "right": "\\end{CD}",
-                                    "display": True,
-                                },
-                                {"left": "\\[", "right": "\\]", "display": True},
-                            ],
-                        )
+                with gr.Row(elem_classes="layout-root", equal_height=True):
+                    with gr.Column(scale=9, elem_classes="chat-column"):
+                        with gr.Column(elem_classes="chatbot-holder"):
+                            chatbot = mgr.Chatbot(
+                                value=convert_history_to_chatbot(messages=messages),
+                                avatar_images=[
+                                    self.user_config,
+                                    self.agent_config_list,
+                                ],
+                                avatar_image_width=80,
+                                flushing=False,
+                                show_copy_button=True,
+                                elem_classes="chat-panel chatbot-fixed-height",
+                                latex_delimiters=[
+                                    {"left": "\\(", "right": "\\)", "display": True},
+                                    {
+                                        "left": "\\begin{equation}",
+                                        "right": "\\end{equation}",
+                                        "display": True,
+                                    },
+                                    {
+                                        "left": "\\begin{align}",
+                                        "right": "\\end{align}",
+                                        "display": True,
+                                    },
+                                    {
+                                        "left": "\\begin{alignat}",
+                                        "right": "\\end{alignat}",
+                                        "display": True,
+                                    },
+                                    {
+                                        "left": "\\begin{gather}",
+                                        "right": "\\end{gather}",
+                                        "display": True,
+                                    },
+                                    {
+                                        "left": "\\begin{CD}",
+                                        "right": "\\end{CD}",
+                                        "display": True,
+                                    },
+                                    {"left": "\\[", "right": "\\]", "display": True},
+                                ],
+                            )
 
-                        input = mgr.MultimodalInput(
-                            placeholder=self.input_placeholder,
-                            elem_classes="chat-input",
-                        )
-                        audio_input = gr.Audio(
-                            sources=["microphone"],
-                            type="filepath",
-                            elem_classes="audio-input",
-                        )
+                        with gr.Row(elem_classes="input-row", equal_height=True):
+                            uploader = gr.UploadButton(
+                                "Upload",
+                                file_count="multiple",
+                                type="filepath",
+                                variant="secondary",
+                                elem_classes="upload-btn",
+                                scale=1,
+                            )
+                            input = gr.Textbox(
+                                placeholder=self.input_placeholder,
+                                lines=1,
+                                max_lines=4,
+                                autofocus=True,
+                                elem_classes="chat-input",
+                                show_label=False,
+                                scale=9,
+                            )
+                            send_btn = gr.Button(
+                                "Send",
+                                variant="primary",
+                                size="sm",
+                                scale=2,
+                                elem_classes="send-btn",
+                            )
 
-                    with gr.Column(scale=1, elem_classes="side-column"):
+                    with gr.Column(scale=3, elem_classes="side-column"):
+                        status_html = gr.HTML(
+                            value=self._render_status_html(self._probe_status()),
+                            elem_classes="status-wrapper",
+                        )
+                        status_refresh = gr.Button(
+                            "Refresh status",
+                            variant="secondary",
+                            size="sm",
+                            elem_classes="status-refresh-btn",
+                        )
+                        status_refresh.click(
+                            fn=self._refresh_status,
+                            inputs=None,
+                            outputs=status_html,
+                            queue=False,
+                        )
+                        demo.load(self._refresh_status, None, status_html, queue=False)
+
                         if len(self.agent_list) > 1:
                             agent_selector = gr.Dropdown(
                                 [
@@ -292,32 +407,33 @@ class HiCADWebUI:
                             queue=False,
                         )
 
-                    input_promise = input.submit(
-                        fn=self.add_text,
-                        inputs=[input, audio_input, chatbot, history],
-                        outputs=[input, audio_input, chatbot, history],
-                        queue=False,
-                    )
-
-                    if len(self.agent_list) > 1 and enable_mention:
-                        input_promise = input_promise.then(
-                            self.add_mention,
-                            [chatbot, agent_selector],
-                            [chatbot, agent_selector],
-                        ).then(
-                            self.agent_run,
-                            [chatbot, history, agent_selector],
-                            [chatbot, history, agent_selector],
+                    def bind_send(trigger):
+                        chain = trigger(
+                            fn=self.add_text,
+                            inputs=[input, uploader, chatbot, history],
+                            outputs=[input, chatbot, history],
+                            queue=False,
                         )
-                    else:
-                        input_promise = input_promise.then(
-                            self.agent_run,
-                            [chatbot, history],
-                            [chatbot, history],
-                        )
+                        if len(self.agent_list) > 1 and enable_mention:
+                            chain = chain.then(
+                                self.add_mention,
+                                [chatbot, agent_selector],
+                                [chatbot, agent_selector],
+                            ).then(
+                                self.agent_run,
+                                [chatbot, history, agent_selector],
+                                [chatbot, history, agent_selector],
+                            )
+                        else:
+                            chain = chain.then(
+                                self.agent_run,
+                                [chatbot, history],
+                                [chatbot, history],
+                            )
+                        chain.then(self.flushed, None, [input])
 
-                    input_promise.then(self.flushed, None, [input])
-
+                    bind_send(input.submit)
+                    bind_send(send_btn.click)
             demo.load(None)
 
         demo.queue(default_concurrency_limit=concurrency_limit).launch(
@@ -333,48 +449,38 @@ class HiCADWebUI:
             self._create_agent_plugins_block(agent_selector),
         )
 
-    def add_text(self, _input, _audio_input, _chatbot, _history):
+    def add_text(self, _input, _files, _chatbot, _history):
+        text_value = _input if isinstance(_input, str) else getattr(_input, "text", "")
         _history.append(
             {
                 ROLE: USER,
-                CONTENT: [{"text": _input.text}],
+                CONTENT: [{"text": text_value}],
             }
         )
 
         if self.user_config[NAME]:
             _history[-1][NAME] = self.user_config[NAME]
 
-        # If there is microphone input, append it to the multimodal inputs.
-        if _audio_input:
-            from qwen_agent.gui.gradio_dep import gr
+        if _files:
+            for f in _files if isinstance(_files, list) else [_files]:
+                path = getattr(f, "name", None) or str(f)
+                _history[-1][CONTENT].append({FILE: path})
 
-            audio_input_file = gr.data_classes.FileData(
-                path=_audio_input, mime_type="audio/wav"
-            )
-            _input.files.append(audio_input_file)
-
-        if _input.files:
-            for file in _input.files:
-                if file.mime_type.startswith("image/"):
-                    _history[-1][CONTENT].append({IMAGE: "file://" + file.path})
-                elif file.mime_type.startswith("audio/"):
-                    _history[-1][CONTENT].append({AUDIO: "file://" + file.path})
-                elif file.mime_type.startswith("video/"):
-                    _history[-1][CONTENT].append({VIDEO: "file://" + file.path})
-                else:
-                    _history[-1][CONTENT].append({FILE: file.path})
-
-        _chatbot.append([_input, None])
+        _chatbot.append([text_value, None])
 
         from qwen_agent.gui.gradio_dep import gr
 
-        yield gr.update(interactive=False, value=None), None, _chatbot, _history
+        yield gr.update(value=None), _chatbot, _history
 
     def add_mention(self, _chatbot, _agent_selector):
         if len(self.agent_list) == 1:
             yield _chatbot, _agent_selector
 
-        query = _chatbot[-1][0].text
+        query_value = _chatbot[-1][0]
+        if hasattr(query_value, "text"):
+            query = query_value.text
+        else:
+            query = str(query_value or "")
         match = re.search(r"@\w+\b", query)
         if match:
             _agent_selector = self._get_agent_index_by_name(match.group()[1:])
@@ -382,7 +488,8 @@ class HiCADWebUI:
         agent_name = self.agent_list[_agent_selector].name
 
         if ("@" + agent_name) not in query and self.agent_hub is None:
-            _chatbot[-1][0].text = "@" + agent_name + " " + query
+            new_query = "@" + agent_name + " " + query
+            _chatbot[-1][0] = new_query
 
         yield _chatbot, _agent_selector
 
@@ -398,38 +505,55 @@ class HiCADWebUI:
         if self.agent_hub:
             agent_runner = self.agent_hub
         responses = []
-        for responses in agent_runner.run(_history, **self.run_kwargs):
-            if not responses:
-                continue
-            if responses[-1][CONTENT] == PENDING_USER_INPUT:
-                logger.info("Interrupted. Waiting for user input!")
-                break
+        try:
+            for responses in agent_runner.run(_history, **self.run_kwargs):
+                if not responses:
+                    continue
+                if responses[-1][CONTENT] == PENDING_USER_INPUT:
+                    logger.info("Interrupted. Waiting for user input!")
+                    break
 
-            display_responses = convert_fncall_to_text(responses)
-            if not display_responses:
-                continue
-            if display_responses[-1][CONTENT] is None:
-                continue
+                display_responses = convert_fncall_to_text(responses)
+                if not display_responses:
+                    continue
+                if display_responses[-1][CONTENT] is None:
+                    continue
 
-            while len(display_responses) > num_output_bubbles:
-                _chatbot.append([None, None])
-                _chatbot[-1][1] = [None for _ in range(len(self.agent_list))]
-                num_output_bubbles += 1
+                while len(display_responses) > num_output_bubbles:
+                    _chatbot.append([None, None])
+                    _chatbot[-1][1] = [None for _ in range(len(self.agent_list))]
+                    num_output_bubbles += 1
 
-            assert num_output_bubbles == len(display_responses)
-            assert num_input_bubbles + num_output_bubbles == len(_chatbot)
+                assert num_output_bubbles == len(display_responses)
+                assert num_input_bubbles + num_output_bubbles == len(_chatbot)
 
-            for i, rsp in enumerate(display_responses):
-                agent_index = self._get_agent_index_by_name(rsp[NAME])
-                _chatbot[num_input_bubbles + i][1][agent_index] = rsp[CONTENT]
+                for i, rsp in enumerate(display_responses):
+                    agent_index = self._get_agent_index_by_name(rsp[NAME])
+                    _chatbot[num_input_bubbles + i][1][agent_index] = rsp[CONTENT]
 
-            if len(self.agent_list) > 1:
-                _agent_selector = agent_index
+                if len(self.agent_list) > 1:
+                    _agent_selector = agent_index
+
+                if _agent_selector is not None:
+                    yield _chatbot, _history, _agent_selector
+                else:
+                    yield _chatbot, _history
+        except Exception as exc:  # Surface LLM connection errors without crashing Gradio
+            if self.verbose:
+                logger.exception("agent_run failed", exc_info=exc)
+            error_hint = "Model call failed. Verify your LM Studio / OpenAI-compatible server is running and LM_STUDIO_URL/LOCAL_LLM_HOST point to it."
+            if isinstance(exc, ModelServiceError):
+                error_hint = f"Model call failed: {exc}. Check your LLM server availability and LM_STUDIO_URL/LOCAL_LLM_HOST."
+
+            _chatbot[num_input_bubbles][1] = [
+                error_hint for _ in range(len(self.agent_list))
+            ]
 
             if _agent_selector is not None:
                 yield _chatbot, _history, _agent_selector
             else:
                 yield _chatbot, _history
+            return
 
         if responses:
             _history.extend(
@@ -496,3 +620,132 @@ class HiCADWebUI:
             choices=[],
             interactive=False,
         )
+
+    def _probe_status(self) -> List[Dict[str, Union[str, bool]]]:
+        """Return status entries for RAG/DB, MCP tools, and HiCAD sidecar."""
+        primary_agent = self.agent_list[0] if self.agent_list else None
+
+        entries: List[Dict[str, Union[str, bool]]] = []
+
+        # RAG / Database
+        mem = getattr(primary_agent, "mem", None) if primary_agent else None
+        rag_available = getattr(mem, "available", False)
+        rag_error = getattr(mem, "load_error", None)
+        if rag_available:
+            entries.append(
+                {
+                    "label": "Database",
+                    "ok": True,
+                    "detail": "RAG index loaded",
+                }
+            )
+        else:
+            detail = "Disabled"
+            if rag_error:
+                detail = f"Unavailable: {rag_error}"
+            entries.append(
+                {
+                    "label": "Database",
+                    "ok": False,
+                    "detail": detail,
+                }
+            )
+
+        # MCP tools
+        tools = getattr(primary_agent, "function_map", {}) or {}
+        tool_count = len(tools)
+        if tool_count > 0:
+            entries.append(
+                {
+                    "label": "MCP",
+                    "ok": True,
+                    "detail": f"{tool_count} tools loaded",
+                }
+            )
+        else:
+            entries.append(
+                {
+                    "label": "MCP",
+                    "ok": False,
+                    "detail": "No tools loaded (check HICAD_USE_MCP and config)",
+                }
+            )
+
+        # HiCAD / Sidecar
+        entries.append(self._probe_sidecar())
+
+        return entries
+
+    def _probe_sidecar(self) -> Dict[str, Union[str, bool]]:
+        """Ping the sidecar to verify HiCAD reachability."""
+        try:
+            from hicad_mcp_server.sidecar.client import (
+                DEFAULT_PIPE_PATH,
+                SidecarClient,
+                SidecarError,
+            )
+        except Exception as exc:
+            return {
+                "label": "HiCAD",
+                "ok": False,
+                "detail": f"Sidecar client unavailable: {exc}",
+            }
+
+        pipe_path = os.getenv("HICAD_SIDECAR_PIPE", DEFAULT_PIPE_PATH)
+        connect_timeout = float(os.getenv("HICAD_SIDECAR_CONNECT_TIMEOUT", "1.0"))
+        response_timeout = float(os.getenv("HICAD_SIDECAR_RESPONSE_TIMEOUT", "10.0"))
+        max_retries = int(os.getenv("HICAD_SIDECAR_RETRIES", "1"))
+        retry_delay = float(os.getenv("HICAD_SIDECAR_RETRY_DELAY", "0.2"))
+
+        client = SidecarClient(
+            pipe_path=pipe_path,
+            connect_timeout=connect_timeout,
+            response_timeout=response_timeout,
+            max_retries=max_retries,
+            retry_delay=retry_delay,
+        )
+
+        try:
+            client.ping()
+            scene = client.active_scene_status()
+        except SidecarError as exc:
+            return {
+                "label": "HiCAD",
+                "ok": False,
+                "detail": f"Sidecar error: {exc}",
+            }
+
+        status_ok = str(scene.get("status", "")).lower() == "ok"
+        has_scene = scene.get("hasScene")
+        has_main = scene.get("hasMainAssembly")
+        view = scene.get("activeViewExists")
+        detail = f"Scene:{has_scene} MainAssembly:{has_main} View:{view}"
+        return {
+            "label": "HiCAD",
+            "ok": status_ok,
+            "detail": detail,
+        }
+
+    def _render_status_html(self, entries: List[Dict[str, Union[str, bool]]]) -> str:
+        """Render status pills as HTML with colored dots."""
+        pills = []
+        for entry in entries:
+            ok = entry.get("ok", False)
+            color = "#16a34a" if ok else "#dc2626"
+            label = entry.get("label", "Status")
+            detail = entry.get("detail", "")
+            pill = (
+                '<div class="status-pill">'
+                f'<span class="status-dot" style="background:{color};"></span>'
+                '<div class="status-text">'
+                f'<div class="status-label">{label}</div>'
+                f'<div class="status-detail">{detail}</div>'
+                "</div>"
+                "</div>"
+            )
+            pills.append(pill)
+        return f'<div class="status-bar">{"".join(pills)}</div>'
+
+    def _refresh_status(self) -> str:
+        """Gradio callback to refresh status bar."""
+        return self._render_status_html(self._probe_status())

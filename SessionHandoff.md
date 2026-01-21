@@ -1,6 +1,6 @@
 # Session Handoff
 
-**Last Updated**: 2026-01-20 (Session 23) | **Current Phase**: 3 (Live Integration Testing)
+**Last Updated**: 2026-01-21 (Session 25) | **Current Phase**: 3 (Live Integration Testing)
 
 ---
 
@@ -165,6 +165,7 @@
    - Ensure an OpenAI-compatible LLM server is running (LM Studio/vLLM/etc.).
    - Run `qwen_agent_config/run_web_ui.py` (set `HICAD_USE_MCP=0` to skip MCP).
 5. Update `SessionHandoff.md` and task report with results (including sidecar/assembly status and tool outcomes).
+6. Tidy Gradio layout per user feedback (maximize chat vertical space; slim send/upload row; keep status pills compact).
 
 ---
 
@@ -280,4 +281,25 @@
 
 ---
 
-**End of Handoff** | Updated 2026-01-20 (Session 23) | Orchestrator: Codex GPT-5.2
+## RECENT CHANGES (Session 24)
+
+- Gradio UI refinements in `qwen_agent_config/custom_web_ui.py`: status pills for Database/MCP/HiCAD with refresh; compact input row; upload restored; Enter-to-send retained; side column narrowed; chat pane height increased. Remaining UI to-do: squeeze send/upload row further and maximize chat vertical fill.
+- Added launcher script `demo_run.cmd` for LM Studio + MCP + RAG demo; fixed Gradio upload type to unblock launcher (UploadButton now uses `type="filepath"`). 
+- No changes to sidecar/MCP logic; core blocker unchanged (sweep/attach failures in HiCAD Feature Tree). 
+- Validation: `py_compile qwen_agent_config/custom_web_ui.py` passes; demo_run previously failed on UploadButton type (now corrected, re-run pending).
+
+## RECENT CHANGES (Session 25)
+
+- Updated `qwen_agent_config/system_prompt.txt` to stop disclaiming access; directs the model to use RAG/MCP/HiCAD and to run connection checks proactively.
+- `qwen_agent_config/agent_config.py` now injects runtime status (RAG availability, MCP tool count) into the system prompt so the agent knows what is loaded.
+- `qwen_agent_config/run_web_ui.py` now loads `.env`, accepts fallback env names (`LOCAL_LLM_HOST`, `QWEN_MODEL_NAME`), and warns early if the LLM endpoint is unreachable. Added `httpx` check; the UI now fails fast with a helpful log.
+- `qwen_agent_config/custom_web_ui.py` catches LLM connection errors and surfaces a friendly message instead of crashing Gradio.
+- py_compile sanity checks pass for the updated UI/agent configs.
+
+## NOTES FROM USER (Session 25)
+
+- User confirmed the LLM server had not been started initially; now Gradio connects and indicators show all green.
+- Chat question “confirm RAG/MCP/HiCAD” yielded a disclaimer and then stalled before tool invocation; after prompt update, a UI restart is needed for new behavior.
+- User reports frustration: current Qwen session has not produced even a cube, unlike prior testing. Expect to continue cube/panel validation next session.
+
+**End of Handoff** | Updated 2026-01-21 (Session 24) | Orchestrator: Codex GPT-5.2

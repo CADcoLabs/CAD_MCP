@@ -301,5 +301,7 @@
 - User confirmed the LLM server had not been started initially; now Gradio connects and indicators show all green.
 - Chat question “confirm RAG/MCP/HiCAD” yielded a disclaimer and then stalled before tool invocation; after prompt update, a UI restart is needed for new behavior.
 - User reports frustration: current Qwen session has not produced even a cube, unlike prior testing. Expect to continue cube/panel validation next session.
+- A simple cube (box via sidecar/MCP) succeeded once when driven with explicit parameters. Goal remains to make this reliable and accessible via natural language.
+- Added `docs/panel_creation_howto.md` with step-by-step panel workflow (1" flanges) and RAG/tooling guidance for panel creation.
 
 **End of Handoff** | Updated 2026-01-21 (Session 24) | Orchestrator: Codex GPT-5.2

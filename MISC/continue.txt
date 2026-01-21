@@ -133,7 +133,53 @@ codex --dangerously-bypass-approvals-and-sandbox
 
 
 
+But you know this project AI will need to be able to     
+  create these things from a user's natural language just like you do for me.  How to make this happen?  Let's brainstorm  
+  and discuss.  When the user says, "I need a four-sided parametric panel with variables and 1" flanges (similar to how    
+  it's created in the HiCAD literature IMPERIAL Element Installation English Training book 2024 rev 0.pdf starting on page 
+  92), the AI llm should either create it or accurately walk the user through the creation process without missing any     
+  details.                                                                                                                 
+                                                                                                                           
+                                                                                                                           
+• Suggest improving natural language tool use with structured prompts and function definitions, adding a domain-specific   
+  language for panel parameters, and implementing retrieval-augmented generation. Plan to upgrade the system prompt, create
+  a tool for parametric panel creation with default parameters, and add schema or guided forms for input validation.       
+  Include guard rails and tests to ensure robustness.                                                                      
 
+• Ideas to get to “natural language → accurate panel/cube creation”:
+                                                                                                                           
+  - Define the canonical task as a tool: Add a single hicad_create_parametric_panel (or similar) MCP tool that takes       
+    structured args matching the IMPERIAL training steps: overall dimensions, thickness, flange width/height, offsets, edge    selection, stiffener options, material, placement origin/plane. The LLM just fills a schema instead of improvising with    multiple calls. Include defaults and validation so it refuses partial specs.                                           
+  - Teach the LLM with worked examples: Add a few high-quality, step-by-step examples to the system prompt/RAG: “User asks 
+    for 1" flange panel” → tool call with explicit args, successful result. Include a failure case showing the agent asking    clarifying questions (units, reference plane, main assembly presence) before calling the tool.                         
+  - Strict intent-to-tool mapping: Update the prompt to: (a) restate the user ask with extracted parameters, (b) fill a    
+    JSON plan, (c) run the single tool, (d) report success/next steps. For geometry requests, ban freeform narration before    the tool call; if required inputs missing, ask only the missing ones.                                                  
+  - Parameter extraction helpers: Add a tiny “panel spec extractor” function that parses the user text into a structured   
+    dict (dimensions, units, flanges, reference face). The main agent calls it first, then populates the MCP tool. This    
+    reduces hallucinated parameter names.                                                                                  
+  - Unit handling: Normalize units (imperial vs metric) and store defaults. Add rules: if units missing, assume inches for 
+    panel requests referencing the IMPERIAL guide; otherwise ask.                                                          
+  - Fallback guided mode: If the tool can’t run (missing sidecar, attachment failures), have a scripted checklist the agent    reads back to the user (mirroring the training book) to walk them through HiCAD UI clicks. Keep it concise, numbered,  
+    and specific to page 92 steps.                                                                                         
+  - Reduce creative drift: Use the tool-friendly model (qwen3-7b-thinking), keep temperature low, and prepend “Do not      
+    invent tool names or parameters; only use listed tools.” Include a short “known supported part types” line in the      
+    prompt.                                                                                                                
+  - Guardrails for attachment: Until attachment is rock solid, add a post-create verification step: run hicad_query_parts  
+    and hicad_get_part_properties filtered by a timestamp/tag to ensure the new part is visible under Main Assembly; if    
+    not, trigger an attach helper or tell the user explicitly.                                                             
+  - Tests/fixtures: Add unit tests for the intent-to-tool mapping (mock LLM output) and integration smoke tests that send a    canned “1" flange panel” prompt through the agent and assert it produces the expected tool payload.
+                                                                                                                           
+  Concrete next steps:                                                                                                     
+                                                                                                                           
+  1. Design the MCP tool schema for parametric panel (args mirroring the IMPERIAL example).                                
+  2. Add 2–3 prompt exemplars showing user→tool payload for cube and for 1" flange panel (imperial).                       
+  3. Switch the UI to the tool-friendly model and lower temperature; restart UI.                                           
+  4. Build a small extractor function to turn free text into panel params; wire it before tool invocation.                 
+  5. Add post-create verification + attachment helper in the sidecar path.                                                 
+ 
+ 
+› Improve documentation in @filename
+ 
 
 
 

@@ -340,6 +340,9 @@ namespace HiCAD.McpSidecar
                 }
 
                 var beamId = beam != null ? beam.GetHashCode().ToString() : "unknown";
+                var attachInfo = TryAttachToMainAssembly(beam, context);
+                var validation = BuildCreationValidation(beam, context);
+                MergeValidation(validation, attachInfo);
 
                 WriteLog(string.Format(
                     "CreateBeam success profile={0} beamId={1} sectionSize={2} length={3}",
@@ -347,6 +350,19 @@ namespace HiCAD.McpSidecar
                     beamId,
                     sectionSize,
                     beamLength));
+
+                WriteValidationLog("CreateBeam", validation);
+                if (IsValidationFailure(validation))
+                {
+                    WriteLog(string.Format(
+                        "CreateBeam invalid profile={0} beamId={1} reason=validation_failed",
+                        profile,
+                        beamId));
+                    var fallback = CreateBeamFallback(profile, sectionSize, beamLength, position, context);
+                    fallback["used_fallback"] = true;
+                    fallback["primary_validation"] = validation;
+                    return fallback;
+                }
 
                 var result = new Dictionary<string, object>(StringComparer.OrdinalIgnoreCase);
                 result["success"] = true;
@@ -359,6 +375,7 @@ namespace HiCAD.McpSidecar
                     { "length", beamLength },
                 };
                 result["position"] = position;
+                result["validation"] = validation;
                 result["message"] = string.Format("Successfully created beam sweep for profile {0}", profile);
                 return result;
             }
@@ -413,6 +430,10 @@ namespace HiCAD.McpSidecar
             }
 
             var blockId = block.GetHashCode().ToString();
+            var attachInfo = TryAttachToMainAssembly(block, context);
+            var validation = BuildCreationValidation(block, context);
+            MergeValidation(validation, attachInfo);
+            WriteValidationLog("CreateBeamFallback", validation);
             var result = new Dictionary<string, object>(StringComparer.OrdinalIgnoreCase);
             result["success"] = true;
             result["beam_id"] = blockId;
@@ -424,6 +445,7 @@ namespace HiCAD.McpSidecar
                 { "length", beamLength },
             };
             result["position"] = position;
+            result["validation"] = validation;
             result["message"] = string.Format("Fallback block created for profile {0}", profile);
             return result;
         }
@@ -471,6 +493,8 @@ namespace HiCAD.McpSidecar
 
             var normalizedType = partType.Trim().ToLowerInvariant();
             object part = null;
+            List<List<double>> extrusionProfile = null;
+            double? extrusionHeight = null;
 
             if (normalizedType == "box")
             {
@@ -519,10 +543,14 @@ namespace HiCAD.McpSidecar
                     profile.Add(new List<double> { profile[0][0], profile[0][1] });
                 }
 
+                extrusionProfile = profile;
+                extrusionHeight = height;
+
                 var crossSection = PolygonCreator.CreatePath(BuildPoint2DList(profile));
                 var sweeplinePoints = new List<List<double>>
                 {
                     new List<double> { position[0], position[1], position[2] },
+                    new List<double> { position[0], position[1], position[2] + height / 2.0 },
                     new List<double> { position[0], position[1], position[2] + height },
                 };
                 var sweepline = PolygonCreator.CreatePath(BuildPoint3DList(sweeplinePoints));
@@ -538,12 +566,35 @@ namespace HiCAD.McpSidecar
             }
 
             var partId = part != null ? part.GetHashCode().ToString() : "unknown";
+            var attachInfo = TryAttachToMainAssembly(part, context);
+            var validation = BuildCreationValidation(part, context);
+            MergeValidation(validation, attachInfo);
+            WriteValidationLog("CreatePart", validation);
+            if (normalizedType == "extrusion" && IsValidationFailure(validation))
+            {
+                WriteLog(string.Format(
+                    "CreatePart invalid type=extrusion partId={0} reason=validation_failed",
+                    partId));
+                if (extrusionProfile != null && extrusionHeight.HasValue)
+                {
+                    var fallback = CreateExtrusionFallback(
+                        partType,
+                        extrusionProfile,
+                        extrusionHeight.Value,
+                        position,
+                        context);
+                    fallback["used_fallback"] = true;
+                    fallback["primary_validation"] = validation;
+                    return fallback;
+                }
+            }
             var result = new Dictionary<string, object>(StringComparer.OrdinalIgnoreCase);
             result["success"] = true;
             result["part_id"] = partId;
             result["part_type"] = partType;
             result["parameters"] = parameters;
             result["position"] = position;
+            result["validation"] = validation;
             result["message"] = string.Format("Successfully created {0} part", partType);
             return result;
         }
@@ -1009,13 +1060,20 @@ namespace HiCAD.McpSidecar
 
         private static object GetRootAssembly(UnconstrainedContext context)
         {
-            var mainAssembly = GetPropertyValue(context, "MainAssembly");
+            var mainAssembly = GetMainAssembly(context);
             if (mainAssembly != null)
             {
                 return mainAssembly;
             }
 
-            return GetPropertyValue(context, "ActivePart");
+            var activePart = GetPropertyValue(context, "ActivePart");
+            if (activePart != null)
+            {
+                return activePart;
+            }
+
+            var scene = context == null ? null : context.ActiveScene;
+            return scene == null ? null : GetPropertyValue(scene, "ActivePart");
         }
 
         private static IEnumerable GetChildren(object node)
@@ -1428,6 +1486,28 @@ namespace HiCAD.McpSidecar
             return ConvertToDouble(value);
         }
 
+        private static bool? GetBoolProperty(object target, string name)
+        {
+            var value = GetPropertyValue(target, name);
+            if (value == null)
+            {
+                return null;
+            }
+
+            if (value is bool)
+            {
+                return (bool)value;
+            }
+
+            bool parsed;
+            if (bool.TryParse(value.ToString(), out parsed))
+            {
+                return parsed;
+            }
+
+            return null;
+        }
+
         private static object GetPropertyValue(object target, string name)
         {
             if (target == null)
@@ -1443,6 +1523,456 @@ namespace HiCAD.McpSidecar
             }
 
             return prop.GetValue(target, null);
+        }
+
+        private static object GetMainAssembly(UnconstrainedContext context)
+        {
+            var mainAssembly = GetPropertyValue(context, "MainAssembly");
+            if (mainAssembly != null)
+            {
+                return mainAssembly;
+            }
+
+            var scene = context == null ? null : context.ActiveScene;
+            if (scene == null)
+            {
+                return null;
+            }
+
+            return GetPropertyValue(scene, "MainAssembly");
+        }
+
+        private static Dictionary<string, object> TryAttachToMainAssembly(object created, UnconstrainedContext context)
+        {
+            var result = new Dictionary<string, object>(StringComparer.OrdinalIgnoreCase);
+            result["attach_attempted"] = true;
+
+            if (created == null)
+            {
+                result["attached"] = false;
+                result["attach_error"] = "created_part_null";
+                return result;
+            }
+
+            var assembly = GetMainAssembly(context);
+            result["main_assembly_present"] = assembly != null;
+            if (assembly == null)
+            {
+                result["attached"] = false;
+                return result;
+            }
+
+            try
+            {
+                var candidates = BuildAttachCandidates(created);
+                var targets = BuildAttachTargets(assembly, context);
+                result["attach_candidate_types"] = candidates.ConvertAll(candidate => candidate.GetType().FullName);
+                result["attach_target_types"] = targets.ConvertAll(target => target.GetType().FullName);
+
+                foreach (var target in targets)
+                {
+                    foreach (var candidate in candidates)
+                    {
+                        string methodUsed;
+                        if (TryInvokeAddMethod(target, candidate, out methodUsed))
+                        {
+                            result["attached"] = true;
+                            result["attach_method"] = methodUsed;
+                            result["attach_target"] = target.GetType().FullName;
+                            result["attach_candidate"] = candidate.GetType().FullName;
+                            return result;
+                        }
+                    }
+
+                    foreach (var candidate in candidates)
+                    {
+                        string methodUsed;
+                        if (TryAddToCollection(target, "SubParts", candidate, out methodUsed)
+                            || TryAddToCollection(target, "Parts", candidate, out methodUsed))
+                        {
+                            result["attached"] = true;
+                            result["attach_method"] = methodUsed;
+                            result["attach_target"] = target.GetType().FullName;
+                            result["attach_candidate"] = candidate.GetType().FullName;
+                            return result;
+                        }
+                    }
+                }
+
+                result["attached"] = false;
+                result["attach_error"] = "attach_method_not_found";
+            }
+            catch (Exception ex)
+            {
+                result["attached"] = false;
+                result["attach_error"] = ex.Message;
+            }
+
+            return result;
+        }
+
+        private static List<object> BuildAttachCandidates(object created)
+        {
+            var candidates = new List<object>();
+            if (created == null)
+            {
+                return candidates;
+            }
+
+            AddCandidate(candidates, created);
+            AddCandidate(candidates, GetPropertyValue(created, "Node"));
+            AddCandidate(candidates, GetPropertyValue(created, "Part"));
+            AddCandidate(candidates, GetPropertyValue(created, "PartImpl"));
+            AddCandidate(candidates, GetPropertyValue(created, "CadPart"));
+            AddCandidate(candidates, GetPropertyValue(created, "Entity"));
+            AddCandidate(candidates, GetPropertyValue(created, "Root"));
+            return candidates;
+        }
+
+        private static void AddCandidate(List<object> candidates, object candidate)
+        {
+            if (candidate == null)
+            {
+                return;
+            }
+
+            foreach (var existing in candidates)
+            {
+                if (object.ReferenceEquals(existing, candidate))
+                {
+                    return;
+                }
+            }
+
+            candidates.Add(candidate);
+        }
+
+        private static List<object> BuildAttachTargets(object assembly, UnconstrainedContext context)
+        {
+            var targets = new List<object>();
+            if (assembly != null)
+            {
+                targets.Add(assembly);
+            }
+
+            var scene = context == null ? null : context.ActiveScene;
+            if (scene != null)
+            {
+                targets.Add(scene);
+            }
+
+            if (context != null)
+            {
+                targets.Add(context);
+            }
+
+            return targets;
+        }
+
+        private static bool TryInvokeAddMethod(object target, object created, out string methodUsed)
+        {
+            methodUsed = null;
+            if (target == null || created == null)
+            {
+                return false;
+            }
+
+            var targetType = target.GetType();
+            var createdType = created.GetType();
+            var methodNames = new[] { "AddPart", "AddSubPart", "AddChild", "InsertPart", "AddNode", "Add" };
+
+            foreach (var name in methodNames)
+            {
+                foreach (var method in targetType.GetMethods(System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public))
+                {
+                    if (!string.Equals(method.Name, name, StringComparison.OrdinalIgnoreCase))
+                    {
+                        continue;
+                    }
+
+                    var parameters = method.GetParameters();
+                    if (parameters.Length != 1)
+                    {
+                        continue;
+                    }
+
+                    var paramType = parameters[0].ParameterType;
+                    if (paramType.IsAssignableFrom(createdType) || paramType == typeof(object))
+                    {
+                        method.Invoke(target, new[] { created });
+                        methodUsed = method.Name;
+                        return true;
+                    }
+                }
+            }
+
+            return false;
+        }
+
+        private static bool TryAddToCollection(object target, string propertyName, object created, out string methodUsed)
+        {
+            methodUsed = null;
+            if (target == null || created == null)
+            {
+                return false;
+            }
+
+            var collection = GetPropertyValue(target, propertyName);
+            if (collection == null)
+            {
+                return false;
+            }
+
+            var collectionType = collection.GetType();
+            var addMethod = collectionType.GetMethod("Add");
+            if (addMethod == null)
+            {
+                return false;
+            }
+
+            var parameters = addMethod.GetParameters();
+            if (parameters.Length != 1)
+            {
+                return false;
+            }
+
+            var paramType = parameters[0].ParameterType;
+            if (!(paramType.IsAssignableFrom(created.GetType()) || paramType == typeof(object)))
+            {
+                return false;
+            }
+
+            addMethod.Invoke(collection, new[] { created });
+            methodUsed = propertyName + ".Add";
+            return true;
+        }
+
+        private static Dictionary<string, object> CreateExtrusionFallback(
+            string partType,
+            List<List<double>> profile,
+            double height,
+            List<double> position,
+            UnconstrainedContext context)
+        {
+            var bounds = GetProfileBounds(profile);
+            var width = Math.Max(1.0, bounds.Item3 - bounds.Item1);
+            var panelHeight = Math.Max(1.0, bounds.Item4 - bounds.Item2);
+
+            var creator = new BlockCreator();
+            creator.Length = ToExtent(height);
+            creator.Width = ToExtent(width);
+            creator.Height = ToExtent(panelHeight);
+
+            var block = context.CreatePart(creator);
+            if (block == null)
+            {
+                throw new InvalidOperationException("Extrusion fallback block creation returned null");
+            }
+
+            var blockId = block.GetHashCode().ToString();
+            var attachInfo = TryAttachToMainAssembly(block, context);
+            var validation = BuildCreationValidation(block, context);
+            MergeValidation(validation, attachInfo);
+            WriteValidationLog("CreateExtrusionFallback", validation);
+
+            var result = new Dictionary<string, object>(StringComparer.OrdinalIgnoreCase);
+            result["success"] = true;
+            result["part_id"] = blockId;
+            result["part_type"] = partType + " (fallback block)";
+            result["parameters"] = new Dictionary<string, object>
+            {
+                { "width", width },
+                { "height", panelHeight },
+                { "depth", height },
+            };
+            result["position"] = position;
+            result["validation"] = validation;
+            result["message"] = string.Format("Fallback block created for part type {0}", partType);
+            return result;
+        }
+
+        private static Tuple<double, double, double, double> GetProfileBounds(List<List<double>> profile)
+        {
+            var minX = double.MaxValue;
+            var minY = double.MaxValue;
+            var maxX = double.MinValue;
+            var maxY = double.MinValue;
+
+            foreach (var point in profile)
+            {
+                if (point == null || point.Count < 2)
+                {
+                    continue;
+                }
+
+                minX = Math.Min(minX, point[0]);
+                minY = Math.Min(minY, point[1]);
+                maxX = Math.Max(maxX, point[0]);
+                maxY = Math.Max(maxY, point[1]);
+            }
+
+            if (minX == double.MaxValue || minY == double.MaxValue)
+            {
+                return new Tuple<double, double, double, double>(0, 0, 1, 1);
+            }
+
+            return new Tuple<double, double, double, double>(minX, minY, maxX, maxY);
+        }
+
+        private static Dictionary<string, object> BuildCreationValidation(object created, UnconstrainedContext context)
+        {
+            var validation = new Dictionary<string, object>(StringComparer.OrdinalIgnoreCase);
+            if (created == null)
+            {
+                validation["created"] = false;
+                return validation;
+            }
+
+            var createdId = created.GetHashCode().ToString();
+            validation["created"] = true;
+            validation["id"] = createdId;
+            validation["created_type"] = created.GetType().FullName;
+
+            var rootAssembly = GetRootAssembly(context);
+            validation["main_assembly_present"] = rootAssembly != null;
+            if (rootAssembly != null)
+            {
+                validation["main_assembly_type"] = rootAssembly.GetType().FullName;
+                validation["in_main_assembly"] = FindNodeById(rootAssembly, createdId) != null;
+            }
+            else
+            {
+                validation["in_main_assembly"] = false;
+                validation["main_assembly_missing"] = true;
+            }
+
+            var isValid = GetBoolProperty(created, "IsValid");
+            if (isValid.HasValue)
+            {
+                validation["is_valid"] = isValid.Value;
+            }
+
+            var hasErrors = GetBoolProperty(created, "HasErrors");
+            if (hasErrors.HasValue)
+            {
+                validation["has_errors"] = hasErrors.Value;
+            }
+
+            var isFailed = GetBoolProperty(created, "IsFailed");
+            if (isFailed.HasValue)
+            {
+                validation["is_failed"] = isFailed.Value;
+            }
+
+            var featureState = GetStringProperty(created, "FeatureState");
+            if (!string.IsNullOrWhiteSpace(featureState))
+            {
+                validation["feature_state"] = featureState;
+            }
+
+            var state = GetStringProperty(created, "State");
+            if (!string.IsNullOrWhiteSpace(state))
+            {
+                validation["state"] = state;
+            }
+
+            var status = GetStringProperty(created, "Status");
+            if (!string.IsNullOrWhiteSpace(status))
+            {
+                validation["status"] = status;
+            }
+
+            var error = GetStringProperty(created, "Error");
+            if (!string.IsNullOrWhiteSpace(error))
+            {
+                validation["error"] = error;
+            }
+
+            var errorMessage = GetStringProperty(created, "ErrorMessage");
+            if (!string.IsNullOrWhiteSpace(errorMessage))
+            {
+                validation["error_message"] = errorMessage;
+            }
+
+            var lastError = GetStringProperty(created, "LastError");
+            if (!string.IsNullOrWhiteSpace(lastError))
+            {
+                validation["last_error"] = lastError;
+            }
+
+            return validation;
+        }
+
+        private static void WriteValidationLog(string label, Dictionary<string, object> validation)
+        {
+            if (validation == null)
+            {
+                return;
+            }
+
+            WriteLog(string.Format("{0} validation={1}", label, Serializer.Serialize(validation)));
+        }
+
+        private static void MergeValidation(Dictionary<string, object> validation, Dictionary<string, object> extra)
+        {
+            if (validation == null || extra == null)
+            {
+                return;
+            }
+
+            foreach (var entry in extra)
+            {
+                validation[entry.Key] = entry.Value;
+            }
+        }
+
+        private static bool IsValidationFailure(Dictionary<string, object> validation)
+        {
+            if (validation == null)
+            {
+                return false;
+            }
+
+            object value;
+            if (validation.TryGetValue("is_valid", out value) && value is bool)
+            {
+                return !(bool)value;
+            }
+
+            var status = GetValidationText(validation, "status");
+            var state = GetValidationText(validation, "state");
+            var featureState = GetValidationText(validation, "feature_state");
+            var error = GetValidationText(validation, "error");
+
+            return ContainsFailureToken(status)
+                || ContainsFailureToken(state)
+                || ContainsFailureToken(featureState)
+                || ContainsFailureToken(error);
+        }
+
+        private static string GetValidationText(Dictionary<string, object> validation, string key)
+        {
+            object value;
+            if (!validation.TryGetValue(key, out value) || value == null)
+            {
+                return string.Empty;
+            }
+            return value.ToString();
+        }
+
+        private static bool ContainsFailureToken(string value)
+        {
+            if (string.IsNullOrWhiteSpace(value))
+            {
+                return false;
+            }
+
+            var text = value.ToLowerInvariant();
+            return text.Contains("error")
+                || text.Contains("invalid")
+                || text.Contains("not possible")
+                || text.Contains("failed")
+                || text.Contains("failure");
         }
 
         private static int? GetCollectionCount(object target)

@@ -1,6 +1,6 @@
 # Session Handoff
 
-**Last Updated**: 2026-01-20 (Session 22) | **Current Phase**: 3 (Live Integration Testing)
+**Last Updated**: 2026-01-20 (Session 23) | **Current Phase**: 3 (Live Integration Testing)
 
 ---
 
@@ -11,10 +11,10 @@
 | Phase 0 | COMPLETE | Environment setup done |
 | Phase 1 | COMPLETE | Tasks 1.1-1.4 done |
 | Phase 2 | COMPLETE | All tool tasks done: 2.1, 2.1a-b, 2.2a-c. 11 tools, 89% coverage |
-| Phase 3 | IN PROGRESS | Tasks 2.3, 2.4 done. 2.5 awaiting active main assembly (sidecar reachable in-process) |
+| Phase 3 | IN PROGRESS | Tasks 2.3, 2.4 done. 2.5 in progress (sidecar reachable in-process; main assembly now active) |
 
 **Active Task**: Task 2.5 - Live Integration Testing (PARTIAL BLOCK)
-**Blocker**: Geometry via sidecar sweep shows success but HiCAD Feature tree reports "Sweep-creation not possible" for beams. Need to switch beam to a simple block fallback and retest; sidecar logging added. RAG + MCP working; UI runs on qwen3-4b-instruct-2507.
+**Blocker**: Sweep-based tools still fail in the HiCAD Feature Tree ("Sweep-creation not possible" / "Part could not be generated"), even when sidecar reports success. Parts are not attaching under Main Assembly; attach methods not found. Suspect order-of-operations/edge selection is required for sweeps. RAG + MCP working; UI runs on qwen3-4b-instruct-2507.
 **Orchestrator**: Codex GPT-5.2
 
 ---
@@ -32,14 +32,14 @@
 | 2.2c File Tools | Codex | A (93.05%) | COMPLETE |
 | 2.3 Agent Integration | Gemini 3 Pro | A (93.25%) | COMPLETE |
 | 2.4 RAG Configuration | Sonnet 4.5 + User | A (95%) | COMPLETE |
-| 2.5 Live Integration | Codex GPT-5.2 | TBD | IN PROGRESS - waiting for active main assembly |
+| 2.5 Live Integration | Codex GPT-5.2 | TBD | IN PROGRESS - main assembly active; sweep + assembly attach still failing |
 
 ---
 
 ## TASK 2.5 - LIVE INTEGRATION TESTING (IN PROGRESS)
 
 **Assigned**: Codex GPT-5.2 (Interim Project Orchestrator)
-**Status**: In progress (external process still blocked; in-process sidecar reachable but awaiting active main assembly)
+**Status**: In progress (external process still blocked; in-process sidecar reachable; main assembly active)
 **Started**: 2026-01-18
 
 ### What Was Fixed / Verified
@@ -63,7 +63,8 @@
 - Verified in-process sidecar communication from HiCAD (`ping`/`active_scene_status`) and non-destructive tool route (`hicad_query_parts` -> count=0); main assembly still absent.
 
 ### Current Critical Blocker
-- Sidecar beam sweep returns success but HiCAD Feature tree shows "Sweep-creation not possible" (geometry rejection). Sidecar logging shows success; need to change beam to block fallback.
+- Sweep-based creators still yield HiCAD Feature Tree errors ("Sweep-creation not possible"/"Part could not be generated"); likely missing edge selection/order-of-operations in the in-process sequence.
+- Created parts are not attaching under Main Assembly; reflection-based attach attempts return `attach_method_not_found`.
 - Pipe host occasionally hits "All pipe instances are busy" if multiple hosts load; ensure only one sidecar DLL is loaded.
 - External-process path still avoided; focus remains on in-process sidecar.
 
@@ -74,8 +75,8 @@
 4. Run agent integration tests - DONE (tool discovery passes, LLM invocation skipped)
 5. Test RAG retrieval with live queries - DONE (13/13 passing)
 6. Test version tools (3) - PARTIAL (version/session ok via COM; assemblies listed ok)
-7. Test geometry tools (3) - PARTIAL (sidecar reachability ok; beam sweep rejected in Feature tree; box creation succeeds)
-8. Test data query tools (3) - PENDING (assembly traversal still not returning parts)
+7. Test geometry tools (3) - PARTIAL (box + extrusion succeed; sweeps rejected in Feature Tree)
+8. Test data query tools (3) - PARTIAL (main assembly visible; created parts not attached)
 9. Test file I/O tools (2) - PENDING (export works; import not retested live)
 10. Test end-to-end workflow - NOT STARTED
 11. Test error handling and recovery - PARTIAL (errors captured, no recovery path)
@@ -264,4 +265,19 @@
 
 ---
 
-**End of Handoff** | Updated 2026-01-20 (Session 22) | Orchestrator: Codex GPT-5.2
+## RECENT CHANGES (Session 23)
+
+- Added post-create validation + fallback handling in sidecar: sweeps/extrusions now log validity and can fall back to block creation when invalid.
+- Fixed extrusion sweepline to use 3 points (eliminates `PointList must contain at least 3 points` in sidecar).
+- Added reflection-based attach attempts to Main Assembly + extra validation fields (`HasErrors`, `IsFailed`, `ErrorMessage`, `LastError`) with detailed log output.
+- Alternated DLL deployment between `C:\HiCAD\Script\Utilities\McpSidecarScript.dll` and `C:\HiCAD\Script\Utilities\McpSidecarScript_validating.dll` to avoid lock contention.
+- Live tests: main assembly confirmed active; box + extrusion panels created successfully; sweeps still show Feature Tree errors; created parts are not attaching under Main Assembly (`attach_method_not_found`).
+
+### Tests / Validation
+- `HICAD_SIDECAR_MODE=force` diagnostics pass (ping + active_scene_status).
+- Sidecar tool calls: `hicad_create_part` (box + extrusion) success; `hicad_create_beam` success per sidecar but Feature Tree error persists.
+- Data tools now see Main Assembly but no child parts (attachment failing).
+
+---
+
+**End of Handoff** | Updated 2026-01-20 (Session 23) | Orchestrator: Codex GPT-5.2

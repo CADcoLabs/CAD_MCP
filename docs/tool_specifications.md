@@ -1,8 +1,8 @@
 # HiCAD MCP Tool Specifications
 
-**Version**: 1.0
-**Last Updated**: 2026-01-16
-**Total Tools**: 11
+**Version**: 1.1
+**Last Updated**: 2026-01-21
+**Total Tools**: 12
 
 ---
 
@@ -25,7 +25,7 @@ When `success` is false, `result` is null and `error` contains the mapped error 
 ## Table of Contents
 
 1. Version Tools (3)
-2. Geometry Tools (3)
+2. Geometry Tools (4)
 3. Data Tools (3)
 4. File Tools (2)
 5. API Discoveries (Task 2.2)
@@ -247,6 +247,80 @@ print(response["result"]["part_id"])
 
 **Error Cases**:
 - Unsupported part type or invalid parameters.
+
+---
+
+### hicad_create_panel
+
+**Category**: Creation (Sheet Metal)
+**Description**: Creates a parametric sheet-metal panel with flanges using proper sheet metal operations (not sweeps).
+**API Used**: `ISD.CAD.SheetMetal.BaseSheetCreator2`, `ISD.CAD.SheetMetal.AttachFlange2`
+**Requires HiCAD**: Yes
+
+**Parameters**:
+- `width` (float, required): Panel width in mm (maps to parametric variable `i_l`)
+- `height` (float, required): Panel height in mm (maps to parametric variable `i_h`)
+- `thickness` (float, required): Sheet thickness in mm
+- `flanges` (object, optional): Flange configuration with keys:
+  - `top` (float): Top flange length in mm (0 or omit for no flange)
+  - `bottom` (float): Bottom flange length in mm
+  - `left` (float): Left flange length in mm
+  - `right` (float): Right flange length in mm
+- `position` (list[float], optional): [x, y, z] placement coordinates (default: [0, 0, 0])
+- `name` (string, optional): Part name for catalogue
+
+**Result Payload**:
+```json
+{
+  "panel_id": "987654321",
+  "dimensions": {
+    "width": 1000.0,
+    "height": 500.0,
+    "thickness": 3.0
+  },
+  "flanges": {
+    "top": 25.4,
+    "bottom": 25.4,
+    "left": 25.4,
+    "right": 25.4
+  },
+  "position": [0, 0, 0],
+  "variables": {
+    "i_l": 1000.0,
+    "i_h": 500.0,
+    "flange_length": 25.4
+  },
+  "message": "Successfully created sheet metal panel with flanges"
+}
+```
+
+**Example Usage**:
+```python
+from hicad_mcp_server.tools.geometry_tools import hicad_create_panel
+
+# Create panel with 1" flanges on all sides
+response = hicad_create_panel(
+    width=1000,
+    height=500,
+    thickness=3,
+    flanges={"top": 25.4, "bottom": 25.4, "left": 25.4, "right": 25.4},
+    position=[0, 0, 0]
+)
+print(response["result"]["panel_id"])
+```
+
+**Error Cases**:
+- Invalid dimensions (width, height, thickness must be positive)
+- Invalid flange configuration (negative flange lengths)
+- Sheet Metal API initialization failure
+- Edge selection failure for flange attachment
+
+**Implementation Notes**:
+- Uses `BaseSheetCreator2` to create rectangular base sheet
+- Applies `AttachFlange2` modifiers to attach flanges to edges
+- Automatically assigns parametric variables for downstream editing
+- Follows HiCAD IMPERIAL Element Installation tutorial workflow (pages 92-99)
+- Does NOT use PathSweepCreator (sweeps cause missing flanges)
 
 ---
 

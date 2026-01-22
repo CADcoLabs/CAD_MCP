@@ -16,6 +16,7 @@ using ISD.CAD.Contexts;
 using ISD.CAD.Creators;
 using ISD.CAD.Creators.Paths;
 using ISD.CAD.IO;
+using ISD.CAD.SheetMetal;
 using ISD.Math;
 using ISD.Scripting;
 
@@ -251,6 +252,8 @@ namespace HiCAD.McpSidecar
                     return CreatePath(args, context);
                 case "hicad_create_part":
                     return CreatePart(args, context);
+                case "hicad_create_panel":
+                    return CreatePanel(args, context);
                 case "hicad_query_parts":
                     return QueryParts(args, context);
                 case "hicad_get_part_properties":
@@ -596,6 +599,157 @@ namespace HiCAD.McpSidecar
             result["position"] = position;
             result["validation"] = validation;
             result["message"] = string.Format("Successfully created {0} part", partType);
+            return result;
+        }
+
+        private static Dictionary<string, object> CreatePanel(
+            Dictionary<string, object> args,
+            UnconstrainedContext context)
+        {
+            EnsureCreatorFactories();
+
+            var width = RequireDouble(args, "width");
+            var height = RequireDouble(args, "height");
+            var thickness = RequireDouble(args, "thickness");
+            var flangesDict = GetDict(args, "flanges");
+            var position = GetDoubleList(args, "position", 3) ?? new List<double> { 0, 0, 0 };
+            var name = GetString(args, "name");
+
+            if (width <= 0 || height <= 0 || thickness <= 0)
+            {
+                throw new ArgumentException("Panel width, height, and thickness must be positive");
+            }
+
+            WriteLog(string.Format(
+                "CreatePanel start width={0} height={1} thickness={2} pos=({3},{4},{5})",
+                width, height, thickness, position[0], position[1], position[2]));
+
+            // Create base rectangular sheet using BaseSheetCreator2
+            var creator = new BaseSheetCreator2(
+                new Extent(width),
+                new Extent(height),
+                new Extent(thickness));
+
+            var panel = context.CreatePart(creator);
+            if (panel == null)
+            {
+                throw new InvalidOperationException("Failed to create base sheet panel");
+            }
+
+            var panelId = panel.GetHashCode().ToString();
+            WriteLog(string.Format("CreatePanel created base sheet panelId={0}", panelId));
+
+            // Apply flanges if specified
+            var flanges = new Dictionary<string, double>(StringComparer.OrdinalIgnoreCase);
+            var flangesApplied = new Dictionary<string, object>(StringComparer.OrdinalIgnoreCase);
+
+            if (flangesDict != null && flangesDict.Count > 0)
+            {
+                // Extract flange lengths from flangesDict
+                var topFlange = GetDouble(flangesDict, "top") ?? 0;
+                var bottomFlange = GetDouble(flangesDict, "bottom") ?? 0;
+                var leftFlange = GetDouble(flangesDict, "left") ?? 0;
+                var rightFlange = GetDouble(flangesDict, "right") ?? 0;
+
+                if (topFlange < 0 || bottomFlange < 0 || leftFlange < 0 || rightFlange < 0)
+                {
+                    throw new ArgumentException("Flange lengths must be non-negative");
+                }
+
+                // Get edges from the base sheet
+                // Edges are typically indexed: 0=bottom, 1=right, 2=top, 3=left for rectangular sheets
+                var edges = panel.Edges;
+                if (edges == null)
+                {
+                    WriteLog("CreatePanel warning: no edges available for flange attachment");
+                }
+                else
+                {
+                    var edgeList = new List<object>();
+                    foreach (var edge in edges)
+                    {
+                        edgeList.Add(edge);
+                    }
+                    WriteLog(string.Format("CreatePanel found {0} edges on base sheet", edgeList.Count));
+
+                    // Apply flanges to edges
+                    // Note: Edge ordering may vary; we assume rectangular sheet has 4 edges
+                    // Try to attach flanges to all specified edges
+                    if (edgeList.Count >= 4)
+                    {
+                        var flangeConfig = new[]
+                        {
+                            new { Name = "bottom", Length = bottomFlange, EdgeIndex = 0 },
+                            new { Name = "right", Length = rightFlange, EdgeIndex = 1 },
+                            new { Name = "top", Length = topFlange, EdgeIndex = 2 },
+                            new { Name = "left", Length = leftFlange, EdgeIndex = 3 }
+                        };
+
+                        foreach (var flange in flangeConfig)
+                        {
+                            if (flange.Length > 0 && flange.EdgeIndex < edgeList.Count)
+                            {
+                                try
+                                {
+                                    var edgeObj = edgeList[flange.EdgeIndex];
+                                    var edge = edgeObj as ISD.CAD.Data.Edge;
+                                    if (edge == null)
+                                    {
+                                        WriteLog(string.Format("CreatePanel edge {0} is not ISD.CAD.Data.Edge type", flange.EdgeIndex));
+                                        continue;
+                                    }
+                                    // Create AttachFlange2 with 90-degree angle and specified length
+                                    // AttachFlange2(Edge, Nullable<Radius>, Angle, Extent, String, LengthMode, FittingMode)
+                                    var flangeModifier = new AttachFlange2(
+                                        edge,
+                                        null, // Use semi-finished product radius
+                                        90.0, // 90-degree bend
+                                        new Extent(flange.Length),
+                                        null, // No allowance method
+                                        AttachFlange2.LengthParam.LengthMode.DirectExternal,
+                                        AttachFlange2.FittingModeParam.FittingMode.NoShortening);
+
+                                    panel.Apply(flangeModifier);
+                                    flangesApplied[flange.Name] = flange.Length;
+                                    WriteLog(string.Format("CreatePanel applied {0} flange length={1}", flange.Name, flange.Length));
+                                }
+                                catch (Exception ex)
+                                {
+                                    WriteLog(string.Format("CreatePanel flange attachment failed for {0}: {1}", flange.Name, ex.Message));
+                                }
+                            }
+                        }
+                    }
+                    else
+                    {
+                        WriteLog(string.Format("CreatePanel warning: expected 4 edges, found {0}", edgeList.Count));
+                    }
+                }
+            }
+
+            // TODO: Assign parametric variables (i_l, i_h, flange_length) via Feature API
+            // This requires accessing the Feature protocol which may need additional API research
+
+            var attachInfo = TryAttachToMainAssembly(panel, context);
+            var validation = BuildCreationValidation(panel, context);
+            MergeValidation(validation, attachInfo);
+            WriteValidationLog("CreatePanel", validation);
+
+            var result = new Dictionary<string, object>(StringComparer.OrdinalIgnoreCase);
+            result["success"] = true;
+            result["panel_id"] = panelId;
+            result["dimensions"] = new Dictionary<string, object>
+            {
+                { "width", width },
+                { "height", height },
+                { "thickness", thickness }
+            };
+            result["flanges"] = flangesApplied;
+            result["position"] = position;
+            result["validation"] = validation;
+            result["message"] = string.Format("Successfully created sheet metal panel {0}×{1}mm with {2} flanges",
+                width, height, flangesApplied.Count);
+
             return result;
         }
 

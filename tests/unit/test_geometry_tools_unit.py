@@ -245,3 +245,65 @@ def test_create_part_extrusion_success(monkeypatch):
 
     assert result["success"] is True
     assert result["result"]["part_id"] == "456"
+
+
+def test_create_panel_negative_width():
+    result = geometry_tools.hicad_create_panel(width=-100, height=500, thickness=3)
+    assert result["success"] is False
+    assert result["error"]["error_code"] == "hicad_validation_error"
+
+
+def test_create_panel_negative_height():
+    result = geometry_tools.hicad_create_panel(width=1000, height=-500, thickness=3)
+    assert result["success"] is False
+    assert result["error"]["error_code"] == "hicad_validation_error"
+
+
+def test_create_panel_negative_thickness():
+    result = geometry_tools.hicad_create_panel(width=1000, height=500, thickness=-3)
+    assert result["success"] is False
+    assert result["error"]["error_code"] == "hicad_validation_error"
+
+
+def test_create_panel_invalid_position():
+    result = geometry_tools.hicad_create_panel(
+        width=1000, height=500, thickness=3, position=[0, 0]
+    )
+    assert result["success"] is False
+    assert result["error"]["error_code"] == "hicad_validation_error"
+
+
+def test_create_panel_negative_flange_length():
+    result = geometry_tools.hicad_create_panel(
+        width=1000, height=500, thickness=3, flanges={"top": -25.4}
+    )
+    assert result["success"] is False
+    assert result["error"]["error_code"] == "hicad_validation_error"
+
+
+def test_create_panel_invalid_flange_side():
+    result = geometry_tools.hicad_create_panel(
+        width=1000, height=500, thickness=3, flanges={"front": 25.4}
+    )
+    assert result["success"] is False
+    assert result["error"]["error_code"] == "hicad_validation_error"
+
+
+def test_create_panel_prefers_sidecar(monkeypatch):
+    class _Router:
+        def execute_tool(self, _tool_name, _args, **_kwargs):
+            return {"panel_id": "sidecar_panel"}
+
+    class _FailContextManager:
+        def __init__(self, *_args, **_kwargs):
+            raise AssertionError("Context manager should not be used when sidecar returns")
+
+    monkeypatch.setattr(geometry_tools, "get_sidecar_router", lambda: _Router())
+    monkeypatch.setattr(geometry_tools, "HiCADContextManager", _FailContextManager)
+
+    result = geometry_tools.hicad_create_panel(
+        width=1000, height=500, thickness=3, flanges={"top": 25.4}
+    )
+
+    assert result["success"] is True
+    assert result["result"]["panel_id"] == "sidecar_panel"

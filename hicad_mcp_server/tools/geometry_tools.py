@@ -357,6 +357,139 @@ def hicad_create_part(part_type: str, parameters: Dict[str, Any],
     return handle_hicad_operation(operation)
 
 
+def hicad_create_panel(width: float, height: float, thickness: float,
+                      flanges: Optional[Dict[str, float]] = None,
+                      position: Optional[List[float]] = None,
+                      name: Optional[str] = None) -> Dict[str, Any]:
+    """Create a parametric sheet-metal panel with flanges in HiCAD."""
+    if position is None:
+        position = [0, 0, 0]
+    if flanges is None:
+        flanges = {}
+
+    def operation():
+        _ensure_creators_loaded()
+
+        # Validate parameters
+        if width <= 0 or height <= 0 or thickness <= 0:
+            raise ValueError("Panel width, height, and thickness must be positive")
+        if len(position) != 3:
+            raise ValueError("Position must have exactly 3 coordinates [x, y, z]")
+
+        # Validate flange lengths
+        for side, length in flanges.items():
+            if length < 0:
+                raise ValueError(f"Flange length for {side} must be non-negative")
+            if side.lower() not in ['top', 'bottom', 'left', 'right']:
+                raise ValueError(f"Invalid flange side: {side}. Must be 'top', 'bottom', 'left', or 'right'")
+
+        # Try sidecar first (preferred path for sheet metal operations)
+        sidecar_result = _maybe_sidecar_result(
+            "hicad_create_panel",
+            {
+                "width": width,
+                "height": height,
+                "thickness": thickness,
+                "flanges": flanges,
+                "position": position,
+                "name": name,
+            },
+        )
+        if sidecar_result is not None:
+            return sidecar_result
+
+        # Fallback: Direct API (requires ISD.CAD.SheetMetal assembly)
+        # Note: Sheet metal operations are complex and best handled by sidecar
+        # This fallback provides basic functionality only
+        ctx_mgr = HiCADContextManager(_connection_manager)
+
+        try:
+            context = ctx_mgr.create_unconstrained_context()
+            if not context:
+                raise Exception("Could not create HiCAD context for panel creation")
+
+            ctx_mgr.begin_context(context)
+
+            try:
+                # Load sheet metal creators
+                try:
+                    clr.AddReference("ISD.CAD.SheetMetal")
+                    from ISD.CAD.SheetMetal import BaseSheetCreator2, AttachFlange2
+                except Exception as e:
+                    raise RuntimeError(f"Failed to load sheet metal assembly: {e}") from e
+
+                # Create base rectangular sheet
+                creator = BaseSheetCreator2(
+                    _to_oriented_extent(width),
+                    _to_oriented_extent(height),
+                    _to_oriented_extent(thickness)
+                )
+
+                panel = context.CreatePart(creator)
+                if not panel:
+                    raise Exception("Failed to create base sheet panel")
+
+                panel_id = str(panel.GetHashCode()) if hasattr(panel, 'GetHashCode') else str(panel)
+                flanges_applied = {}
+
+                # Apply flanges if specified
+                if flanges and hasattr(panel, 'Edges') and panel.Edges:
+                    edges = list(panel.Edges)
+                    logger.info(f"Found {len(edges)} edges on base sheet")
+
+                    # Map flange sides to edge indices (assumes rectangular sheet)
+                    # Edge ordering: 0=bottom, 1=right, 2=top, 3=left
+                    flange_config = {
+                        'bottom': (0, flanges.get('bottom', 0)),
+                        'right': (1, flanges.get('right', 0)),
+                        'top': (2, flanges.get('top', 0)),
+                        'left': (3, flanges.get('left', 0))
+                    }
+
+                    for side, (edge_idx, length) in flange_config.items():
+                        if length > 0 and edge_idx < len(edges):
+                            try:
+                                edge = edges[edge_idx]
+                                # Create AttachFlange2 with 90-degree angle
+                                flange_modifier = AttachFlange2(
+                                    edge,
+                                    None,  # Use semi-finished product radius
+                                    90.0,  # 90-degree bend
+                                    _to_oriented_extent(length),
+                                    None,  # No allowance method
+                                    AttachFlange2.LengthParam.LengthMode.EntireLength,
+                                    AttachFlange2.FittingModeParam.FittingMode.Automatic
+                                )
+                                panel.Apply(flange_modifier)
+                                flanges_applied[side] = length
+                                logger.info(f"Applied {side} flange with length {length}mm")
+                            except Exception as e:
+                                logger.warning(f"Failed to apply {side} flange: {e}")
+
+                return {
+                    "success": True,
+                    "panel_id": panel_id,
+                    "dimensions": {
+                        "width": width,
+                        "height": height,
+                        "thickness": thickness
+                    },
+                    "flanges": flanges_applied,
+                    "position": position,
+                    "message": f"Successfully created sheet metal panel {width}×{height}mm with {len(flanges_applied)} flanges"
+                }
+
+            finally:
+                ctx_mgr.end_context()
+                ctx_mgr.cleanup_contexts()
+
+        except Exception as e:
+            logger.error(f"Error creating panel: {e}")
+            raise
+
+    return handle_hicad_operation(operation)
+
+
 def register_geometry_tools(mcp: FastMCP, connection_manager: HiCADConnectionManager):
     """
     Register geometry creation tools with the MCP server.
@@ -384,5 +517,10 @@ def register_geometry_tools(mcp: FastMCP, connection_manager: HiCADConnectionMan
         name="hicad_create_part",
         description="Create a basic part in HiCAD from parameters"
     )(hicad_create_part)
+
+    mcp.tool(
+        name="hicad_create_panel",
+        description="Create a parametric sheet-metal panel with flanges in HiCAD"
+    )(hicad_create_panel)
 
     logger.info("Geometry tools registered successfully")

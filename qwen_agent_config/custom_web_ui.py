@@ -28,6 +28,7 @@ html, body {
   height: 100%;
   margin: 0;
   overflow: hidden !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 }
 
 .gradio-container,
@@ -48,6 +49,7 @@ html, body {
   overflow: hidden;
   min-height: 0;
   align-items: stretch;
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
 }
 
 .chat-column {
@@ -56,15 +58,21 @@ html, body {
   height: 100%;
   min-height: 0;
   gap: 0;
+  background: rgba(255, 255, 255, 0.02);
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
 }
+
 .chatbot-holder {
   flex: 1 1 auto;
   min-height: 0;
+  padding: 16px;
 }
+
 .chat-input-row {
   align-items: stretch;
   gap: 8px;
 }
+
 .chatbot-holder .gradio-container,
 .chatbot-holder .gr-box {
   height: 100%;
@@ -76,6 +84,9 @@ html, body {
   height: 100%;
   min-height: 0;
   overflow: auto;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 16px;
+  gap: 16px;
 }
 
 .chat-panel {
@@ -84,7 +95,12 @@ html, body {
   flex: 1 1 auto;
   min-height: 0;
   overflow: hidden;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
 }
+
 .chatbot-fixed-height {
   min-height: 200px;
 }
@@ -98,59 +114,115 @@ html, body {
 .chat-input {
   flex: 0 0 auto;
 }
+
 .input-row {
   align-items: center;
   gap: 8px;
-  padding: 4px 0 0 0;
+  padding: 12px 16px 16px 16px;
   flex: 0 0 auto;
+  background: rgba(255, 255, 255, 0.05);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
+
 .upload-btn button,
 .upload-btn .file-upload {
-  height: 42px;
+  height: 44px;
   min-width: 90px;
-  padding: 0 12px;
+  padding: 0 16px;
+  border-radius: 8px;
+  font-weight: 500;
+  font-size: 14px;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
 }
+
+.upload-btn button:hover,
+.upload-btn .file-upload:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+}
+
 .clear-btn button {
   min-width: 80px;
-  height: 42px;
-  padding: 0 12px;
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 8px;
+  font-weight: 500;
+  font-size: 14px;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
 }
+
+.clear-btn button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+}
+
 .send-btn button {
   min-width: 96px;
-  height: 42px;
-  padding: 0 14px;
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+.send-btn button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 8px rgba(0, 0, 0, 0.2);
+}
+
+.send-btn button:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
 }
 
 .status-wrapper {
-  padding: 0 0 8px 0;
+  padding: 0;
   width: 100%;
 }
 
 .status-bar {
   display: flex;
-  gap: 10px;
-  align-items: center;
-  flex-wrap: wrap;
+  flex-direction: column;
+  gap: 8px;
+  align-items: stretch;
   margin: 0;
 }
 
 .status-pill {
   display: flex;
   align-items: center;
-  gap: 8px;
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
-  border-radius: 10px;
-  padding: 8px 10px;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  padding: 12px 14px;
   min-width: 220px;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s ease;
+}
+
+.status-pill:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: translateX(2px);
 }
 
 .status-dot {
-  width: 10px;
-  height: 10px;
+  width: 12px;
+  height: 12px;
   border-radius: 9999px;
   display: inline-block;
+  box-shadow: 0 0 8px currentColor;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
 }
 
 .status-text {
@@ -162,57 +234,178 @@ html, body {
 .status-label {
   font-weight: 600;
   font-size: 14px;
-  color: #0f172a;
+  color: #f1f5f9;
+  letter-spacing: 0.01em;
 }
 
 .status-detail {
   font-size: 12px;
-  color: #475569;
-  line-height: 1.35;
+  color: #94a3b8;
+  line-height: 1.4;
 }
 
 .status-refresh-btn {
   align-self: center;
   margin-left: auto;
+  margin-top: 8px;
+}
+
+.status-refresh-btn button {
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 8px;
+  font-weight: 500;
+  font-size: 13px;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.status-refresh-btn button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
 }
 
 .token-counter {
-  font-size: 12px;
-  font-weight: 400;
+  font-size: 13px;
+  font-weight: 500;
   text-align: center;
-  padding: 0;
-  border: none;
-  background: transparent;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   margin: 0;
+  transition: all 0.3s ease;
 }
 
 .token-counter-row {
   display: flex;
   justify-content: center;
   width: 100%;
-  padding: 2px 0 0 0;
+  padding: 8px 16px 16px 16px;
   flex: 0 0 auto;
 }
 
 .token-counter.low {
-  color: #16a34a;
+  color: #4ade80;
+  background: rgba(74, 222, 128, 0.1);
+  border-color: rgba(74, 222, 128, 0.3);
 }
 
 .token-counter.medium {
-  color: #ca8a04;
+  color: #fbbf24;
+  background: rgba(251, 191, 36, 0.1);
+  border-color: rgba(251, 191, 36, 0.3);
 }
 
 .token-counter.high {
-  color: #dc2626;
+  color: #f87171;
+  background: rgba(248, 113, 113, 0.1);
+  border-color: rgba(248, 113, 113, 0.3);
+  animation: warning-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes warning-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
 }
 
 .model-selector-wrapper {
-  margin-bottom: 12px;
+  margin-bottom: 0;
+}
+
+.model-selector-wrapper > div {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  padding: 12px;
+  transition: all 0.2s ease;
+}
+
+.model-selector-wrapper > div:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.model-selector-wrapper label {
+  color: #f1f5f9;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.01em;
+}
+
+.model-selector-wrapper .info {
+  color: #94a3b8;
+  font-size: 12px;
 }
 
 .logos-info-section {
   text-align: center;
-  padding: 12px 0;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 20px 16px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  transition: all 0.3s ease;
+}
+
+.logos-info-section:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.15);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 12px -1px rgba(0, 0, 0, 0.15), 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.logo-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.mullets-logo {
+  max-width: 100%;
+  height: auto;
+  max-height: 80px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+  transition: all 0.3s ease;
+}
+
+.mullets-logo:hover {
+  transform: scale(1.05);
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+}
+
+.isd-logo {
+  max-width: 100%;
+  height: auto;
+  max-height: 55px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+  transition: all 0.3s ease;
+}
+
+.isd-logo:hover {
+  transform: scale(1.05);
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+}
+
+.agent-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #f1f5f9;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  margin-bottom: 4px;
+}
+
+.agent-subtitle {
+  font-size: 13px;
+  font-weight: 400;
+  color: #94a3b8;
+  line-height: 1.4;
 }
 """
 
@@ -810,16 +1003,22 @@ class HiCADWebUI:
         mullets_url = mullets_logo.as_uri() if mullets_logo.exists() else ""
         isd_url = isd_logo.as_uri() if isd_logo.exists() else ""
 
-        # Custom HTML with logos
-        html_content = '<div style="text-align: center; padding: 16px 0;">'
+        # Custom HTML with enhanced logo styling
+        html_content = '<div class="logos-info-section">'
 
-        if mullets_url:
-            html_content += f'<img src="{mullets_url}" alt="Mullets Aluminum" style="max-width: 100%; height: auto; max-height: 60px; margin-bottom: 8px; display: block;" />'
+        if mullets_url or isd_url:
+            html_content += '<div class="logo-container">'
 
-        if isd_url:
-            html_content += f'<img src="{isd_url}" alt="ISD Group HiCAD" style="max-width: 100%; height: auto; max-height: 50px; margin-bottom: 12px; display: block;" />'
+            if mullets_url:
+                html_content += f'<img src="{mullets_url}" alt="Mullets Aluminum" class="mullets-logo" />'
 
-        html_content += '<div style="font-size: 14px; font-weight: 500; color: #0f172a; line-height: 1.4;">HiCAD Assistant<br />AI assistant for HiCAD 2025 automation</div>'
+            if isd_url:
+                html_content += f'<img src="{isd_url}" alt="ISD Group HiCAD" class="isd-logo" />'
+
+            html_content += '</div>'
+
+        html_content += '<div class="agent-title">HiCAD Assistant</div>'
+        html_content += '<div class="agent-subtitle">AI assistant for HiCAD 2025 automation</div>'
         html_content += '</div>'
 
         return gr.HTML(html_content)

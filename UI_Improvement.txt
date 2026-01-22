@@ -1,0 +1,105 @@
+  ---                                                                                                                                              GLM 4.7 UI Enhancement Prompt                                                                                                                  
+                                                                                                                                                 
+  Project Context 
+  
+  You're improving a Gradio-based chat UI for HiCAD AI Assistant—a CAD automation tool. The interface connects to:
+  - Qwen LLM (local inference via LM Studio)
+  - MCP tools (HiCAD automation)
+  - RAG database (knowledge retrieval)
+  - HiCAD 2025 (CAD software)
+
+  Current State
+
+  - Main Layout: 9:3 split (left: chat, right: model selector + status panel + logos)
+  - Key Elements: Chatbot, text input, Upload/Clear/Send buttons, token counter, model selector, status indicators, logos
+  - Features: Token monitoring (32k limit), model switching, session clearing, RAG/MCP/Sidecar status probing
+  - Checkpoint Available: docs/checkpoints/custom_web_ui_session31_backup.py (pre-logo version)
+
+  ---
+  ✅ MUST PRESERVE
+
+  1. All Event Handlers & Callbacks
+    - add_text(), agent_run(), switch_model(), clear_history(), update_token_counter()
+    - Model selector change → clears conversation (intentional UX)
+    - Clear button instantly resets chat
+    - Send/Enter submit messages
+  2. Functional Components
+    - Chatbot display with avatar images
+    - Text input (1-4 line multiline)
+    - Upload button (file selection)
+    - Clear button (session reset)
+    - Send button (message submission)
+    - Token counter with color coding (green/yellow/red)
+    - Model selector dropdown
+    - Status pills (Database, MCP, HiCAD)
+    - Logo + agent info block
+    - Refresh status button
+  3. Core Logic
+    - Token counting: tiktoken with fallback to char/4
+    - Token thresholds: Green (<20k), Yellow (20k-28k), Red (>28k)
+    - Status probing: RAG availability, tool count, sidecar connection
+    - 32,768 token limit display
+    - Multi-agent support (if applicable)
+    - LLM error handling with helpful hints
+  4. Data Bindings
+    - History state management
+    - Model state tracking
+    - Agent factory reinitializations
+    - File upload integration
+
+  ---
+  🎨 FEEL FREE TO IMPROVE
+
+  Visual & UX Enhancements:
+  - CSS styling, color schemes, typography, spacing, shadows, borders
+  - Button appearance (size, shape, hover states, active states)
+  - Status indicator styling (dots, backgrounds, layouts)
+  - Token counter presentation (positioning, formatting, icon/emoji usage)
+  - Model selector styling
+  - Logo section appearance (sizing, alignment, spacing)
+  - Input field styling
+  - Responsive design improvements
+  - Accessibility (contrast, focus states, ARIA labels if applicable)
+  - Subtle animations/transitions (fade, pulse, etc.)
+  - Dark mode refinements (current: default Gradio dark theme)
+  - Component hover/active feedback
+  - Status pill styling enhancements
+  - Error message presentation
+
+  Potential Improvements:
+  - Better visual hierarchy
+  - Improved readability
+  - More intuitive status indicators (icons, labels, tooltips)
+  - Enhanced loading states
+  - Smoother transitions between states
+  - More polished button interactions
+  - Better spacing/layout balance
+  - Modern color palette while maintaining readability
+
+  ---
+  ⚠️ DO NOT
+
+  - Modify Python logic or event handlers
+  - Change callback signatures or data flow
+  - Remove any elements entirely
+  - Break responsive layout (9:3 chat/panel split should work at various window sizes)
+  - Alter token counting calculation
+  - Change model switching behavior
+  - Modify file upload mechanics
+  - Remove status probing functionality
+  - Break MCP/RAG/sidecar integration hooks
+
+  ---
+  Your Task
+
+  Enhance the Gradio UI in qwen_agent_config/custom_web_ui.py to:
+  1. Improve visual design while keeping all functionality intact
+  2. Make the interface more polished and intuitive
+  3. Enhance color scheme, typography, spacing, and component styling
+  4. Add subtle visual feedback (hover states, transitions, etc.)
+  5. Improve status indicator clarity
+  6. Maintain dark theme consistency
+  7. Ensure responsive layout works smoothly
+
+  Focus on making it look professional and modern while maintaining all core features. You have creative freedom on aesthetics but must preserve 
+  all callbacks and data flow exactly as-is.

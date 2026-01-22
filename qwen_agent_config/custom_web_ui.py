@@ -8,7 +8,7 @@ import os
 import pprint
 import re
 from pathlib import Path
-from typing import Dict, List, Optional, Union
+from typing import Dict, List, Optional, Union, Callable
 
 from qwen_agent import Agent, MultiAgentHub
 from qwen_agent.agents.user_agent import PENDING_USER_INPUT
@@ -55,7 +55,7 @@ html, body {
   flex-direction: column;
   height: 100%;
   min-height: 0;
-  gap: 4px;
+  gap: 0;
 }
 .chatbot-holder {
   flex: 1 1 auto;
@@ -86,8 +86,7 @@ html, body {
   overflow: hidden;
 }
 .chatbot-fixed-height {
-  height: calc(100vh - 180px);
-  min-height: 420px;
+  min-height: 200px;
 }
 
 .chat-panel .bubble-wrap,
@@ -102,12 +101,18 @@ html, body {
 .input-row {
   align-items: center;
   gap: 8px;
-  padding: 4px 0 6px 0;
+  padding: 4px 0 0 0;
+  flex: 0 0 auto;
 }
 .upload-btn button,
 .upload-btn .file-upload {
   height: 42px;
   min-width: 90px;
+  padding: 0 12px;
+}
+.clear-btn button {
+  min-width: 80px;
+  height: 42px;
   padding: 0 12px;
 }
 .send-btn button {
@@ -170,6 +175,45 @@ html, body {
   align-self: center;
   margin-left: auto;
 }
+
+.token-counter {
+  font-size: 12px;
+  font-weight: 400;
+  text-align: center;
+  padding: 0;
+  border: none;
+  background: transparent;
+  margin: 0;
+}
+
+.token-counter-row {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  padding: 2px 0 0 0;
+  flex: 0 0 auto;
+}
+
+.token-counter.low {
+  color: #16a34a;
+}
+
+.token-counter.medium {
+  color: #ca8a04;
+}
+
+.token-counter.high {
+  color: #dc2626;
+}
+
+.model-selector-wrapper {
+  margin-bottom: 12px;
+}
+
+.logos-info-section {
+  text-align: center;
+  padding: 12px 0;
+}
 """
 
 
@@ -191,10 +235,13 @@ def _load_base_css() -> str:
 class HiCADWebUI:
     """A customized chatbot UI for the HiCAD assistant."""
 
+    MAX_CONTEXT_TOKENS = 32768  # Qwen context window
+
     def __init__(
         self,
         agent: Union[Agent, MultiAgentHub, List[Agent]],
         chatbot_config: Optional[dict] = None,
+        agent_factory: Optional[Callable[[str], Union[Agent, MultiAgentHub]]] = None,
     ) -> None:
         chatbot_config = chatbot_config or {}
 
@@ -207,6 +254,9 @@ class HiCADWebUI:
         else:
             self.agent_list = [agent]
             self.agent_hub = None
+
+        self.agent_factory = agent_factory  # For reinitializing with different model
+        self.current_model = chatbot_config.get("current_model", "qwen3-vl-4b-thinking")
 
         user_name = chatbot_config.get("user.name", "user")
         self.user_config = {
@@ -247,6 +297,69 @@ class HiCADWebUI:
                 "suggestions.label", "Suggested prompts"
             ),
         }
+
+    def _estimate_tokens(self, history: List[Message]) -> int:
+        """Estimate token count from conversation history.
+
+        Uses tiktoken if available, otherwise falls back to char/4 approximation.
+        """
+        try:
+            import tiktoken
+            encoding = tiktoken.get_encoding("cl100k_base")  # GPT-4 tokenizer (similar to Qwen)
+
+            # Concatenate all message content
+            full_text = ""
+            for msg in history:
+                content = msg.get(CONTENT, [])
+                if isinstance(content, list):
+                    for item in content:
+                        if isinstance(item, dict) and "text" in item:
+                            full_text += item["text"] + "\n"
+                        elif isinstance(item, str):
+                            full_text += item + "\n"
+                elif isinstance(content, str):
+                    full_text += content + "\n"
+
+            # Add system prompt estimate (loaded from file)
+            system_prompt = getattr(self.agent_list[0], "system_message", "")
+            full_text = system_prompt + "\n" + full_text
+
+            return len(encoding.encode(full_text))
+        except ImportError:
+            # Fallback: rough approximation (1 token ≈ 4 chars)
+            full_text = ""
+            for msg in history:
+                content = msg.get(CONTENT, [])
+                if isinstance(content, list):
+                    for item in content:
+                        if isinstance(item, dict) and "text" in item:
+                            full_text += item["text"]
+                        elif isinstance(item, str):
+                            full_text += item
+                elif isinstance(content, str):
+                    full_text += content
+
+            system_prompt = getattr(self.agent_list[0], "system_message", "")
+            full_text = system_prompt + full_text
+
+            return len(full_text) // 4
+
+    def _render_token_counter(self, token_count: int) -> str:
+        """Render token counter with color coding."""
+        percentage = (token_count / self.MAX_CONTEXT_TOKENS) * 100
+
+        if token_count < 20000:
+            color_class = "low"
+        elif token_count < 28000:
+            color_class = "medium"
+        else:
+            color_class = "high"
+
+        return (
+            f'<div class="token-counter {color_class}">'
+            f'Tokens: {token_count:,} / {self.MAX_CONTEXT_TOKENS:,} ({percentage:.1f}%)'
+            f'</div>'
+        )
 
     """
     Run the chatbot.
@@ -345,6 +458,13 @@ class HiCADWebUI:
                                 show_label=False,
                                 scale=9,
                             )
+                            clear_btn = gr.Button(
+                                "Clear",
+                                variant="secondary",
+                                size="sm",
+                                scale=1,
+                                elem_classes="clear-btn",
+                            )
                             send_btn = gr.Button(
                                 "Send",
                                 variant="primary",
@@ -353,7 +473,26 @@ class HiCADWebUI:
                                 elem_classes="send-btn",
                             )
 
+                        with gr.Row(elem_classes="token-counter-row"):
+                            token_counter = gr.HTML(
+                                value=self._render_token_counter(0),
+                                elem_classes="token-counter",
+                            )
+
                     with gr.Column(scale=3, elem_classes="side-column"):
+                        # Model selector
+                        model_selector = gr.Dropdown(
+                            choices=[
+                                ("Qwen3 VL 4B Thinking (Default)", "qwen3-vl-4b-thinking"),
+                                ("Qwen3 4B Instruct (Faster)", "qwen3-4b-instruct-2507"),
+                            ],
+                            value=self.current_model,
+                            label="Model",
+                            info="Select LLM model (clears conversation)",
+                            interactive=True,
+                            elem_classes="model-selector-wrapper",
+                        )
+
                         status_html = gr.HTML(
                             value=self._render_status_html(self._probe_status()),
                             elem_classes="status-wrapper",
@@ -431,9 +570,29 @@ class HiCADWebUI:
                                 [chatbot, history],
                             )
                         chain.then(self.flushed, None, [input])
+                        chain.then(
+                            fn=self.update_token_counter,
+                            inputs=[history],
+                            outputs=[token_counter],
+                            queue=False,
+                        )
 
                     bind_send(input.submit)
                     bind_send(send_btn.click)
+
+                    clear_btn.click(
+                        fn=self.clear_history,
+                        inputs=None,
+                        outputs=[chatbot, history, token_counter],
+                        queue=False,
+                    )
+
+                    model_selector.change(
+                        fn=self.switch_model,
+                        inputs=[model_selector],
+                        outputs=[chatbot, history, token_counter, model_selector],
+                        queue=False,
+                    )
             demo.load(None)
 
         demo.queue(default_concurrency_limit=concurrency_limit).launch(
@@ -448,6 +607,58 @@ class HiCADWebUI:
             self._create_agent_info_block(agent_selector),
             self._create_agent_plugins_block(agent_selector),
         )
+
+    def clear_history(self):
+        """Clear chat history and reset the conversation."""
+        return [], [], self._render_token_counter(0)
+
+    def switch_model(self, selected_model: str):
+        """Switch to a different model and reinitialize agent."""
+        if not self.agent_factory:
+            logger.warning("Cannot switch models: agent_factory not provided")
+            return [], [], self._render_token_counter(0), selected_model
+
+        logger.info(f"Switching model to: {selected_model}")
+        try:
+            # Reinitialize agent with new model
+            new_agent = self.agent_factory(selected_model)
+
+            # Update agent list
+            if isinstance(new_agent, MultiAgentHub):
+                self.agent_list = [agent for agent in new_agent.nonuser_agents]
+                self.agent_hub = new_agent
+            elif isinstance(new_agent, list):
+                self.agent_list = new_agent
+                self.agent_hub = None
+            else:
+                self.agent_list = [new_agent]
+                self.agent_hub = None
+
+            # Update agent config
+            self.agent_config_list = [
+                {
+                    "name": agent.name,
+                    "avatar": self.user_config.get("avatar", get_avatar_image(agent.name)),
+                    "description": agent.description or "I'm a helpful assistant.",
+                }
+                for agent in self.agent_list
+            ]
+
+            self.current_model = selected_model
+            logger.info(f"Model switched successfully to {selected_model}")
+
+            # Clear conversation and reset token counter
+            return [], [], self._render_token_counter(0), selected_model
+
+        except Exception as exc:
+            logger.error(f"Failed to switch model: {exc}")
+            # Keep current model on error
+            return [], [], self._render_token_counter(0), self.current_model
+
+    def update_token_counter(self, history: List[Message]) -> str:
+        """Update token counter display based on current history."""
+        token_count = self._estimate_tokens(history)
+        return self._render_token_counter(token_count)
 
     def add_text(self, _input, _files, _chatbot, _history):
         text_value = _input if isinstance(_input, str) else getattr(_input, "text", "")
@@ -589,16 +800,29 @@ class HiCADWebUI:
 
     def _create_agent_info_block(self, agent_index=0):
         from qwen_agent.gui.gradio_dep import gr
+        from pathlib import Path
 
-        agent_config_interactive = self.agent_config_list[agent_index]
+        # Build custom HTML with logos instead of Qwen avatar
+        project_root = Path(__file__).resolve().parent.parent
+        mullets_logo = project_root / "docs" / "images" / "MulletsLogoSM.png"
+        isd_logo = project_root / "docs" / "images" / "ISD_Group_HiCAD-1A.png"
 
-        return gr.HTML(
-            format_cover_html(
-                bot_name=agent_config_interactive["name"],
-                bot_description=agent_config_interactive["description"],
-                bot_avatar=agent_config_interactive["avatar"],
-            )
-        )
+        mullets_url = mullets_logo.as_uri() if mullets_logo.exists() else ""
+        isd_url = isd_logo.as_uri() if isd_logo.exists() else ""
+
+        # Custom HTML with logos
+        html_content = '<div style="text-align: center; padding: 16px 0;">'
+
+        if mullets_url:
+            html_content += f'<img src="{mullets_url}" alt="Mullets Aluminum" style="max-width: 100%; height: auto; max-height: 60px; margin-bottom: 8px; display: block;" />'
+
+        if isd_url:
+            html_content += f'<img src="{isd_url}" alt="ISD Group HiCAD" style="max-width: 100%; height: auto; max-height: 50px; margin-bottom: 12px; display: block;" />'
+
+        html_content += '<div style="font-size: 14px; font-weight: 500; color: #0f172a; line-height: 1.4;">HiCAD Assistant<br />AI assistant for HiCAD 2025 automation</div>'
+        html_content += '</div>'
+
+        return gr.HTML(html_content)
 
     def _create_agent_plugins_block(self, agent_index=0):
         from qwen_agent.gui.gradio_dep import gr

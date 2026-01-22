@@ -700,9 +700,11 @@ namespace HiCAD.McpSidecar
                                     }
                                     // Create AttachFlange2 with 90-degree angle and specified length
                                     // AttachFlange2(Edge, Nullable<Radius>, Angle, Extent, String, LengthMode, FittingMode)
+                                    // Use explicit bend radius = 2x thickness (typical sheet metal practice)
+                                    var bendRadius = new ISD.BaseTypes.Radius(thickness * 2.0);
                                     var flangeModifier = new AttachFlange2(
                                         edge,
-                                        null, // Use semi-finished product radius
+                                        bendRadius, // Explicit bend radius instead of semi-finished product
                                         90.0, // 90-degree bend
                                         new Extent(flange.Length),
                                         null, // No allowance method

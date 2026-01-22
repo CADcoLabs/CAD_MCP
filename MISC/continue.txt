@@ -402,13 +402,78 @@ Add to system_prompt.txt after line 43:
 
 
 
+Excellent! The DLL has been compiled successfully with the bend radius fix. Here's what changed and how to test:
+                                                                                                                                                                   What Was Fixed                                                                                                                                                   
+  Problem: The code was passing null for the bend radius, expecting HiCAD to use a "semi-finished product" default. But HiCAD doesn't recognize our base sheet as
+   a semi-finished product, causing errors:
+  - "From semi-finished product" / "Sheet is not semi-finished product"
+  - "Edge is not adjacent to cover surface"
+  - "Action cannot be executed"
+
+  Solution: Now using an explicit bend radius = 2× thickness (standard sheet metal practice):
+  var bendRadius = new ISD.BaseTypes.Radius(thickness * 2.0);
+
+  Testing Steps
+
+  1. Copy the Updated DLL
+  copy "C:\Users\barrya\source\repos\CAD_MCP\hicad_mcp_server\prototypes\sidecar_addin\McpSidecarScript.dll" "C:\HiCAD\Script\Utilities\McpSidecarScript.dll"    
+
+  2. Restart HiCAD
+  - Close HiCAD completely
+  - Reopen HiCAD
+  - Open or create a document with a Main Assembly
+  - Load the updated DLL: Script menu → Load C:\HiCAD\Script\Utilities\McpSidecarScript.dll
+
+  3. Restart Gradio UI
+  demo_run.cmd
+
+  4. Test Panel Creation
+  Use the Clear button, then try:
+  Create an ACM panel exactly 70 inches wide by 36 inches tall with a thickness of 0.17 inches and 1 inch flanges on all four edges
+
+  Expected Result: Panel should now appear in HiCAD Feature Tree WITHOUT the errors:
+  - ✅ Bend radius should be calculated (2× thickness)
+  - ✅ Flanges should attach cleanly
+  - ✅ No "Action cannot be executed" error
+
+  Let me know if you still see the "Edge is not adjacent" or "Action cannot be executed" errors after this fix!
 
 
 
 
 
 
+● Perfect! I've updated SessionHandoff.md with comprehensive documentation of Session 29:
 
+  Key Updates Made:
+
+  Header Section:
+  - Updated to Session 29 (2026-01-22)
+  - Phase 3 progress: 60% → 70%
+  - Grade improved: C+ → B- (Panel creation working)
+
+  Status Changes:
+  - ✅ Natural language translation: RESOLVED (user successfully created panel)
+  - ✅ Panel creation via Qwen working
+  - ✅ Gradio Clear button added
+  - 🟡 Sheet metal parameters refinement: bend radius fixed, future parameters documented
+
+  New Session 29 Section Includes:
+  1. Gradio UI Enhancement - Clear button implementation
+  2. Panel Creation Issues - Feature Tree errors discovered
+  3. Bend Radius Fix - Changed from null (semi-finished product) to thickness × 2.0
+  4. DLL Compilation - Updated compile command with ISD.Utilities.dll
+  5. Future Sheet Metal Parameters - Documented upcoming needs:
+    - Fitting mode, allowance method, milling cutter data
+    - Process corner, joint, clearance, constraint
+
+  The documentation is now ready for your next session. When you return, you'll have clear context about:
+  - What was fixed (bend radius)
+  - How to deploy (copy DLL to HiCAD)
+  - What to test (70"×36" ACM panel with 1" flanges)
+  - What's coming next (additional sheet metal parameters)
+
+  Good luck with testing!
 
 
 

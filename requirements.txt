@@ -4,6 +4,7 @@
 # Core
 qwen-agent[gui,mcp,rag]>=0.0.31
 python-dotenv>=1.0.0
+tiktoken>=0.5.0  # Token counting for context window monitoring
 
 # HiCAD Integration
 pythonnet>=3.0.0  # .NET API integration (confirmed by Task 1.1)

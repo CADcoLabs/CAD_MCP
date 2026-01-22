@@ -84,21 +84,26 @@ def main() -> None:
     load_dotenv()
 
     model_server = _get_env("LM_STUDIO_URL", "http://localhost:1234/v1", fallback="LOCAL_LLM_HOST")
-    model_name = _get_env("LM_STUDIO_MODEL", "qwen3-4b-instruct-2507", fallback="QWEN_MODEL_NAME")
+    initial_model = _get_env("LM_STUDIO_MODEL", "qwen3-vl-4b-thinking", fallback="QWEN_MODEL_NAME")
     host = _get_env("QWEN_UI_HOST", "127.0.0.1")
     port = int(_get_env("QWEN_UI_PORT", "7860"))
     use_mcp = _get_env("HICAD_USE_MCP", "1") != "0"
 
-    _warn_if_llm_unreachable(model_server, model_name)
+    _warn_if_llm_unreachable(model_server, initial_model)
 
-    agent = create_agent(
-        model_server=model_server,
-        model_name=model_name,
-        use_rag=True,
-        use_mcp=use_mcp,
-        allow_mcp_failure=True,
-        verbose=True,
-    )
+    # Create agent factory for model switching
+    def agent_factory(model_name: str):
+        return create_agent(
+            model_server=model_server,
+            model_name=model_name,
+            use_rag=True,
+            use_mcp=use_mcp,
+            allow_mcp_failure=True,
+            verbose=True,
+        )
+
+    # Create initial agent
+    agent = agent_factory(initial_model)
 
     ui = HiCADWebUI(
         agent,
@@ -108,7 +113,9 @@ def main() -> None:
             "agent.selector.info": "Select an agent",
             "plugins.label": "Plugins",
             "suggestions.label": "Suggested prompts",
+            "current_model": initial_model,
         },
+        agent_factory=agent_factory,
     )
     ui.run(server_name=host, server_port=port)
 

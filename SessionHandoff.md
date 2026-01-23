@@ -1,33 +1,27 @@
 # Session Handoff
 
-**Last Updated**: 2026-01-22 (Session 32 - Logo Integration) | **Current Phase**: 3 (Live Integration Testing)
+**Last Updated**: 2026-01-22 (Session 34 - DLL Recompilation & Deployment) | **Current Phase**: 3 (Live Integration Testing)
 
 ---
 
 ## QUICK START (Next Session)
 
-**Session 32 completed**: Logo integration - replaced Qwen avatar with Mullets + ISD Group logos in right panel.
+**Session 34 completed**: Fixed compilation errors (missing API references), recompiled DLL, deployed with bend radius fix.
 
-**To Test Session 32 Features**:
+**To Test Session 34 Panel Fix**:
 ```bash
-# 1. Start Gradio UI: python qwen_agent_config/run_web_ui.py
-# 2. Check right panel (above Status section):
-#    - Mullets Aluminum logo (60px height)
-#    - ISD Group HiCAD logo (50px height)
-#    - "HiCAD Assistant - AI assistant for HiCAD 2025 automation" text
-# 3. Verify chat/status/model selector still work normally
-```
+# 1. RESTART HICAD (mandatory - DLL cached in memory)
 
-**To Test Session 29 Panel Fix**:
-```bash
-# 1. Deploy updated DLL
-copy hicad_mcp_server\prototypes\sidecar_addin\McpSidecarScript.dll C:\HiCAD\Script\Utilities\
+# 2. Start Gradio UI: python qwen_agent_config/run_web_ui.py
 
-# 2. Restart HiCAD
-
-# 3. Create panel via UI
+# 3. Test panel creation with flanges:
 #    "Create a 70 inch by 36 inch panel with 1 inch flanges"
-#    - Should create without bend radius errors
+#    Expected results:
+#    - Panel created in Feature Tree
+#    - Flanges visible on all 4 edges
+#    - NO "Edge is not adjacent to cover surface" errors
+#    - NO "From semi-finished product" errors
+#    - Bend radius auto-calculated as 2× material thickness
 ```
 
 ---
@@ -41,9 +35,9 @@ copy hicad_mcp_server\prototypes\sidecar_addin\McpSidecarScript.dll C:\HiCAD\Scr
 | Phase 2 | COMPLETE | All tool tasks done: 2.1, 2.1a-b, 2.2a-c. 12 tools, 89% coverage |
 | Phase 3 | IN PROGRESS (~75%) | Tasks 2.3, 2.4 done. 2.5 progressing - panel creation working, UI enhanced (Session 30) |
 
-**Active Task**: Task 2.5 - Live Integration Testing (Logo Integration Complete)
-**Current Grade**: A- (Panel creation working; logos integrated; token counter polished)
-**Orchestrator**: Sonnet 4.5 (Lead Orchestrator)
+**Active Task**: Task 2.5 - Live Integration Testing (MCP paths fixed, UI refined)
+**Current Grade**: A (MCP working; paths shareable; UI polished)
+**Orchestrator**: Haiku 4.5 (Session executor)
 
 ### What's Working
 - ✅ Core infrastructure stable (sidecar pipe, RAG memory, MCP server, Gradio UI)
@@ -54,11 +48,16 @@ copy hicad_mcp_server\prototypes\sidecar_addin\McpSidecarScript.dll C:\HiCAD\Scr
 - ✅ Token counter with color-coded context monitoring (Session 30)
 - ✅ Model selector for switching between qwen3-vl-4b-thinking and qwen3-4b-instruct-2507 (Session 30)
 - ✅ UI layout optimized: maximized chatbot area, token counter moved to bottom (Session 31)
-- ✅ Logo integration: Mullets + ISD Group logos replace Qwen avatar in right panel (Session 32)
+- ✅ Logo integration: ISD Group HiCAD logo displays in right panel (Session 32-33)
+- ✅ MCP server now functional: paths auto-resolve using environment variables (Session 33)
+- ✅ App shareable: user-generic paths allow deployment to any HiCAD user (Session 33)
+- ✅ DLL recompiled with bend radius fix: fixed compile.bat (added ISD.CAD.Base.dll, ISD.Utilities.dll) (Session 34)
+- ✅ DLL deployed to C:\HiCAD\Script\Utilities\ with force overwrite (Session 34)
 
 ### Pending Verification
-- ⏸️ Bend radius fix deployed (Session 29); awaiting live testing with updated DLL
+- ⏸️ **Flange creation with new DLL** - Bend radius fix deployed (Session 34); awaiting live testing with HiCAD restart
 - ⏸️ Assembly attachment - parts created but attachment to MainAssembly not verified yet
+- ⏸️ MCP tools execution - MCP now connected; awaiting verification that tools actually execute
 
 ---
 
@@ -114,40 +113,38 @@ copy hicad_mcp_server\prototypes\sidecar_addin\McpSidecarScript.dll C:\HiCAD\Scr
 
 ---
 
-## RECOMMENDED NEXT ACTIONS (Session 30 - Priority Order)
+## RECOMMENDED NEXT ACTIONS (Session 35 - Priority Order)
 
 ### Immediate Actions (Next Session)
 
-**1. Test New UI Features (Session 30 Deliverables) - HIGHEST PRIORITY**
+**1. Test Flange Creation with Recompiled DLL - HIGHEST PRIORITY**
 ```bash
-# Install tiktoken dependency
-pip install tiktoken>=0.5.0
+# MANDATORY: Restart HiCAD first (DLL is cached in memory)
+# Then start Gradio UI
+python qwen_agent_config/run_web_ui.py
+```
+- **Panel Flange Test**:
+  - Send prompt: "Create a 70 inch by 36 inch panel with 1 inch flanges"
+  - Check HiCAD Feature Tree:
+    - Panel should be visible
+    - Flanges should appear on all 4 edges
+    - NO "Edge is not adjacent to cover surface" errors
+    - NO "From semi-finished product" errors
+  - Measure bend radius in properties (should be 2× material thickness)
 
+**If Flanges Still Missing**:
+- Check HiCAD console for sidecar errors
+- Verify DLL was actually reloaded: check C:\HiCAD\Script\Utilities\ timestamp
+- Review McpSidecarScript.cs line 704+ for flange attachment logic
+
+**2. Verify MCP Tool Execution (Secondary)**
+```bash
 # Start Gradio UI
 python qwen_agent_config/run_web_ui.py
 ```
-- **Token Counter Testing**:
-  - Verify token counter displays correctly (inline with Send/Clear buttons)
-  - Send short message → confirm green color (low tokens)
-  - Send several messages → watch counter increase
-  - Verify color transitions: green → yellow → red as tokens approach 32,768 limit
-- **Model Selector Testing**:
-  - Verify default model is `qwen3-vl-4b-thinking`
-  - Switch to `qwen3-4b-instruct-2507` → confirm conversation clears
-  - Test query with fast model
-  - Switch back to default → confirm both models work
-  - Verify RAG and MCP remain functional across switches
-
-**2. Deploy Updated DLL and Test Bend Radius Fix (Session 29 Deliverable)**
-```bash
-# Copy updated DLL to HiCAD
-copy hicad_mcp_server\prototypes\sidecar_addin\McpSidecarScript.dll C:\HiCAD\Script\Utilities\
-
-# Restart HiCAD to reload DLL
-```
-- Test panel creation: 70"×36" ACM panel with 1" flanges
-- Verify Feature Tree shows no bend radius errors
-- Confirm flanges attach without "semi-finished product" error
+- Confirm MCP indicator is green
+- Test basic geometry: "Create a box" or similar
+- Check Feature Tree for geometry creation
 
 ### Short-Term Actions (Next 2-3 Sessions)
 
@@ -170,6 +167,55 @@ copy hicad_mcp_server\prototypes\sidecar_addin\McpSidecarScript.dll C:\HiCAD\Scr
 ---
 
 ## RECENT CHANGES
+
+### Session 34 - DLL Recompilation & Deployment
+
+**Problem Identified**: Session 29 bend radius fix was in source code but DLL was never recompiled/deployed.
+
+**Root Cause Found**: `compile.bat` was missing required API references (ISD.CAD.Base.dll, ISD.Utilities.dll) causing compilation errors.
+
+**Solution Executed**:
+1. Updated `compile.bat` with missing references: ISD.CAD.Base.dll, ISD.Utilities.dll
+2. Recompiled `McpSidecarScript.cs` successfully (C# 4.0 compiler)
+3. Force-deployed new DLL to `C:\HiCAD\Script\Utilities\McpSidecarScript.dll`
+4. Verified DLL timestamp changed to 9:17:05 PM (fresh compilation)
+
+**Key Code Present in DLL** (line 704 of McpSidecarScript.cs):
+```csharp
+var bendRadius = new ISD.BaseTypes.Radius(thickness * 2.0);
+var flangeModifier = new AttachFlange2(
+    edge,
+    bendRadius,  // Explicit bend radius instead of null (semi-finished product)
+    ...
+);
+```
+
+**Files Modified**:
+- `hicad_mcp_server/prototypes/sidecar_addin/compile.bat` (added missing DLL references)
+
+**Next Action**: User must restart HiCAD to reload the updated DLL, then test panel creation with flanges.
+
+---
+
+### Session 33 - MCP Path Fix & UI Refinement
+
+**Critical Fix**: MCP server paths now user-generic using `%USERPROFILE%` environment variable.
+- Modified `mcp_servers.json`: Changed hardcoded `barrya` paths to `%USERPROFILE%`
+- Modified `agent_config.py`: Added `expand_env_vars()` function to resolve env vars at runtime
+- **Result**: App now shareable - auto-detects correct user home directory on any machine
+
+**UI Improvements**:
+- ISD Group HiCAD logo now displays using base64 encoding (reliable cross-browser)
+- Removed plugins box (not needed, cluttered UI)
+- Added `allowed_paths` to Gradio launch (clears security warnings)
+- UI now "pretty close to perfect"
+
+**Files Modified**:
+- `qwen_agent_config/mcp_servers.json` (environment variable paths)
+- `qwen_agent_config/agent_config.py` (path expansion function)
+- `qwen_agent_config/custom_web_ui.py` (base64 logo encoding, removed plugins, allowed_paths)
+
+---
 
 ### Session 32 - Logo Integration
 
@@ -339,4 +385,4 @@ copy hicad_mcp_server\prototypes\sidecar_addin\McpSidecarScript.dll C:\HiCAD\Scr
 
 ---
 
-**End of Handoff** | Updated 2026-01-22 (Session 32) | Executor: Haiku 4.5
+**End of Handoff** | Updated 2026-01-22 (Session 34) | Executor: Sonnet 4.5

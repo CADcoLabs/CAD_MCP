@@ -718,8 +718,6 @@ class HiCADWebUI:
 
                         agent_info_block = self._create_agent_info_block()
 
-                        agent_plugins_block = self._create_agent_plugins_block()
-
                         if self.prompt_suggestions:
                             gr.Examples(
                                 label=self.labels["suggestions_label"],
@@ -734,7 +732,6 @@ class HiCADWebUI:
                             outputs=[
                                 agent_selector,
                                 agent_info_block,
-                                agent_plugins_block,
                             ],
                             queue=False,
                         )
@@ -788,17 +785,21 @@ class HiCADWebUI:
                     )
             demo.load(None)
 
+        # Get docs/images directory for allowed_paths
+        from pathlib import Path
+        docs_images_path = str(Path(__file__).resolve().parent.parent / "docs" / "images")
+
         demo.queue(default_concurrency_limit=concurrency_limit).launch(
             share=share,
             server_name=server_name,
             server_port=server_port,
+            allowed_paths=[docs_images_path],
         )
 
     def change_agent(self, agent_selector):
         yield (
             agent_selector,
             self._create_agent_info_block(agent_selector),
-            self._create_agent_plugins_block(agent_selector),
         )
 
     def clear_history(self):
@@ -994,26 +995,36 @@ class HiCADWebUI:
     def _create_agent_info_block(self, agent_index=0):
         from qwen_agent.gui.gradio_dep import gr
         from pathlib import Path
+        import base64
 
-        # Build custom HTML with logos instead of Qwen avatar
+        # Load logos
         project_root = Path(__file__).resolve().parent.parent
         mullets_logo = project_root / "docs" / "images" / "MulletsLogoSM.png"
         isd_logo = project_root / "docs" / "images" / "ISD_Group_HiCAD-1A.png"
 
-        mullets_url = mullets_logo.as_uri() if mullets_logo.exists() else ""
-        isd_url = isd_logo.as_uri() if isd_logo.exists() else ""
+        # Convert images to base64 data URIs for reliable loading
+        mullets_data = ""
+        isd_data = ""
 
-        # Custom HTML with enhanced logo styling
+        if mullets_logo.exists():
+            with open(mullets_logo, "rb") as f:
+                mullets_data = f"data:image/png;base64,{base64.b64encode(f.read()).decode()}"
+
+        if isd_logo.exists():
+            with open(isd_logo, "rb") as f:
+                isd_data = f"data:image/png;base64,{base64.b64encode(f.read()).decode()}"
+
+        # Custom HTML with logos and text
         html_content = '<div class="logos-info-section">'
 
-        if mullets_url or isd_url:
+        if mullets_data or isd_data:
             html_content += '<div class="logo-container">'
 
-            if mullets_url:
-                html_content += f'<img src="{mullets_url}" alt="Mullets Aluminum" class="mullets-logo" />'
+            if mullets_data:
+                html_content += f'<img src="{mullets_data}" alt="Mullets Aluminum" class="mullets-logo" />'
 
-            if isd_url:
-                html_content += f'<img src="{isd_url}" alt="ISD Group HiCAD" class="isd-logo" />'
+            if isd_data:
+                html_content += f'<img src="{isd_data}" alt="ISD Group HiCAD" class="isd-logo" />'
 
             html_content += '</div>'
 

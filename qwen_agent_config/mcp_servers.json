@@ -1,15 +1,15 @@
 {
   "mcpServers": {
     "hicad": {
-      "command": "C:/Users/barrya/source/repos/CAD_MCP/.venv-worker/Scripts/python.exe",
+      "command": "%USERPROFILE%/source/repos/CAD_MCP/.venv-worker/Scripts/python.exe",
       "args": [
         "-m",
         "hicad_mcp_server.server",
         "--stdio"
       ],
-      "cwd": "C:/Users/barrya/source/repos/CAD_MCP",
+      "cwd": "%USERPROFILE%/source/repos/CAD_MCP",
       "env": {
-        "PYTHONPATH": "C:/Users/barrya/source/repos/CAD_MCP",
+        "PYTHONPATH": "%USERPROFILE%/source/repos/CAD_MCP",
         "HICAD_API_PATH": "C:/HiCAD/exe/API"
       },
       "disabled": false,

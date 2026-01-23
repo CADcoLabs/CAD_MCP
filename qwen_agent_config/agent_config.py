@@ -34,6 +34,17 @@ def load_system_prompt() -> str:
             return f.read()
     return "You are a helpful assistant."
 
+def expand_env_vars(obj: Any) -> Any:
+    """Recursively expand environment variables in config objects"""
+    if isinstance(obj, str):
+        return os.path.expandvars(obj)
+    elif isinstance(obj, dict):
+        return {k: expand_env_vars(v) for k, v in obj.items()}
+    elif isinstance(obj, list):
+        return [expand_env_vars(item) for item in obj]
+    else:
+        return obj
+
 def create_agent(
     model_server: str = "http://localhost:1234/v1",  # LM Studio default
     model_name: str = "qwen3-7b-thinking",
@@ -65,7 +76,10 @@ def create_agent(
         try:
             with open(MCP_CONFIG_PATH, "r") as f:
                 mcp_config = json.load(f)
-            
+
+            # Expand environment variables in config paths
+            mcp_config = expand_env_vars(mcp_config)
+
             logger.info(f"Loading MCP config from {MCP_CONFIG_PATH}")
             mcp_manager = MCPManager()
             # initConfig returns a list of tool instances

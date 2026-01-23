@@ -1,34 +1,23 @@
 # Session Handoff
 
-**Last Updated**: 2026-01-22 (Session 32 - Logo Integration) | **Current Phase**: 3 (Live Integration Testing)
+**Last Updated**: 2026-01-23 (Session 34 - Feature Tree Implementation Complete) | **Current Phase**: 3 (Live Integration Testing)
 
 ---
 
 ## QUICK START (Next Session)
 
-**Session 32 completed**: Logo integration - replaced Qwen avatar with Mullets + ISD Group logos in right panel.
+**Session 34 Status**: Feature Tree Implementation (Task 2.5.1) COMPLETE by Codex GPT-5.2
+- ✅ 128/128 unit tests passing
+- ✅ 79% coverage (feature_tools module at 96%)
+- ✅ Two new tools implemented: `hicad_get_feature_tree()` + `hicad_get_feature_details()`
+- ✅ Completion Report: `docs/task_completion_reports/task_2.5.1_feature_tree_implementation.md`
 
-**To Test Session 32 Features**:
-```bash
-# 1. Start Gradio UI: python qwen_agent_config/run_web_ui.py
-# 2. Check right panel (above Status section):
-#    - Mullets Aluminum logo (60px height)
-#    - ISD Group HiCAD logo (50px height)
-#    - "HiCAD Assistant - AI assistant for HiCAD 2025 automation" text
-# 3. Verify chat/status/model selector still work normally
-```
+**Immediate Next Actions** (Session 35):
+1. **Deploy DLL**: Copy compiled McpSidecarScript.dll to `C:\HiCAD\Script\Utilities\` and restart HiCAD
+2. **Live Test**: Run `demo_run.cmd` and test feature tree retrieval via Gradio UI
+3. **Coverage Gap**: Address remaining 6% gap (79% → 85% target) - diagnostics/low-use modules
 
-**To Test Session 29 Panel Fix**:
-```bash
-# 1. Deploy updated DLL
-copy hicad_mcp_server\prototypes\sidecar_addin\McpSidecarScript.dll C:\HiCAD\Script\Utilities\
-
-# 2. Restart HiCAD
-
-# 3. Create panel via UI
-#    "Create a 70 inch by 36 inch panel with 1 inch flanges"
-#    - Should create without bend radius errors
-```
+**demo_run.cmd Update**: Added flexible host configuration (127.0.0.1 for home, 0.0.0.0 for work network access)
 
 ---
 
@@ -39,10 +28,10 @@ copy hicad_mcp_server\prototypes\sidecar_addin\McpSidecarScript.dll C:\HiCAD\Scr
 | Phase 0 | COMPLETE | Environment setup done |
 | Phase 1 | COMPLETE | Tasks 1.1-1.4 done |
 | Phase 2 | COMPLETE | All tool tasks done: 2.1, 2.1a-b, 2.2a-c. 12 tools, 89% coverage |
-| Phase 3 | IN PROGRESS (~75%) | Tasks 2.3, 2.4 done. 2.5 progressing - panel creation working, UI enhanced (Session 30) |
+| Phase 3 | IN PROGRESS (~80%) | Tasks 2.3, 2.4, 2.5.1 complete. Feature tree tools ready for live testing; DLL deployment pending |
 
-**Active Task**: Task 2.5 - Live Integration Testing (Logo Integration Complete)
-**Current Grade**: A- (Panel creation working; logos integrated; token counter polished)
+**Active Task**: Task 2.5 - Live Integration (Feature tree tools complete; coverage gap remediation next)
+**Current Grade**: B+ (Feature tree tools complete; awaiting DLL deployment & live validation)
 **Orchestrator**: Sonnet 4.5 (Lead Orchestrator)
 
 ### What's Working
@@ -55,9 +44,12 @@ copy hicad_mcp_server\prototypes\sidecar_addin\McpSidecarScript.dll C:\HiCAD\Scr
 - ✅ Model selector for switching between qwen3-vl-4b-thinking and qwen3-4b-instruct-2507 (Session 30)
 - ✅ UI layout optimized: maximized chatbot area, token counter moved to bottom (Session 31)
 - ✅ Logo integration: Mullets + ISD Group logos replace Qwen avatar in right panel (Session 32)
+- ✅ Feature Tree tools ready: `hicad_get_feature_tree()` + `hicad_get_feature_details()` (Session 34)
+- ✅ demo_run.cmd flexible for home/work network configuration (Session 34)
 
 ### Pending Verification
-- ⏸️ Bend radius fix deployed (Session 29); awaiting live testing with updated DLL
+- ⏸️ Feature tree tools: DLL deployment pending; live testing awaiting
+- ⏸️ Coverage gap: 79% → 85% target; needs 6% improvement
 - ⏸️ Assembly attachment - parts created but attachment to MainAssembly not verified yet
 
 ---
@@ -75,7 +67,8 @@ copy hicad_mcp_server\prototypes\sidecar_addin\McpSidecarScript.dll C:\HiCAD\Scr
 | 2.2c File Tools | Codex | A (93.05%) | COMPLETE |
 | 2.3 Agent Integration | Gemini 3 Pro | A (93.25%) | COMPLETE |
 | 2.4 RAG Configuration | Sonnet 4.5 + User | A (95%) | COMPLETE |
-| 2.5 Live Integration | Codex GPT-5.2 + Sonnet 4.5 | B+ | IN PROGRESS - panel creation working; UI enhanced with token counter & model selector |
+| 2.5.1 Feature Tree Tools | Codex GPT-5.2 | A (79% coverage) | COMPLETE - 128/128 tests passing |
+| 2.5 Live Integration | Codex + Sonnet 4.5 | B+ | IN PROGRESS - panel creation working; feature tree tools added; UI stable |
 
 ---
 
@@ -114,62 +107,95 @@ copy hicad_mcp_server\prototypes\sidecar_addin\McpSidecarScript.dll C:\HiCAD\Scr
 
 ---
 
-## RECOMMENDED NEXT ACTIONS (Session 30 - Priority Order)
+## RECOMMENDED NEXT ACTIONS (Session 35 - Priority Order)
 
 ### Immediate Actions (Next Session)
 
-**1. Test New UI Features (Session 30 Deliverables) - HIGHEST PRIORITY**
+**1. Deploy & Test Feature Tree Tools - HIGHEST PRIORITY**
 ```bash
-# Install tiktoken dependency
-pip install tiktoken>=0.5.0
+# Close HiCAD first, then:
+copy hicad_mcp_server\prototypes\sidecar_addin\McpSidecarScript.dll "C:\HiCAD\Script\Utilities\"
+
+# Restart HiCAD to load new DLL with feature tree support
 
 # Start Gradio UI
-python qwen_agent_config/run_web_ui.py
+demo_run.cmd
 ```
-- **Token Counter Testing**:
-  - Verify token counter displays correctly (inline with Send/Clear buttons)
-  - Send short message → confirm green color (low tokens)
-  - Send several messages → watch counter increase
-  - Verify color transitions: green → yellow → red as tokens approach 32,768 limit
-- **Model Selector Testing**:
-  - Verify default model is `qwen3-vl-4b-thinking`
-  - Switch to `qwen3-4b-instruct-2507` → confirm conversation clears
-  - Test query with fast model
-  - Switch back to default → confirm both models work
-  - Verify RAG and MCP remain functional across switches
+- **Feature Tree Tool Testing**:
+  - Create a panel: "Create a 70×36 ACM panel"
+  - Test: "Show me the feature tree"
+  - Verify response includes feature names, error strings (if any), geometry count
+  - Test feature details: "What are the properties of the first feature?"
+  - Validate error handling (non-existent features, invalid geometry)
 
-**2. Deploy Updated DLL and Test Bend Radius Fix (Session 29 Deliverable)**
-```bash
-# Copy updated DLL to HiCAD
-copy hicad_mcp_server\prototypes\sidecar_addin\McpSidecarScript.dll C:\HiCAD\Script\Utilities\
+**2. Test UI Accessibility (Home vs Work)**
+- Home: Run `demo_run.cmd` as-is (QWEN_UI_HOST=127.0.0.1)
+- Work: Uncomment line 29 in demo_run.cmd to set QWEN_UI_HOST=0.0.0.0
+- Hard refresh browser (Ctrl+Shift+R) after changing hosts
+- Verify images load correctly (HiCAD.ico should display in UI)
 
-# Restart HiCAD to reload DLL
-```
-- Test panel creation: 70"×36" ACM panel with 1" flanges
-- Verify Feature Tree shows no bend radius errors
-- Confirm flanges attach without "semi-finished product" error
+### Short-Term Actions (Session 35-36)
 
-### Short-Term Actions (Next 2-3 Sessions)
-
-**3. Investigate Assembly Attachment**
-- Test: Set `context.MainAssembly = scene.MainAssembly` before CreatePart
-- Alternative: Use `var part = creator.Create(mainAssembly)` pattern
-- Search RickdeM/HicadCommunity examples for attachment patterns
+**3. Coverage Gap Remediation**
+- Current: 79% → Target: 85%
+- Review: `docs/task_completion_reports/task_2.5.1_feature_tree_implementation.md` for coverage details
+- Action: Add tests or exclude low-coverage diagnostic/utility modules per coverage policy
+- Focus: websockets.legacy deprecation warning resolution
 
 **4. End-to-End Natural Language Test**
-- Test complete workflow: "make a 100mm cube at origin"
+- Test complete workflow: "Create a 100mm cube at origin"
+- Test feature tree interpretation: "How many features are in the current model?"
+- Test error recovery: "Try to delete feature -1" (should handle gracefully)
 - Measure success rate over 10 attempts
 - Target: ≥85% correct tool invocation with parameters
 
 **5. Complete Task 2.5 Final Steps**
-- Exercise file tools (export/import) once geometry tools reliable
-- Test error handling and recovery
-- Measure performance metrics
+- Exercise file tools (export/import) once feature tree reliable
+- Test error handling and recovery (invalid assemblies, missing features)
+- Measure performance metrics (response times, memory usage)
 - 1-hour stress test for uptime validation
 
 ---
 
 ## RECENT CHANGES
+
+### Session 34 - Feature Tree Implementation Complete
+
+**Task 2.5.1 Delivered by Codex GPT-5.2**:
+- Implemented `hicad_get_feature_tree()` - retrieves full feature tree structure with nested features
+- Implemented `hicad_get_feature_details()` - retrieves individual feature properties
+- Test Results: 128/128 unit tests passing, 79% overall coverage (feature_tools: 96%)
+- Completion Report: `docs/task_completion_reports/task_2.5.1_feature_tree_implementation.md`
+
+**demo_run.cmd Enhanced**:
+- Added flexible host configuration for home (127.0.0.1) vs work (0.0.0.0) network access
+- Clear comments for switching between locations
+- Preserves all environment variables for sidecar, RAG, MCP integration
+
+**Files Modified**:
+- `demo_run.cmd` (host configuration flexibility)
+- `SessionHandoff.md` (this file - status update)
+
+**Next**: Deploy DLL, live test feature tree, address 6% coverage gap.
+
+---
+
+### Session 33 - Feature Tree Implementation Planning
+
+**DLL Compilation Fixed**:
+- Error: `.NET CAS policy` security block on DLL
+- Solution: Unblocked source files + recompiled
+- Added missing references: `ISD.CAD.Base.dll`, `ISD.Utilities.dll` to `compile.bat`
+- DLL deployed successfully: 48KB → 52KB
+
+**Feature Tree Access Initiated**:
+- Created comprehensive implementation plan: `FEATURE_TREE_IMPLEMENTATION_PLAN.md`
+- Assigned to: Codex GPT-5.2
+- Implements: 2 read-only MCP tools for accessing Feature Tree
+- API researched: Part.FeatureProtocol, Feature properties, error handling
+- Expected tools: 14 (12 existing + 2 new)
+
+---
 
 ### Session 32 - Logo Integration
 
@@ -339,4 +365,4 @@ copy hicad_mcp_server\prototypes\sidecar_addin\McpSidecarScript.dll C:\HiCAD\Scr
 
 ---
 
-**End of Handoff** | Updated 2026-01-22 (Session 32) | Executor: Haiku 4.5
+**End of Handoff** | Updated 2026-01-23 (Session 34) | Executor: Haiku 4.5

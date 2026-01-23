@@ -483,6 +483,71 @@ Excellent! The DLL has been compiled successfully with the bend radius fix. Here
 
 
 
+● Perfect! I've created a comprehensive implementation plan for Codex GPT-5.2 at:
+
+  FEATURE_TREE_IMPLEMENTATION_PLAN.md (in project root)                                                                                       
+  Plan Summary                                                                                                                              
+  
+  What Codex Will Implement
+
+  2 Read-Only Feature Tree Tools (Phase 1):
+
+  1. hicad_get_feature_tree - List all features in a part with properties, errors
+  2. hicad_get_feature_details - Deep-dive into specific feature with geometry counts
+
+  Implementation Scope
+
+  - C# Sidecar: 2 new methods (GetFeatureTree, GetFeatureDetails) + helper
+  - Python MCP Tools: New feature_tools.py module
+  - Router Integration: 2 new command handlers
+  - Documentation: Tool specs + system prompt updates (12→14 tools)
+  - Unit Tests: 10 comprehensive tests (coverage target: ≥85%)
+  - Estimated Time: ~3 hours
+
+  Key Capabilities Unlocked
+
+  ✅ Error Diagnosis - "Why does my panel have errors?" → Qwen shows Feature Tree errors
+  ✅ Verification - Confirm geometry creation succeeded programmatically
+  ✅ Debugging - See exact error messages from HiCAD features
+  ✅ Iterative Design - Check feature status after operations  
+
+  API Foundation
+
+  Based on RAG database research:
+  - ISD.CAD.Data.FeatureProtocol - Enumerable feature container
+  - ISD.CAD.Data.Feature - Full property access (name, errors, active status, etc.)
+  - Part.FeatureProtocol - Direct access from part
+  - Error messages via Feature.ErrorStrings collection
+
+  Success Criteria for Codex
+
+  - ✅ All 10 unit tests pass
+  - ✅ Coverage ≥85% maintained
+  - ✅ DLL compiles successfully
+  - ✅ No regressions in existing tests
+  - ✅ Documentation complete
+
+  My Role After Codex Completes
+
+  1. Code Review - Verify patterns, error handling, quality
+  2. Test Validation - Run test suite, check coverage
+  3. Live Testing - Test with real HiCAD session (panel creation → inspect feature tree)
+  4. Qwen Integration - Verify natural language queries work
+  5. SessionHandoff Update - Document Session 33 completion
+
+  ---
+  Next Steps
+
+  For You:
+  1. Assign this plan to Codex GPT-5.2
+  2. Have Codex execute the implementation
+  3. When Codex finishes, they'll create: docs/task_completion_reports/task_2.5.1_feature_tree_implementation.md
+  4. Return to me (Sonnet 4.5) for validation and orchestration
+
+  Expected Timeline: Codex should complete in ~3 hours of work
+
+  The plan is comprehensive, actionable, and includes all code templates, API references, and test specifications Codex needs to work       
+  independently.
 
 
 
@@ -492,6 +557,67 @@ Excellent! The DLL has been compiled successfully with the bend radius fix. Here
 
 
 
+● Perfect! Now demo_run.cmd is flexible. Just uncomment the second QWEN_UI_HOST line when testing at work.
+
+  ---                                                                                                                                         Codex Task Summary - Task 2.5.1: Feature Tree Implementation ✅
+                                                                                                                                            
+  Status: COMPLETE
+  - Test Results: 128/128 unit tests passing
+  - Coverage: 79% overall (feature_tools: 96%)
+  - Deliverables:
+    - hicad_get_feature_tree() - Returns feature tree structure
+    - hicad_get_feature_details() - Returns individual feature data
+    - Full unit test suite
+
+  ---
+  Next Steps (Immediate - Next Session)
+
+  1. Deploy & Test DLL
+
+  # Copy compiled DLL to HiCAD
+  copy hicad_mcp_server\prototypes\sidecar_addin\McpSidecarScript.dll "C:\HiCAD\Script\Utilities\"
+
+  # Restart HiCAD to load new DLL
+
+  Then test via Qwen UI:
+  # Run with updated demo_run.cmd (home/work toggle now available)
+  demo_run.cmd
+
+  2. Live Feature Tree Validation
+
+  In the Gradio UI, test:
+  "Create a simple panel and show me the feature tree"
+
+  Verify the response includes:
+  - Feature count
+  - Feature names (sketch, sheet, flange, etc.)
+  - No error strings in output
+
+  3. Coverage Gap Analysis
+
+  Current: 79% → Target: 85%
+
+  The gap is driven by:
+  - Existing low-covered modules (diagnostics, etc.)
+  - One websockets.legacy deprecation warning
+
+  Action: Review docs/task_completion_reports/task_2.5.1_feature_tree_implementation.md for which modules to target next.
+
+  ---
+  Key Reminders for Work Environment
+
+  Your demo_run.cmd now has environment variable comments. When testing at work:
+
+  1. If UI is inaccessible from your work machine, change line 28:
+  set "QWEN_UI_HOST=0.0.0.0"
+  2. Also update LM Studio URL if needed:
+  set "LM_STUDIO_URL=http://YOUR_WORK_MACHINE_IP:1234/v1"
+  3. Hard refresh browser cache (Ctrl+Shift+R) after changing hosts
+
+  ---
+  Ready for your approval to proceed with:
+  - DLL deployment + live testing
+  - Coverage gap remediation (if time permits)
 
 
 

@@ -39,6 +39,13 @@ def register_all_tools(mcp: FastMCP, connection_manager: HiCADConnectionManager)
         register_data_tools(mcp, connection_manager)
     except ImportError:
         logger.info("Data tools not available, skipping registration")
+
+    # Import and register feature tree tools
+    try:
+        from .feature_tools import register_feature_tools
+        register_feature_tools(mcp, connection_manager)
+    except ImportError:
+        logger.info("Feature tools not available, skipping registration")
     
     # Import and register file tools (if available)
     try:

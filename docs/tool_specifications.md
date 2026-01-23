@@ -1,8 +1,8 @@
 # HiCAD MCP Tool Specifications
 
-**Version**: 1.1
-**Last Updated**: 2026-01-21
-**Total Tools**: 12
+**Version**: 1.2
+**Last Updated**: 2026-01-23
+**Total Tools**: 14
 
 ---
 
@@ -27,9 +27,10 @@ When `success` is false, `result` is null and `error` contains the mapped error 
 1. Version Tools (3)
 2. Geometry Tools (4)
 3. Data Tools (3)
-4. File Tools (2)
-5. API Discoveries (Task 2.2)
-6. Known Limitations
+4. Feature Tree Tools (2)
+5. File Tools (2)
+6. API Discoveries (Task 2.2)
+7. Known Limitations
 
 ---
 
@@ -437,6 +438,108 @@ print(response["result"]["assembly_id"])
 
 **Error Cases**:
 - Assembly ID not found.
+
+---
+
+## Feature Tree Tools
+
+### hicad_get_feature_tree
+
+**Category**: Data Query  
+**Description**: Lists all features in a part's construction history (feature protocol).  
+**API Used**: `ISD.CAD.Data.Part.FeatureProtocol`, `ISD.CAD.Data.Feature`  
+**Requires HiCAD**: Yes (via sidecar)
+
+**Parameters**:
+- `part_name` (string, optional): Part name to query (defaults to active part).
+
+**Result Payload**:
+```json
+{
+  "features": [
+    {
+      "id": 1,
+      "name": "BaseSheet",
+      "active": true,
+      "has_errors": false,
+      "error_messages": null,
+      "modified": false,
+      "comment": "",
+      "execute_condition": ""
+    }
+  ],
+  "total_count": 1,
+  "has_errors": false,
+  "part_name": "Panel_001"
+}
+```
+
+**Example Usage**:
+```python
+from hicad_mcp_server.tools.feature_tools import hicad_get_feature_tree
+
+tree = hicad_get_feature_tree()
+print(tree["result"]["total_count"])
+```
+
+**Error Cases**:
+- No active part found.
+- Specified part not found.
+- Feature protocol disabled for the part.
+
+---
+
+### hicad_get_feature_details
+
+**Category**: Data Query  
+**Description**: Returns detailed information for a specific feature ID.  
+**API Used**: `ISD.CAD.Data.Feature` members (`ErrorStrings`, `GetEdges`, `GetFaces`)  
+**Requires HiCAD**: Yes (via sidecar)
+
+**Parameters**:
+- `feature_id` (int, required): Feature identifier from `hicad_get_feature_tree`.
+- `part_name` (string, optional): Part containing the feature (defaults to active part).
+
+**Result Payload**:
+```json
+{
+  "feature": {
+    "id": 2,
+    "name": "AttachFlange",
+    "active": true,
+    "has_errors": true,
+    "error_messages": [
+      "Edge is not adjacent to cover surface"
+    ],
+    "modified": false,
+    "comment": "Left flange",
+    "execute_condition": "1==1",
+    "version": "17.0.0.0",
+    "last_compute_version": "17.0.0.0",
+    "edge_count": 12,
+    "face_count": 4
+  },
+  "part_name": "Panel_001"
+}
+```
+
+**Example Usage**:
+```python
+from hicad_mcp_server.tools.feature_tools import (
+    hicad_get_feature_tree,
+    hicad_get_feature_details,
+)
+
+tree = hicad_get_feature_tree()
+first_feature_id = tree["result"]["features"][0]["id"]
+details = hicad_get_feature_details(feature_id=first_feature_id)
+print(details["result"]["feature"]["name"])
+```
+
+**Error Cases**:
+- `feature_id` missing or invalid.
+- Feature not found in the part.
+- Feature protocol disabled for the part.
 
 ---
 

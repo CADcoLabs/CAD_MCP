@@ -260,6 +260,10 @@ namespace HiCAD.McpSidecar
                     return GetPartProperties(args, context);
                 case "hicad_traverse_assembly":
                     return TraverseAssembly(args, context);
+                case "hicad_get_feature_tree":
+                    return GetFeatureTree(args, context);
+                case "hicad_get_feature_details":
+                    return GetFeatureDetails(args, context);
                 case "hicad_import_file":
                     return ImportFile(args, context);
                 case "hicad_export_file":
@@ -872,6 +876,260 @@ namespace HiCAD.McpSidecar
             return result;
         }
 
+        private static Dictionary<string, object> GetFeatureTree(
+            Dictionary<string, object> args,
+            UnconstrainedContext context)
+        {
+            EnsureDataFactories();
+
+            var scene = context == null ? null : context.ActiveScene;
+            if (scene == null)
+            {
+                return new Dictionary<string, object>(StringComparer.OrdinalIgnoreCase)
+                {
+                    { "success", false },
+                    { "error", "No active scene" },
+                };
+            }
+
+            var partName = GetString(args, "part_name");
+            var part = ResolvePart(scene, partName);
+            if (part == null)
+            {
+                var message = string.IsNullOrWhiteSpace(partName)
+                    ? "No active part found"
+                    : string.Format("Part '{0}' not found", partName);
+
+                return new Dictionary<string, object>(StringComparer.OrdinalIgnoreCase)
+                {
+                    { "success", false },
+                    { "error", message },
+                };
+            }
+
+            if (!part.HasFeatProt)
+            {
+                return new Dictionary<string, object>(StringComparer.OrdinalIgnoreCase)
+                {
+                    { "success", false },
+                    { "error", "Part has no feature protocol enabled" },
+                };
+            }
+
+            var featureProtocol = part.FeatureProtocol;
+            if (featureProtocol == null)
+            {
+                return new Dictionary<string, object>(StringComparer.OrdinalIgnoreCase)
+                {
+                    { "success", false },
+                    { "error", "Part has no feature protocol available" },
+                };
+            }
+
+            var features = new List<Dictionary<string, object>>();
+            try
+            {
+                foreach (ISD.CAD.Data.Feature feat in featureProtocol)
+                {
+                    var errorMessages = new List<string>();
+                    if (feat.HasErrors)
+                    {
+                        foreach (var err in feat.ErrorStrings)
+                        {
+                            if (!string.IsNullOrWhiteSpace(err))
+                            {
+                                errorMessages.Add(err);
+                            }
+                        }
+                    }
+
+                    features.Add(new Dictionary<string, object>(StringComparer.OrdinalIgnoreCase)
+                    {
+                        { "id", feat.FeatID },
+                        { "name", feat.Name ?? string.Empty },
+                        { "active", feat.Active },
+                        { "has_errors", feat.HasErrors },
+                        { "error_messages", errorMessages.Count > 0 ? (object)errorMessages : null },
+                        { "modified", feat.Modified },
+                        { "comment", feat.Comment ?? string.Empty },
+                        { "execute_condition", feat.ExecuteCondition ?? string.Empty },
+                    });
+                }
+            }
+            catch (Exception ex)
+            {
+                return new Dictionary<string, object>(StringComparer.OrdinalIgnoreCase)
+                {
+                    { "success", false },
+                    { "error", string.Format("GetFeatureTree failed: {0}", ex.Message) },
+                };
+            }
+
+            return new Dictionary<string, object>(StringComparer.OrdinalIgnoreCase)
+            {
+                { "success", true },
+                { "features", features },
+                { "total_count", features.Count },
+                { "has_errors", featureProtocol.HasErrors },
+                { "part_name", part.Name ?? string.Empty },
+            };
+        }
+
+        private static Dictionary<string, object> GetFeatureDetails(
+            Dictionary<string, object> args,
+            UnconstrainedContext context)
+        {
+            EnsureDataFactories();
+
+            var featureId = GetInt(args, "feature_id", int.MinValue);
+            if (featureId == int.MinValue)
+            {
+                return new Dictionary<string, object>(StringComparer.OrdinalIgnoreCase)
+                {
+                    { "success", false },
+                    { "error", "feature_id is required" },
+                };
+            }
+
+            var scene = context == null ? null : context.ActiveScene;
+            if (scene == null)
+            {
+                return new Dictionary<string, object>(StringComparer.OrdinalIgnoreCase)
+                {
+                    { "success", false },
+                    { "error", "No active scene" },
+                };
+            }
+
+            var partName = GetString(args, "part_name");
+            var part = ResolvePart(scene, partName);
+            if (part == null)
+            {
+                var message = string.IsNullOrWhiteSpace(partName)
+                    ? "No active part found"
+                    : string.Format("Part '{0}' not found", partName);
+
+                return new Dictionary<string, object>(StringComparer.OrdinalIgnoreCase)
+                {
+                    { "success", false },
+                    { "error", message },
+                };
+            }
+
+            if (!part.HasFeatProt)
+            {
+                return new Dictionary<string, object>(StringComparer.OrdinalIgnoreCase)
+                {
+                    { "success", false },
+                    { "error", "Part has no feature protocol enabled" },
+                };
+            }
+
+            var featureProtocol = part.FeatureProtocol;
+            if (featureProtocol == null)
+            {
+                return new Dictionary<string, object>(StringComparer.OrdinalIgnoreCase)
+                {
+                    { "success", false },
+                    { "error", "Part has no feature protocol available" },
+                };
+            }
+
+            ISD.CAD.Data.Feature targetFeature = null;
+            try
+            {
+                foreach (ISD.CAD.Data.Feature feat in featureProtocol)
+                {
+                    if (feat.FeatID == featureId)
+                    {
+                        targetFeature = feat;
+                        break;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                return new Dictionary<string, object>(StringComparer.OrdinalIgnoreCase)
+                {
+                    { "success", false },
+                    { "error", string.Format("GetFeatureDetails failed: {0}", ex.Message) },
+                };
+            }
+
+            if (targetFeature == null)
+            {
+                return new Dictionary<string, object>(StringComparer.OrdinalIgnoreCase)
+                {
+                    { "success", false },
+                    { "error", string.Format("Feature ID {0} not found in part", featureId) },
+                };
+            }
+
+            var errorMessages = new List<string>();
+            if (targetFeature.HasErrors)
+            {
+                foreach (var error in targetFeature.ErrorStrings)
+                {
+                    if (!string.IsNullOrWhiteSpace(error))
+                    {
+                        errorMessages.Add(error);
+                    }
+                }
+            }
+
+            var edgeCount = -1;
+            var faceCount = -1;
+            try
+            {
+                var edges = targetFeature.GetEdges();
+                if (edges != null)
+                {
+                    edgeCount = 0;
+                    foreach (var edge in edges)
+                    {
+                        edgeCount++;
+                    }
+                }
+
+                var faces = targetFeature.GetFaces();
+                if (faces != null)
+                {
+                    faceCount = 0;
+                    foreach (var face in faces)
+                    {
+                        faceCount++;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                WriteLog(string.Format("GetFeatureDetails geometry enumeration failed for {0}: {1}", featureId, ex.Message));
+            }
+
+            var feature = new Dictionary<string, object>(StringComparer.OrdinalIgnoreCase)
+            {
+                { "id", targetFeature.FeatID },
+                { "name", targetFeature.Name ?? string.Empty },
+                { "active", targetFeature.Active },
+                { "has_errors", targetFeature.HasErrors },
+                { "error_messages", errorMessages.Count > 0 ? (object)errorMessages : null },
+                { "modified", targetFeature.Modified },
+                { "comment", targetFeature.Comment ?? string.Empty },
+                { "execute_condition", targetFeature.ExecuteCondition ?? string.Empty },
+                { "version", targetFeature.Version != null ? targetFeature.Version.ToString() : string.Empty },
+                { "last_compute_version", targetFeature.LastComputeVersion != null ? targetFeature.LastComputeVersion.ToString() : string.Empty },
+                { "edge_count", edgeCount },
+                { "face_count", faceCount },
+            };
+
+            return new Dictionary<string, object>(StringComparer.OrdinalIgnoreCase)
+            {
+                { "success", true },
+                { "feature", feature },
+                { "part_name", part.Name ?? string.Empty },
+            };
+        }
+
         private static Dictionary<string, object> ImportFile(
             Dictionary<string, object> args,
             UnconstrainedContext context)
@@ -1230,6 +1488,87 @@ namespace HiCAD.McpSidecar
 
             var scene = context == null ? null : context.ActiveScene;
             return scene == null ? null : GetPropertyValue(scene, "ActivePart");
+        }
+
+        private static ISD.CAD.Data.Part ResolvePart(object scene, string partName)
+        {
+            if (scene == null)
+            {
+                return null;
+            }
+
+            if (string.IsNullOrWhiteSpace(partName))
+            {
+                return GetActivePart(scene);
+            }
+
+            return FindPartByName(scene, partName);
+        }
+
+        private static ISD.CAD.Data.Part GetActivePart(object scene)
+        {
+            if (scene == null)
+            {
+                return null;
+            }
+
+            var activePart = GetPropertyValue(scene, "ActivePart") as ISD.CAD.Data.Part;
+            if (activePart != null)
+            {
+                return activePart;
+            }
+
+            var mainAssembly = GetPropertyValue(scene, "MainAssembly") as ISD.CAD.Data.Part;
+            if (mainAssembly != null)
+            {
+                return mainAssembly;
+            }
+
+            return null;
+        }
+
+        private static ISD.CAD.Data.Part FindPartByName(object scene, string partName)
+        {
+            if (scene == null || string.IsNullOrWhiteSpace(partName))
+            {
+                return null;
+            }
+
+            var root = GetPropertyValue(scene, "MainAssembly");
+            if (root == null)
+            {
+                return null;
+            }
+
+            var stack = new Stack<object>();
+            stack.Push(root);
+
+            while (stack.Count > 0)
+            {
+                var node = stack.Pop();
+                if (node == null)
+                {
+                    continue;
+                }
+
+                var name = GetStringProperty(node, "Name");
+                if (!string.IsNullOrWhiteSpace(name)
+                    && string.Equals(name, partName, StringComparison.OrdinalIgnoreCase))
+                {
+                    var part = node as ISD.CAD.Data.Part;
+                    if (part != null)
+                    {
+                        return part;
+                    }
+                }
+
+                foreach (var child in GetChildren(node))
+                {
+                    stack.Push(child);
+                }
+            }
+
+            return null;
         }
 
         private static IEnumerable GetChildren(object node)

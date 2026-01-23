@@ -25,7 +25,12 @@ set "HICAD_SIDECAR_CONNECT_TIMEOUT=1.0"
 set "HICAD_SIDECAR_RESPONSE_TIMEOUT=30"
 set "HICAD_SIDECAR_RETRIES=2"
 set "HICAD_SIDECAR_RETRY_DELAY=0.5"
+REM UI Host Configuration:
+REM   127.0.0.1 = Local access only (home/single machine)
+REM   0.0.0.0   = Network access (work/multiple machines)
+REM   For work, also update LM_STUDIO_URL to http://YOUR_MACHINE_IP:1234/v1
 set "QWEN_UI_HOST=127.0.0.1"
+REM set "QWEN_UI_HOST=0.0.0.0"
 set "QWEN_UI_PORT=7860"
 
 echo Launching HiCAD Qwen-Agent web UI with MCP + RAG...

@@ -1,6 +1,6 @@
 # Session Handoff
 
-**Last Updated**: 2026-01-22 (Session 34 - DLL Recompilation & Deployment) | **Current Phase**: 3 (Live Integration Testing)
+**Last Updated**: 2026-01-22 (Session 35 - HiCAD Icon Avatar) | **Current Phase**: 3 (Live Integration Testing)
 
 ---
 
@@ -53,6 +53,7 @@
 - ✅ App shareable: user-generic paths allow deployment to any HiCAD user (Session 33)
 - ✅ DLL recompiled with bend radius fix: fixed compile.bat (added ISD.CAD.Base.dll, ISD.Utilities.dll) (Session 34)
 - ✅ DLL deployed to C:\HiCAD\Script\Utilities\ with force overwrite (Session 34)
+- ✅ HiCAD.ico replaces Qwen logo as agent avatar in chatbot (Session 35)
 
 ### Pending Verification
 - ⏸️ **Flange creation with new DLL** - Bend radius fix deployed (Session 34); awaiting live testing with HiCAD restart
@@ -167,6 +168,22 @@ python qwen_agent_config/run_web_ui.py
 ---
 
 ## RECENT CHANGES
+
+### Session 35 - HiCAD Icon Avatar
+
+**UI Enhancement**: Replaced Qwen logo with HiCAD.ico in chatbot avatar
+
+**Change**:
+- Modified `_create_agent_info_block()` in `custom_web_ui.py`
+- Agent avatar in chatbot messages now displays HiCAD.ico instead of default Qwen logo
+- Icon appears to the LEFT of agent responses in the conversation
+- Implemented in both initial agent config and model switching logic
+- File path passed directly to Gradio (not base64 data URI to avoid file handling errors)
+
+**Files Modified**:
+- `qwen_agent_config/custom_web_ui.py` (agent avatar loading in __init__ and switch_model methods)
+
+---
 
 ### Session 34 - DLL Recompilation & Deployment
 
@@ -385,4 +402,4 @@ var flangeModifier = new AttachFlange2(
 
 ---
 
-**End of Handoff** | Updated 2026-01-22 (Session 34) | Executor: Sonnet 4.5
+**End of Handoff** | Updated 2026-01-22 (Session 35) | Executor: Haiku 4.5

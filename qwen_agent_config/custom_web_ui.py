@@ -460,12 +460,19 @@ class HiCADWebUI:
             ),
         }
 
+        # Load HiCAD icon for agent avatar in chatbot
+        hicad_icon_path = Path(__file__).resolve().parent.parent / "docs" / "images" / "HiCAD.ico"
+        if hicad_icon_path.exists():
+            hicad_avatar = str(hicad_icon_path)
+        else:
+            hicad_avatar = None
+
         self.agent_config_list = [
             {
                 "name": agent.name,
                 "avatar": chatbot_config.get(
                     "agent.avatar",
-                    get_avatar_image(agent.name),
+                    hicad_avatar if hicad_avatar else get_avatar_image(agent.name),
                 ),
                 "description": agent.description or "I'm a helpful assistant.",
             }
@@ -634,14 +641,6 @@ class HiCADWebUI:
                             )
 
                         with gr.Row(elem_classes="input-row", equal_height=True):
-                            uploader = gr.UploadButton(
-                                "Upload",
-                                file_count="multiple",
-                                type="filepath",
-                                variant="secondary",
-                                elem_classes="upload-btn",
-                                scale=1,
-                            )
                             input = gr.Textbox(
                                 placeholder=self.input_placeholder,
                                 lines=1,
@@ -649,8 +648,17 @@ class HiCADWebUI:
                                 autofocus=True,
                                 elem_classes="chat-input",
                                 show_label=False,
-                                scale=9,
+                                scale=12,
                             )
+                            send_btn = gr.Button(
+                                "Send",
+                                variant="primary",
+                                size="sm",
+                                scale=1,
+                                elem_classes="send-btn",
+                            )
+
+                        with gr.Row(elem_classes="token-counter-row"):
                             clear_btn = gr.Button(
                                 "Clear",
                                 variant="secondary",
@@ -658,18 +666,17 @@ class HiCADWebUI:
                                 scale=1,
                                 elem_classes="clear-btn",
                             )
-                            send_btn = gr.Button(
-                                "Send",
-                                variant="primary",
-                                size="sm",
-                                scale=2,
-                                elem_classes="send-btn",
-                            )
-
-                        with gr.Row(elem_classes="token-counter-row"):
                             token_counter = gr.HTML(
                                 value=self._render_token_counter(0),
                                 elem_classes="token-counter",
+                            )
+                            uploader = gr.UploadButton(
+                                "Upload",
+                                file_count="multiple",
+                                type="filepath",
+                                variant="secondary",
+                                elem_classes="upload-btn",
+                                scale=1,
                             )
 
                     with gr.Column(scale=3, elem_classes="side-column"):
@@ -828,11 +835,17 @@ class HiCADWebUI:
                 self.agent_list = [new_agent]
                 self.agent_hub = None
 
-            # Update agent config
+            # Update agent config with HiCAD icon avatar
+            hicad_icon_path = Path(__file__).resolve().parent.parent / "docs" / "images" / "HiCAD.ico"
+            if hicad_icon_path.exists():
+                hicad_avatar = str(hicad_icon_path)
+            else:
+                hicad_avatar = None
+
             self.agent_config_list = [
                 {
                     "name": agent.name,
-                    "avatar": self.user_config.get("avatar", get_avatar_image(agent.name)),
+                    "avatar": self.user_config.get("avatar", hicad_avatar if hicad_avatar else get_avatar_image(agent.name)),
                     "description": agent.description or "I'm a helpful assistant.",
                 }
                 for agent in self.agent_list

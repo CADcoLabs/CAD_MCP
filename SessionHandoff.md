@@ -1,23 +1,36 @@
 # Session Handoff
 
-**Last Updated**: 2026-01-24 (Session 36 - UI Favicon Fix) | **Current Phase**: 3 (Live Integration Testing)
+**Last Updated**: 2026-01-24 (Session 37 - Parametric Panel Plan) | **Current Phase**: 3 → Task 2.6 Transition
 
 ---
 
 ## QUICK START (Next Session)
 
-**Session 36 Status**: UI branding fixed for Gradio 5.23.1 compatibility
-- ✅ Fixed favicon implementation (base64 data URL via `head` parameter)
-- ✅ Fixed Path import scope issue (UnboundLocalError resolved)
-- ✅ Browser tab shows "HiCAD Assistant" + HiCAD icon
-- ✅ Ready for live testing
+**Session 37 Status**: CRITICAL GAP IDENTIFIED - Parametric panel implementation required
+- ✅ Reviewed AdditionalTooling.txt proposals
+- ✅ Identified current `hicad_create_panel` limitations (no HCM variables, no formulas)
+- ✅ User confirmed: Parametric formulas ARE required for project viability
+- ✅ Created comprehensive implementation plan: `PARAMETRIC_PANEL_IMPLEMENTATION_PLAN.md`
+- ⚠️ **Current panel tool CANNOT create Super Panels per IMPERIAL training (pages 92-99)**
 
-**Immediate Next Actions** (Session 37):
-1. **Open HiCAD** → Load main assembly
-2. **Run `demo_run.cmd`** → Gradio UI should launch with MCP connected
-3. **Verify Status Panel**: Database ✓, MCP (14 tools) ✓, HiCAD ✓
-4. **Test Feature Tree**: "Create 70×36 panel" → "Show feature tree"
-5. **Coverage Gap**: Address 79% → 85% target
+**CRITICAL User Statement**:
+> "If we cannot create a good parametric panel with flanges and all of the necessary variables, there is no sense in creating anything else and we may as well retire this project."
+
+**Immediate Next Actions** (Session 38 - Task 2.6 Launch):
+1. **Complete Phase 3 Validation**:
+   - Deploy feature tree DLL (if not done)
+   - Live test current panel tool (confirm limitations)
+   - Validate infrastructure (RAG, MCP, sidecar)
+
+2. **Launch Task 2.6 - Parametric Panel Core**:
+   - Assign to **Codex GPT-5.2** (complex API research)
+   - Implement 3 CRITICAL tools:
+     - `hicad_set_hcm_variable` (P0) - Create/update HCM variables with formulas
+     - `hicad_apply_hcm_constraint` (P0) - Apply Smart Dimensioning constraints
+     - `hicad_attach_flange` standalone (P1) - Flange tool outside panel workflow
+   - Deliverable: True parametric Super Panel creation (3, 4, 5+ corners)
+
+3. **Reference Document**: `PARAMETRIC_PANEL_IMPLEMENTATION_PLAN.md` (project root)
 
 ---
 
@@ -28,11 +41,13 @@
 | Phase 0 | COMPLETE | Environment setup done |
 | Phase 1 | COMPLETE | Tasks 1.1-1.4 done |
 | Phase 2 | COMPLETE | All tool tasks done: 2.1, 2.1a-b, 2.2a-c. 12 tools, 89% coverage |
-| Phase 3 | IN PROGRESS (~80%) | Tasks 2.3, 2.4, 2.5.1 complete. Feature tree tools ready for live testing; DLL deployment pending |
+| Phase 3 | ~90% COMPLETE | Tasks 2.3, 2.4, 2.5.1 complete. Feature tree ready. **Gap identified**: Current panel tool insufficient |
+| **Task 2.6** | **PLANNED** | **Parametric Panel Core - 3 new tools (P0/P1) - CRITICAL for project viability** |
 
-**Active Task**: Task 2.5 - Live Integration (UI stable; ready for feature tree DLL deployment)
-**Current Grade**: B+ (All tools ready; awaiting live validation)
+**Active Task**: Task 2.6 - Parametric Panel Implementation (Session 38-39)
+**Current Grade**: B (Infrastructure stable; parametric tools needed)
 **Orchestrator**: Sonnet 4.5
+**Next Executor**: Codex GPT-5.2 (Task 2.6)
 
 ### What's Working
 - ✅ Core infrastructure stable (sidecar pipe, RAG memory, MCP server, Gradio UI)
@@ -47,6 +62,14 @@
 - ✅ Feature Tree tools ready: `hicad_get_feature_tree()` + `hicad_get_feature_details()` (Session 34)
 - ✅ demo_run.cmd flexible for home/work network configuration (Session 34)
 - ✅ Browser tab branding: "HiCAD Assistant" title + HiCAD.ico favicon (Session 36)
+
+### Critical Gap Identified (Session 37)
+- 🔴 **Parametric panel tool MISSING**: Current `hicad_create_panel` cannot create Super Panels
+  - No HCM variable creation (i_x*, i_y*, i_nr)
+  - No parametric formula support (e.g., `i_nr>3?i_x3:i_x0`)
+  - Only 4-sided panels (cannot handle 3, 5+ corners)
+  - Cannot work with pre-existing sketches
+- 🔴 **Project viability depends on fixing this gap** (user confirmed)
 
 ### Pending Verification
 - ⏸️ Feature tree tools: DLL deployment pending; live testing awaiting
@@ -70,6 +93,7 @@
 | 2.4 RAG Configuration | Sonnet 4.5 + User | A (95%) | COMPLETE |
 | 2.5.1 Feature Tree Tools | Codex GPT-5.2 | A (79% coverage) | COMPLETE - 128/128 tests passing |
 | 2.5 Live Integration | Codex + Sonnet 4.5 | B+ | IN PROGRESS - panel creation working; feature tree tools added; UI stable |
+| 2.6 Parametric Panel Core | Codex GPT-5.2 | PLANNED | Session 38-39 - Implement 3 P0/P1 tools: hicad_set_hcm_variable, hicad_apply_hcm_constraint, hicad_attach_flange |
 
 ---
 
@@ -108,7 +132,46 @@
 
 ---
 
-## RECOMMENDED NEXT ACTIONS (Session 35 - Priority Order)
+## RECOMMENDED NEXT ACTIONS (Session 38 - Priority Order)
+
+### CRITICAL - Task 2.6 Launch (Parametric Panel Core)
+
+**Objective**: Implement 3 tools to enable true Super Panel creation per IMPERIAL training manual.
+
+**Pre-Launch Validation**:
+1. Deploy feature tree DLL (if not done in Session 37)
+2. Live test current `hicad_create_panel` → confirm it cannot create Super Panels
+3. Verify infrastructure stable (sidecar, RAG, MCP)
+
+**Task 2.6 Delegation** (Codex GPT-5.2):
+1. Read `PARAMETRIC_PANEL_IMPLEMENTATION_PLAN.md` (project root)
+2. Read `super-panel-abbreviated.txt` (manual workflow)
+3. API Research Phase:
+   - **START HERE**: Search `docs/research/HicadCommunity/` for API examples (RickdeM's proven code)
+   - HCM variable API (Part.Variables or similar)
+   - HCM constraint API (ConstraintManager, SmartDimensioning)
+   - AttachFlange2 formula support
+4. Implementation Phase:
+   - C# sidecar: 3 tool methods in McpSidecarScript.cs
+   - Python wrappers: geometry_tools.py or new parametric_tools.py
+   - Unit tests: ≥20 tests, ≥85% coverage
+   - Integration test: Super Panel workflow
+5. Documentation Phase:
+   - Update tool_specifications.md
+   - Update system_prompt.txt
+   - Create task completion report
+
+**Success Criteria**:
+- Qwen AI can create 5-sided Super Panel via natural language
+- All HCM variables created (i_x0-i_x4, i_y0-i_y4, i_nr)
+- Conditional formulas work (changing i_nr reshapes panel)
+- Flanges attachable to any edge independently
+
+**Time Estimate**: 8-12 hours (1-2 sessions)
+
+**Reference Document**: `PARAMETRIC_PANEL_IMPLEMENTATION_PLAN.md`
+
+---
 
 ### Immediate Actions (Next Session)
 
@@ -159,6 +222,37 @@ demo_run.cmd
 ---
 
 ## RECENT CHANGES
+
+### Session 37 - Parametric Panel Plan & Gap Analysis
+
+**Problem Identified**: Current `hicad_create_panel` tool CANNOT create Super Panels per IMPERIAL training manual.
+
+**Root Cause**:
+- Tool creates rectangular base sheet + flanges (works for simple panels)
+- Missing: HCM variable system (i_x*, i_y*, i_nr)
+- Missing: Parametric formula support (conditional logic)
+- Missing: Auxiliary axes creation
+- Missing: Smart Dimensioning constraints
+
+**User Clarifications**:
+1. ✅ Parametric formulas ARE required (not optional)
+2. ✅ Standalone flange tool IS needed (outside panel workflow)
+3. ✅ HCM variable programmatic creation required
+4. ❌ HELiOS integration NOT needed (user doesn't use it)
+5. ⏸️ Catalog parts + flat patterns DEFERRED until panels work
+
+**Solution Plan**: Task 2.6 - Implement 3 new tools
+- `hicad_set_hcm_variable` (P0 - CRITICAL)
+- `hicad_apply_hcm_constraint` (P0 - CRITICAL)
+- `hicad_attach_flange` standalone (P1 - HIGH)
+
+**Files Created**:
+- `PARAMETRIC_PANEL_IMPLEMENTATION_PLAN.md` (comprehensive plan, project root)
+- `.claude/plans/tingly-munching-lobster.md` (assessment + user feedback)
+
+**Next**: Launch Task 2.6 with Codex GPT-5.2 (Session 38-39)
+
+---
 
 ### Session 36 - UI Favicon Fix (Gradio 5.23.1 Compatibility)
 

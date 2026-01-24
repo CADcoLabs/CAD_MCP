@@ -1,0 +1,35 @@
+Here is the step-by-step procedure to create a "Super Panel" (a panel that adapts to 3, 4, or 5+ corners) based on pages 92–99 and the supporting video transcripts that were also sharded into our database.
+Phase 1: Sketch & Constraints (The Scaffold)
+This phase creates the geometry that can change shape based on the grid it is placed on.
+1. Create Sketch: Start a New Sketch on the XY plane.
+2. Draw Auxiliary Axes:
+    ◦ Draw two lines starting from the origin (0,0): one vertical (Y-axis) and one horizontal (X-axis).
+    ◦ Critical Step: Select these lines, go to Sketch > Tools > Sort GE, and set them as Auxiliary geometry (dashed lines).
+    ◦ Fix Position: Use Sketch > HCM > Fix on both lines so they never move.
+3. Draw Shape: Draw a 5-sided polygon (pentagon) using Sketch > Draw > Line. Do not constrain it to the axes yet.
+4. Apply Coordinate Constraints:
+    ◦ Use Sketch > HCM > Smart dimensioning.
+    ◦ Constrain every corner point to the Vertical auxiliary line (creates X-distances). Name variables i_x0, i_x1, i_x2, i_x3, i_x4.
+    ◦ Constrain every corner point to the Horizontal auxiliary line (creates Y-distances). Name variables i_y0, i_y1, i_y2, i_y3, i_y4.
+    ◦ Set Origin: In the Part Variables dialog, set i_x0 and i_y0 to 0 so the panel anchors to the bottom-left.
+Phase 2: The i_nr Variable (The Logic)
+This tells HiCAD how to handle shapes with fewer corners than the 5 you drew.
+1. Create Variable: Open Part Variables and add a new variable named i_nr (Type: Number, Value: 5).
+2. Apply Conditional Formulas: You must tell the extra points to "snap back" to the origin if they aren't needed. Edit the dimension constraints (Double-click the constraint or use Edit Formula) for the 4th and 5th points:
+    ◦ 4th Corner (Point 3):
+        ▪ X Constraint: i_nr>3?i_x3:i_x0
+        ▪ Y Constraint: i_nr>3?i_y3:i_y0
+        ▪ Translation: If corners > 3, use point 3's coordinate; otherwise, go to 0.
+    ◦ 5th Corner (Point 4):
+        ▪ X Constraint: i_nr>4?i_x4:i_x0
+        ▪ Y Constraint: i_nr>4?i_y4:i_y0
+        ▪ Translation: If corners > 4, use point 4's coordinate; otherwise, go to 0.
+Phase 3: Creation & Fitting CS
+1. Create Sheet: Go to Sheet Metal > New > Sheet from Sketch. Select my sketch and define thickness/material.
+2. Define Fitting Coordinate System (Fitting CS): This is required for the panel to align with the installation grid.
+    ◦ Activate the Sheet Metal Main Part (not a flange).
+    ◦ Go to Drawing > Others > World CS > Define Fitting CS.
+    ◦ Origin: Select Absolute (A) 0 0 0 (The bottom-left corner i_x0, i_y0).
+    ◦ X-Axis: Select Relative (R) 20 0 0.
+    ◦ Y-Axis: Select Relative (R) 0 20 0.
+    ◦ Note: Clear the "point designation numbers" (1, 2, 3) if you are using this strictly for profile attachment, but for the main panel definition, standard points are usually fine.

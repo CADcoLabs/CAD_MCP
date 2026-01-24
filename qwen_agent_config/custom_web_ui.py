@@ -24,195 +24,577 @@ from qwen_agent.log import logger
 from qwen_agent.utils.utils import print_traceback
 
 CUSTOM_CSS = """
+/* ============================================
+   HiCAD Assistant - Modern Full-Height UI
+   ============================================ */
+
+/* Root & Body - Full viewport height */
 html, body {
   height: 100%;
   margin: 0;
   overflow: hidden !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background: #0a0e1a;
 }
 
+/* Gradio container overrides */
 .gradio-container,
 .gradio-container > .wrap,
 .gradio-container > .contain,
 .gradio-container > .container,
 .gradio-container > .main {
-  height: 100%;
-  max-height: 100%;
-  overflow: hidden;
-  padding: 0;
-  box-sizing: border-box;
+  height: 100% !important;
+  max-height: 100% !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+  margin: 0 auto !important;
+  max-width: 100vw !important;
+  width: 100% !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: stretch !important;
 }
 
+/* ============================================
+   Layout Root - Main Container
+   ============================================ */
 .layout-root {
-  height: 100vh;
-  max-height: 100vh;
-  overflow: hidden;
-  min-height: 0;
-  align-items: stretch;
+  height: 100vh !important;
+  max-height: 100vh !important;
+  width: 100% !important;
+  max-width: 100vw !important;
+  overflow: hidden !important;
+  min-height: 0 !important;
+  align-items: stretch !important;
+  background: linear-gradient(145deg, #0d1117 0%, #161b22 50%, #0d1117 100%);
+  position: relative;
+  margin: 0 auto !important;
 }
 
+/* Subtle grid pattern overlay */
+.layout-root::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 50px 50px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ============================================
+   Chat Column - Left Panel
+   ============================================ */
 .chat-column {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  min-height: 0;
-  gap: 0;
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  gap: 0 !important;
+  background: rgba(13, 17, 23, 0.6) !important;
+  border-right: 1px solid rgba(48, 54, 61, 0.5) !important;
+  position: relative;
+  z-index: 1;
+  backdrop-filter: blur(10px);
 }
+
+/* Chatbot holder - Main chat area */
 .chatbot-holder {
-  flex: 1 1 auto;
-  min-height: 0;
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  padding: 20px !important;
+  overflow: hidden !important;
 }
-.chat-input-row {
-  align-items: stretch;
-  gap: 8px;
-}
+
 .chatbot-holder .gradio-container,
 .chatbot-holder .gr-box {
-  height: 100%;
+  height: 100% !important;
+  min-height: 0 !important;
 }
 
-.side-column {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  min-height: 0;
-  overflow: auto;
-}
-
+/* Chat panel - Chatbot styling */
 .chat-panel {
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow: hidden;
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+  border-radius: 16px !important;
+  background: rgba(22, 27, 34, 0.8) !important;
+  border: 1px solid rgba(48, 54, 61, 0.6) !important;
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+  backdrop-filter: blur(20px);
 }
+
 .chatbot-fixed-height {
-  min-height: 200px;
+  min-height: 200px !important;
 }
 
 .chat-panel .bubble-wrap,
 .chat-panel .panel-wrap {
-  height: 100%;
-  min-height: 0;
+  height: 100% !important;
+  min-height: 0 !important;
+}
+
+/* ============================================
+   Input Controls
+   ============================================ */
+.input-row {
+  align-items: center !important;
+  gap: 12px !important;
+  padding: 16px 20px 20px 20px !important;
+  flex: 0 0 auto !important;
+  background: rgba(13, 17, 23, 0.8) !important;
+  border-top: 1px solid rgba(48, 54, 61, 0.5) !important;
+  backdrop-filter: blur(10px);
 }
 
 .chat-input {
-  flex: 0 0 auto;
-}
-.input-row {
-  align-items: center;
-  gap: 8px;
-  padding: 4px 0 0 0;
-  flex: 0 0 auto;
-}
-.upload-btn button,
-.upload-btn .file-upload {
-  height: 42px;
-  min-width: 90px;
-  padding: 0 12px;
-}
-.clear-btn button {
-  min-width: 80px;
-  height: 42px;
-  padding: 0 12px;
-}
-.send-btn button {
-  min-width: 96px;
-  height: 42px;
-  padding: 0 14px;
+  flex: 0 0 auto !important;
 }
 
-.status-wrapper {
-  padding: 0 0 8px 0;
-  width: 100%;
-}
-
-.status-bar {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  flex-wrap: wrap;
-  margin: 0;
-}
-
-.status-pill {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
-  border-radius: 10px;
-  padding: 8px 10px;
-  min-width: 220px;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
-}
-
-.status-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 9999px;
-  display: inline-block;
-}
-
-.status-text {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.status-label {
-  font-weight: 600;
-  font-size: 14px;
-  color: #0f172a;
-}
-
-.status-detail {
-  font-size: 12px;
-  color: #475569;
-  line-height: 1.35;
-}
-
-.status-refresh-btn {
-  align-self: center;
-  margin-left: auto;
-}
-
-.token-counter {
-  font-size: 12px;
-  font-weight: 400;
-  text-align: center;
-  padding: 0;
-  border: none;
-  background: transparent;
-  margin: 0;
-}
-
+/* Token counter row */
 .token-counter-row {
-  display: flex;
-  justify-content: center;
-  width: 100%;
-  padding: 2px 0 0 0;
-  flex: 0 0 auto;
+  display: flex !important;
+  justify-content: center !important;
+  width: 100% !important;
+  padding: 0 20px 20px 20px !important;
+  flex: 0 0 auto !important;
+  background: rgba(13, 17, 23, 0.8) !important;
+}
+
+/* Token counter */
+.token-counter {
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  text-align: center !important;
+  padding: 0 20px !important;
+  margin: 0 !important;
+  height: 44px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
 }
 
 .token-counter.low {
-  color: #16a34a;
+  color: #3fb950 !important;
 }
 
 .token-counter.medium {
-  color: #ca8a04;
+  color: #d29922 !important;
 }
 
 .token-counter.high {
-  color: #dc2626;
+  color: #f85149 !important;
+  animation: warning-pulse 1.5s ease-in-out infinite !important;
 }
 
+@keyframes warning-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.02); }
+}
+
+/* ============================================
+   Buttons
+   ============================================ */
+/* Send button */
+.send-btn button {
+  min-width: 100px !important;
+  height: 48px !important;
+  padding: 0 24px !important;
+  border-radius: 10px !important;
+  font-weight: 600 !important;
+  font-size: 14px !important;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  box-shadow:
+    0 4px 12px rgba(56, 139, 253, 0.3),
+    0 2px 4px rgba(0, 0, 0, 0.2) !important;
+  background: linear-gradient(135deg, #388bfd 0%, #1f6feb 100%) !important;
+  border: 1px solid rgba(56, 139, 253, 0.5) !important;
+}
+
+.send-btn button:hover {
+  transform: translateY(-2px) !important;
+  box-shadow:
+    0 8px 20px rgba(56, 139, 253, 0.4),
+    0 4px 8px rgba(0, 0, 0, 0.3) !important;
+  background: linear-gradient(135deg, #4dabf7 0%, #339af0 100%) !important;
+}
+
+.send-btn button:active {
+  transform: translateY(0) !important;
+  box-shadow:
+    0 2px 8px rgba(56, 139, 253, 0.3),
+    0 1px 2px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Clear button */
+.clear-btn button {
+  min-width: 85px !important;
+  height: 44px !important;
+  padding: 0 18px !important;
+  border-radius: 10px !important;
+  font-weight: 500 !important;
+  font-size: 14px !important;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2) !important;
+  background: rgba(48, 54, 61, 0.8) !important;
+  border: 1px solid rgba(110, 118, 129, 0.5) !important;
+  color: #c9d1d9 !important;
+}
+
+.clear-btn button:hover {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+  background: rgba(65, 72, 81, 0.9) !important;
+  border-color: rgba(139, 148, 158, 0.6) !important;
+}
+
+/* Upload button */
+.upload-btn button,
+.upload-btn .file-upload {
+  height: 44px !important;
+  min-width: 95px !important;
+  padding: 0 18px !important;
+  border-radius: 10px !important;
+  font-weight: 500 !important;
+  font-size: 14px !important;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2) !important;
+  background: rgba(48, 54, 61, 0.8) !important;
+  border: 1px solid rgba(110, 118, 129, 0.5) !important;
+  color: #c9d1d9 !important;
+}
+
+.upload-btn button:hover,
+.upload-btn .file-upload:hover {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+  background: rgba(65, 72, 81, 0.9) !important;
+  border-color: rgba(139, 148, 158, 0.6) !important;
+}
+
+/* ============================================
+   Side Column - Right Sidebar
+   ============================================ */
+.side-column {
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  background: rgba(13, 17, 23, 0.4) !important;
+  padding: 20px !important;
+  gap: 20px !important;
+  position: relative;
+  z-index: 1;
+  backdrop-filter: blur(10px);
+}
+
+/* Custom scrollbar for sidebar */
+.side-column::-webkit-scrollbar {
+  width: 8px;
+}
+
+.side-column::-webkit-scrollbar-track {
+  background: rgba(22, 27, 34, 0.5);
+  border-radius: 4px;
+}
+
+.side-column::-webkit-scrollbar-thumb {
+  background: rgba(48, 54, 61, 0.8);
+  border-radius: 4px;
+}
+
+.side-column::-webkit-scrollbar-thumb:hover {
+  background: rgba(65, 72, 81, 0.9);
+}
+
+/* ============================================
+   Model Selector
+   ============================================ */
 .model-selector-wrapper {
-  margin-bottom: 12px;
+  margin-bottom: 0 !important;
 }
 
+.model-selector-wrapper > div {
+  background: rgba(22, 27, 34, 0.8) !important;
+  border: 1px solid rgba(48, 54, 61, 0.6) !important;
+  border-radius: 12px !important;
+  padding: 14px !important;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2) !important;
+}
+
+.model-selector-wrapper > div:hover {
+  background: rgba(30, 36, 43, 0.9) !important;
+  border-color: rgba(88, 166, 255, 0.4) !important;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3) !important;
+}
+
+.model-selector-wrapper label {
+  color: #f0f6fc !important;
+  font-weight: 600 !important;
+  font-size: 14px !important;
+  letter-spacing: 0.02em !important;
+}
+
+.model-selector-wrapper .info {
+  color: #8b949e !important;
+  font-size: 12px !important;
+}
+
+/* ============================================
+   Status Panel
+   ============================================ */
+.status-wrapper {
+  padding: 0 !important;
+  width: 100% !important;
+}
+
+.status-bar {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+  align-items: stretch !important;
+  margin: 0 !important;
+}
+
+.status-pill {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  background: rgba(22, 27, 34, 0.8) !important;
+  border: 1px solid rgba(48, 54, 61, 0.6) !important;
+  border-radius: 12px !important;
+  padding: 14px 16px !important;
+  min-width: 220px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2) !important;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.status-pill:hover {
+  background: rgba(30, 36, 43, 0.9) !important;
+  border-color: rgba(88, 166, 255, 0.3) !important;
+  transform: translateX(4px) !important;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3) !important;
+}
+
+.status-dot {
+  width: 14px !important;
+  height: 14px !important;
+  border-radius: 9999px !important;
+  display: inline-block !important;
+  box-shadow: 0 0 12px currentColor !important;
+  animation: pulse 2s ease-in-out infinite !important;
+  flex-shrink: 0 !important;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(0.95); }
+}
+
+.status-text {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 3px !important;
+  flex: 1 !important;
+}
+
+.status-label {
+  font-weight: 600 !important;
+  font-size: 14px !important;
+  color: #f0f6fc !important;
+  letter-spacing: 0.02em !important;
+}
+
+.status-detail {
+  font-size: 12px !important;
+  color: #8b949e !important;
+  line-height: 1.4 !important;
+}
+
+/* Status refresh button */
+.status-refresh-btn {
+  align-self: center !important;
+  margin-left: auto !important;
+  margin-top: 10px !important;
+}
+
+.status-refresh-btn button {
+  height: 38px !important;
+  padding: 0 18px !important;
+  border-radius: 10px !important;
+  font-weight: 500 !important;
+  font-size: 13px !important;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2) !important;
+  background: rgba(48, 54, 61, 0.8) !important;
+  border: 1px solid rgba(110, 118, 129, 0.5) !important;
+  color: #c9d1d9 !important;
+}
+
+.status-refresh-btn button:hover {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+  background: rgba(65, 72, 81, 0.9) !important;
+  border-color: rgba(139, 148, 158, 0.6) !important;
+}
+
+/* ============================================
+   Logos & Info Section
+   ============================================ */
 .logos-info-section {
-  text-align: center;
-  padding: 12px 0;
+  text-align: center !important;
+  padding: 0 !important;
+  background: rgba(22, 27, 34, 0.8) !important;
+  border: 1px solid rgba(48, 54, 61, 0.6) !important;
+  border-radius: 16px !important;
+  padding: 24px 20px !important;
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  backdrop-filter: blur(20px);
+}
+
+.logos-info-section:hover {
+  background: rgba(30, 36, 43, 0.9) !important;
+  border-color: rgba(88, 166, 255, 0.3) !important;
+  transform: translateY(-4px) !important;
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Logo container - Stacked layout */
+.logo-container {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 15px !important;
+  margin-bottom: 20px !important;
+  position: relative !important;
+  min-height: 140px !important;
+}
+
+/* Mullets logo - Top layer */
+.mullets-logo {
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: 70px !important;
+  object-fit: contain !important;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3)) !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  position: relative !important;
+  z-index: 2 !important;
+  margin-bottom: 0 !important;
+}
+
+.mullets-logo:hover {
+  transform: scale(1.08) translateY(-2px) !important;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.4)) !important;
+}
+
+/* ISD logo - Bottom layer */
+.isd-logo {
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: 60px !important;
+  object-fit: contain !important;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3)) !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  position: relative !important;
+  z-index: 1 !important;
+  margin-top: 0 !important;
+}
+
+.isd-logo:hover {
+  transform: scale(1.08) translateY(-2px) !important;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.4)) !important;
+}
+
+/* Agent title */
+.agent-title {
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  color: #f0f6fc !important;
+  line-height: 1.4 !important;
+  letter-spacing: 0.03em !important;
+  margin-bottom: 6px !important;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Agent subtitle */
+.agent-subtitle {
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  color: #8b949e !important;
+  line-height: 1.5 !important;
+}
+
+/* HiCAD icon wrapper */
+.hicad-icon-wrapper {
+  display: flex !important;
+  justify-content: center !important;
+  margin-bottom: 10px !important;
+}
+
+.hicad-icon {
+  width: 48px !important;
+  height: 48px !important;
+  object-fit: contain !important;
+}
+
+/* ============================================
+   Responsive Design
+   ============================================ */
+@media (max-width: 1200px) {
+  .layout-root {
+    flex-direction: column !important;
+  }
+  
+  .chat-column {
+    border-right: none !important;
+    border-bottom: 1px solid rgba(48, 54, 61, 0.5) !important;
+  }
+  
+  .side-column {
+    max-height: 40vh !important;
+  }
+}
+
+/* ============================================
+   Additional Polish
+   ============================================ */
+
+/* Focus states for accessibility */
+*:focus-visible {
+  outline: 2px solid rgba(56, 139, 253, 0.6) !important;
+  outline-offset: 2px !important;
+}
+
+/* Smooth transitions for all interactive elements */
+button, .file-upload, select, input {
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* Text selection color */
+::selection {
+  background: rgba(56, 139, 253, 0.3) !important;
+  color: #f0f6fc !important;
 }
 """
 
@@ -267,12 +649,19 @@ class HiCADWebUI:
             ),
         }
 
+        # Load HiCAD icon for agent avatar in chatbot
+        hicad_icon_path = Path(__file__).resolve().parent.parent / "docs" / "images" / "HiCAD.ico"
+        if hicad_icon_path.exists():
+            hicad_avatar = str(hicad_icon_path)
+        else:
+            hicad_avatar = None
+
         self.agent_config_list = [
             {
                 "name": agent.name,
                 "avatar": chatbot_config.get(
                     "agent.avatar",
-                    get_avatar_image(agent.name),
+                    hicad_avatar if hicad_avatar else get_avatar_image(agent.name),
                 ),
                 "description": agent.description or "I'm a helpful assistant.",
             }
@@ -390,9 +779,21 @@ class HiCADWebUI:
         base_css = _load_base_css()
         combined_css = f"{base_css}\n{CUSTOM_CSS}" if base_css else CUSTOM_CSS
 
+        # Set custom favicon using base64 data URL (Gradio 5.x compatible)
+        from pathlib import Path
+        import base64
+        favicon_path = Path(__file__).resolve().parent.parent / "docs" / "images" / "HiCAD.ico"
+        custom_head = ""
+        if favicon_path.exists():
+            with open(favicon_path, "rb") as f:
+                favicon_b64 = base64.b64encode(f.read()).decode()
+                custom_head = f'<link rel="icon" type="image/x-icon" href="data:image/x-icon;base64,{favicon_b64}">'
+
         with gr.Blocks(
             css=combined_css,
             theme=customTheme,
+            title="HiCAD Assistant",
+            head=custom_head if custom_head else None,
         ) as demo:
             history = gr.State([])
             with ms.Application():
@@ -441,14 +842,6 @@ class HiCADWebUI:
                             )
 
                         with gr.Row(elem_classes="input-row", equal_height=True):
-                            uploader = gr.UploadButton(
-                                "Upload",
-                                file_count="multiple",
-                                type="filepath",
-                                variant="secondary",
-                                elem_classes="upload-btn",
-                                scale=1,
-                            )
                             input = gr.Textbox(
                                 placeholder=self.input_placeholder,
                                 lines=1,
@@ -456,8 +849,17 @@ class HiCADWebUI:
                                 autofocus=True,
                                 elem_classes="chat-input",
                                 show_label=False,
-                                scale=9,
+                                scale=12,
                             )
+                            send_btn = gr.Button(
+                                "Send",
+                                variant="primary",
+                                size="sm",
+                                scale=1,
+                                elem_classes="send-btn",
+                            )
+
+                        with gr.Row(elem_classes="token-counter-row"):
                             clear_btn = gr.Button(
                                 "Clear",
                                 variant="secondary",
@@ -465,18 +867,17 @@ class HiCADWebUI:
                                 scale=1,
                                 elem_classes="clear-btn",
                             )
-                            send_btn = gr.Button(
-                                "Send",
-                                variant="primary",
-                                size="sm",
-                                scale=2,
-                                elem_classes="send-btn",
-                            )
-
-                        with gr.Row(elem_classes="token-counter-row"):
                             token_counter = gr.HTML(
                                 value=self._render_token_counter(0),
                                 elem_classes="token-counter",
+                            )
+                            uploader = gr.UploadButton(
+                                "Upload",
+                                file_count="multiple",
+                                type="filepath",
+                                variant="secondary",
+                                elem_classes="upload-btn",
+                                scale=1,
                             )
 
                     with gr.Column(scale=3, elem_classes="side-column"):
@@ -525,8 +926,6 @@ class HiCADWebUI:
 
                         agent_info_block = self._create_agent_info_block()
 
-                        agent_plugins_block = self._create_agent_plugins_block()
-
                         if self.prompt_suggestions:
                             gr.Examples(
                                 label=self.labels["suggestions_label"],
@@ -541,7 +940,6 @@ class HiCADWebUI:
                             outputs=[
                                 agent_selector,
                                 agent_info_block,
-                                agent_plugins_block,
                             ],
                             queue=False,
                         )
@@ -595,17 +993,21 @@ class HiCADWebUI:
                     )
             demo.load(None)
 
+        # Get docs/images directory for allowed_paths
+        from pathlib import Path
+        docs_images_path = str(Path(__file__).resolve().parent.parent / "docs" / "images")
+
         demo.queue(default_concurrency_limit=concurrency_limit).launch(
             share=share,
             server_name=server_name,
             server_port=server_port,
+            allowed_paths=[docs_images_path],
         )
 
     def change_agent(self, agent_selector):
         yield (
             agent_selector,
             self._create_agent_info_block(agent_selector),
-            self._create_agent_plugins_block(agent_selector),
         )
 
     def clear_history(self):
@@ -634,11 +1036,17 @@ class HiCADWebUI:
                 self.agent_list = [new_agent]
                 self.agent_hub = None
 
-            # Update agent config
+            # Update agent config with HiCAD icon avatar
+            hicad_icon_path = Path(__file__).resolve().parent.parent / "docs" / "images" / "HiCAD.ico"
+            if hicad_icon_path.exists():
+                hicad_avatar = str(hicad_icon_path)
+            else:
+                hicad_avatar = None
+
             self.agent_config_list = [
                 {
                     "name": agent.name,
-                    "avatar": self.user_config.get("avatar", get_avatar_image(agent.name)),
+                    "avatar": self.user_config.get("avatar", hicad_avatar if hicad_avatar else get_avatar_image(agent.name)),
                     "description": agent.description or "I'm a helpful assistant.",
                 }
                 for agent in self.agent_list
@@ -801,25 +1209,53 @@ class HiCADWebUI:
     def _create_agent_info_block(self, agent_index=0):
         from qwen_agent.gui.gradio_dep import gr
         from pathlib import Path
+        import base64
 
-        # Build custom HTML with logos instead of Qwen avatar
+        # Load logos
         project_root = Path(__file__).resolve().parent.parent
         mullets_logo = project_root / "docs" / "images" / "MulletsLogoSM.png"
         isd_logo = project_root / "docs" / "images" / "ISD_Group_HiCAD-1A.png"
+        hicad_icon = project_root / "docs" / "images" / "HiCAD.ico"
 
-        mullets_url = mullets_logo.as_uri() if mullets_logo.exists() else ""
-        isd_url = isd_logo.as_uri() if isd_logo.exists() else ""
+        # Convert images to base64 data URIs for reliable loading
+        mullets_data = ""
+        isd_data = ""
+        hicad_data = ""
 
-        # Custom HTML with logos
-        html_content = '<div style="text-align: center; padding: 16px 0;">'
+        if mullets_logo.exists():
+            with open(mullets_logo, "rb") as f:
+                mullets_data = f"data:image/png;base64,{base64.b64encode(f.read()).decode()}"
 
-        if mullets_url:
-            html_content += f'<img src="{mullets_url}" alt="Mullets Aluminum" style="max-width: 100%; height: auto; max-height: 60px; margin-bottom: 8px; display: block;" />'
+        if isd_logo.exists():
+            with open(isd_logo, "rb") as f:
+                isd_data = f"data:image/png;base64,{base64.b64encode(f.read()).decode()}"
 
-        if isd_url:
-            html_content += f'<img src="{isd_url}" alt="ISD Group HiCAD" style="max-width: 100%; height: auto; max-height: 50px; margin-bottom: 12px; display: block;" />'
+        if hicad_icon.exists():
+            with open(hicad_icon, "rb") as f:
+                hicad_data = f"data:image/x-icon;base64,{base64.b64encode(f.read()).decode()}"
 
-        html_content += '<div style="font-size: 14px; font-weight: 500; color: #0f172a; line-height: 1.4;">HiCAD Assistant<br />AI assistant for HiCAD 2025 automation</div>'
+        # Custom HTML with stacked logos (Mullets on top of ISD)
+        html_content = '<div class="logos-info-section">'
+
+        if mullets_data or isd_data:
+            html_content += '<div class="logo-container">'
+
+            # Mullets logo first (top layer)
+            if mullets_data:
+                html_content += f'<img src="{mullets_data}" alt="Mullets Aluminum" class="mullets-logo" />'
+
+            # ISD logo second (bottom layer)
+            if isd_data:
+                html_content += f'<img src="{isd_data}" alt="ISD Group HiCAD" class="isd-logo" />'
+
+            html_content += '</div>'
+
+        # HiCAD icon above title
+        if hicad_data:
+            html_content += f'<div class="hicad-icon-wrapper"><img src="{hicad_data}" alt="HiCAD" class="hicad-icon" /></div>'
+
+        html_content += '<div class="agent-title">HiCAD Assistant</div>'
+        html_content += '<div class="agent-subtitle">AI assistant for HiCAD 2025 automation</div>'
         html_content += '</div>'
 
         return gr.HTML(html_content)

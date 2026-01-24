@@ -1,0 +1,203 @@
+We have a strong foundation of tools, particularly for geometry creation. However, based on a "Super Panel" workflow and the HELiOS integration highlighted in my HiCAD training manuals, we are missing some highly critical tools for parametrics and data management.
+
+Here are 4 high-impact tools to add, based on my sources:
+1. HCM & Variable Management
+To build the "Super Panel" (from pages 92–99), my Qwen AI needs to manipulate variables like i_nr or i_x0 dynamically,.
+• Tool Name: hicad_set_hcm_variable
+• Description: Updates or creates variables in the HiCAD Constraint Manager (HCM) for a specific part.
+• Parameters:
+    ◦ part_id: string
+    ◦ variable_name: string (e.g., "i_nr", "i_length")
+    ◦ value: number or string (formula)
+2. HELiOS PDM Integration
+The manuals emphasize that HiCAD relies heavily on HELiOS for BOMs and article data,.
+• Tool Name: hicad_helios_get_article_data
+• Description: Fetches PDM data (Article Number, Status, Material) for a selected part to validate if it is "Released" or "In Work".
+• Parameters:
+    ◦ part_id: string
+3. Sheet Metal Development (Unfolding)
+Creating a panel is step one; generating the flat pattern for the laser cutter is step two,.
+• Tool Name: hicad_sheet_create_development
+• Description: Generates the 2D flat pattern (development) of a 3D sheet metal part.
+• Parameters:
+    ◦ part_id: string
+    ◦ approximation_mode: string (default: "analytic")
+4. Catalog Insertion
+Instead of drawing every beam, you should be able to pull standard profiles (like the "AISC HP" mentioned in the training) directly from the library,.
+• Tool Name: hicad_insert_catalogue_part
+• Description: Inserts a standard part or profile from the HiCAD Catalogue based on a table code.
+• Parameters:
+    ◦ catalog_path: string (e.g., "Steel Engineering > I-Beams")
+    ◦ norm: string (e.g., "HEB 200")
+    ◦ position: array [x,y,z]
+
+I would like to detail the parameters for the HCM tool first, since that directly relates to the Super Panel logic.
+
+To enable our Qwen AI to build the panel, it needs a tool to define and update variables programmatically.
+
+Tool Definition: hicad_set_hcm_variable
+Description: Creates or updates a variable in the HiCAD Constraint Manager (HCM) for the active part or sketch. This is essential for defining the corner count (i_nr) and coordinate limits (i_x..., i_y...).
+Parameters:
+• name (string, required): The name of the variable.
+    ◦ Example: "i_nr", "i_x0", "i_y3".
+• value (string or number, required): The value or formula to assign.
+    ◦ Example: 4 (for corner count) or "i_nr>3?i_x3:i_x0" (for the conditional logic).
+• comment (string, optional): A description for the variable.
+    ◦ Example: "Number of corners".
+
+--------------------------------------------------------------------------------
+Example Usage for "Super Panel" (Step 4 of Protocol)
+To set the panel to have 4 corners as per the protocol:
+{
+  "name": "hicad_set_hcm_variable",
+  "arguments": {
+    "name": "i_nr",
+    "value": 4,
+    "comment": "Corner count variable"
+  }
+}
+To set the conditional logic for the 4th corner (Point 3) so it snaps to zero if not needed:
+{
+  "name": "hicad_set_hcm_variable",
+  "arguments": {
+    "name": "i_x3_logic",
+    "value": "i_nr>3?i_x3:i_x0"
+  }
+}
+
+To define the Geometric Constraints tool next (to link these variables to the sketch lines)...
+
+To make a "Super Panel" shape adapt to the grid via Element Installation, the Qwen AI needs to constrain the sketch points to the auxiliary axes using the variables we just defined.
+
+Here is the tool definition for applying those constraints:
+
+Tool Definition: hicad_apply_hcm_constraint
+Description: Applies a geometric or dimensional constraint between two entities (points or lines) in the active sketch. This is required to link the panel corners to the i_x and i_y variables.
+Parameters:
+• constraint_type (string, required): The type of constraint.
+    ◦ Options: "distance_x", "distance_y", "distance_absolute", "coincident", "fix".
+    ◦ Note: For the Super Panel, you will primarily use "distance_x" (from vertical axis) and "distance_y" (from horizontal axis).
+• entity1_id (string, required): The ID of the first geometry element (e.g., "Point_3").
+• entity2_id (string, required): The ID of the second geometry element (e.g., "Aux_Line_Vertical").
+• value (string or number, optional): The variable name or formula to assign to the dimension.
+    ◦ Example: "i_x3" or "i_nr>3?i_x3:i_x0".
+
+--------------------------------------------------------------------------------
+Example Usage: Step 4 of Protocol
+To constrain the 4th corner (Point 3) to the Vertical Axis using the conditional logic (so it snaps to 0 if the panel only needs 3 corners):
+{
+  "name": "hicad_apply_hcm_constraint",
+  "arguments": {
+    "constraint_type": "distance_x",
+    "entity1_id": "Point_3",
+    "entity2_id": "Aux_Line_Vertical",
+    "value": "i_nr>3?i_x3:i_x0"
+  }
+}
+
+This completes the logic required to make the sketch "green" (fully constrained) and adaptive.
+
+We have the Variables tool and the Constraints tool. The final piece for this workflow is the Sheet Creation tool to turn that sketch into a 3D part. 
+
+Here is the definition for the Sheet Creation tool, which transforms our constrained 5-sided sketch into a 3D base sheet.
+Tool Definition: hicad_create_sheet_from_sketch
+Description: Creates a 3D Sheet Metal base part derived from a closed 2D sketch profile. This is the "body" of our Super Panel.
+Parameters:
+• sketch_id (string, required): The name or ID of the sketch to extrude (e.g., "Sketch_1").
+• thickness (number, required): The sheet thickness in drawing units (e.g., 0.125 or 2.0).
+• material (string, optional): The material name (e.g., "Aluminum 5052").
+• fitting_direction (string, optional): Defines the extrusion direction relative to the sketch plane.
+    ◦ Options: "+z", "-z", "centered".
+    ◦ Note: For façade panels, -z is often used so the outer face remains on the grid line,.
+
+--------------------------------------------------------------------------------
+Example Usage: Step 5 of Protocol
+To create the main panel body with a thickness of 0.2" (as referenced in your training docs):
+{
+  "name": "hicad_create_sheet_from_sketch",
+  "arguments": {
+    "sketch_id": "Super_Panel_Sketch",
+    "thickness": 0.2,
+    "material": "Aluminum",
+    "fitting_direction": "-z"
+  }
+}
+
+This completes the tools for Variables, Constraints, and Base Sheet.
+
+The final major tool required for this specific workflow is Attaching Flanges (to create the returns on all 5 sides). 
+
+Here is the definition for the Attach Flange tool. This is the workhorse for creating the returns on our "Super Panel."
+Tool Definition: hicad_attach_flange
+Description: Attaches a flange to a selected edge of a sheet metal part. It supports parametric formulas for length and angle, which is required for the "Super Panel" logic (e.g., toggling a return on or off based on a variable).
+Parameters:
+• edge_id (string, required): The ID of the sheet edge to attach to.
+    ◦ Note: Selecting the top edge usually bends down, while the bottom edge bends up.
+• length (string or number, required): The length of the flange. Accepts HCM formulas.
+    ◦ Example: 2.0 or "connection_top=0?1.6:top_length".
+• angle (string or number, required): The bend angle. Accepts HCM formulas.
+    ◦ Example: 90 or "connection_top=0?90:top_angle".
+• fitting_mode (string, optional): Determines how the flange connects relative to the base dimension.
+    ◦ Default: "Shorten, outer" (Maintains the overall panel dimension by shortening the base sheet).
+    ◦ Options: "Shorten, outer", "To plane, outer", "Without shortening".
+• reference (string, optional): How the length is measured.
+    ◦ Default: "Direct, outer".
+
+--------------------------------------------------------------------------------
+Example Usage: Step 6 of Protocol (The Logic)
+To attach the top flange that can "disappear" or change size based on the connection_top variable (as detailed in your training docs):
+{
+  "name": "hicad_attach_flange",
+  "arguments": {
+    "edge_id": "Top_Edge_1",
+    "length": "connection_top=0?1.6:top_length",
+    "angle": "connection_top=0?90:top_angle",
+    "fitting_mode": "Shorten, outer"
+  }
+}
+
+This completes the geometry creation tools.
+
+The final step in the workflow is saving this logic to the catalog so it can be reused as a "Smart Part." But I can take care of that.  This is enough for now.
+
+
+Below are suggestions made by Qwen AI that has referenced the DB and made some suggestions.  Disregard or compare if some of this has already been planned or implemented.
+
+
+🔍 1.
+Sheet Metal Bending & Development Tools
+✅ Feasible? Yes
+Evidence:
+The ISD.CAD.SheetMetal.Development3D namespace is referenced in HiCAD documentation as part of sheet metal analysis.
+The SheetManufacturingTestResult and ProcessingFace classes support evaluating flat patterns, bends, and cutouts.
+BoltingCheck, ThreadHole, and RectangleHole indicate hole-based geometry processing that can feed into bend logic.
+🔎 Conclusion: While there is no direct "create development" function in the current toolset, bend analysis and flat pattern validation are supported via existing classes. A custom automation script could simulate this using SheetManufacturingTestResult.
+
+✅ Feasible with workaround: Use hicad_query_parts + get_part_properties to extract holes/edges → apply bend logic via external rules engine.
+
+
+🔍 3.
+Manufacturing Analysis & Validation
+✅✅ Feasible? Yes – Highly Feasible
+Evidence:
+The BoltingCheck class has:
+get_ToolsForNut(), get_ToolsForLockNut() → returns list of valid tools for nuts and locknuts.
+ToolData contains detailed tool properties (e.g., size, type).
+BoltingCheckResult provides validation outcomes (errors/warnings).
+SheetManufacturingTestResult validates sheet part manufacturability.
+🔎 Conclusion: We can run a bolting check or query valid tools for nuts/locknuts. This directly supports early-stage manufacturability checks.
+
+✅ Feasible now: Use hicad_query_parts, filter by holes → call BoltingData.get_ToolsForNut() (via reflection if exposed) to validate compatibility.
+
+
+🔍 5.
+Feature Tree & Process Flow Visualization
+✅ Feasible? Partially (with workaround)
+Evidence:
+hicad_get_feature_tree() lists all features in a part.
+hicad_get_feature_details(feature_id) provides error states and geometry counts.
+No direct visualization function exists.
+🔎 Conclusion: We can retrieve the full feature tree structure. Visualization would require external tools (e.g., Python + Graphviz) to render it as a diagram.
+
+✅ Feasible with external tooling: Use hicad_get_feature_tree() → parse and export to graph format.
+

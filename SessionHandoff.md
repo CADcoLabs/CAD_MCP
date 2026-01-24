@@ -1,23 +1,23 @@
 # Session Handoff
 
-**Last Updated**: 2026-01-23 (Session 34 - Feature Tree Implementation Complete) | **Current Phase**: 3 (Live Integration Testing)
+**Last Updated**: 2026-01-24 (Session 36 - UI Favicon Fix) | **Current Phase**: 3 (Live Integration Testing)
 
 ---
 
 ## QUICK START (Next Session)
 
-**Session 34 Status**: Feature Tree Implementation (Task 2.5.1) COMPLETE by Codex GPT-5.2
-- ✅ 128/128 unit tests passing
-- ✅ 79% coverage (feature_tools module at 96%)
-- ✅ Two new tools implemented: `hicad_get_feature_tree()` + `hicad_get_feature_details()`
-- ✅ Completion Report: `docs/task_completion_reports/task_2.5.1_feature_tree_implementation.md`
+**Session 36 Status**: UI branding fixed for Gradio 5.23.1 compatibility
+- ✅ Fixed favicon implementation (base64 data URL via `head` parameter)
+- ✅ Fixed Path import scope issue (UnboundLocalError resolved)
+- ✅ Browser tab shows "HiCAD Assistant" + HiCAD icon
+- ✅ Ready for live testing
 
-**Immediate Next Actions** (Session 35):
-1. **Deploy DLL**: Copy compiled McpSidecarScript.dll to `C:\HiCAD\Script\Utilities\` and restart HiCAD
-2. **Live Test**: Run `demo_run.cmd` and test feature tree retrieval via Gradio UI
-3. **Coverage Gap**: Address remaining 6% gap (79% → 85% target) - diagnostics/low-use modules
-
-**demo_run.cmd Update**: Added flexible host configuration (127.0.0.1 for home, 0.0.0.0 for work network access)
+**Immediate Next Actions** (Session 37):
+1. **Open HiCAD** → Load main assembly
+2. **Run `demo_run.cmd`** → Gradio UI should launch with MCP connected
+3. **Verify Status Panel**: Database ✓, MCP (14 tools) ✓, HiCAD ✓
+4. **Test Feature Tree**: "Create 70×36 panel" → "Show feature tree"
+5. **Coverage Gap**: Address 79% → 85% target
 
 ---
 
@@ -30,9 +30,9 @@
 | Phase 2 | COMPLETE | All tool tasks done: 2.1, 2.1a-b, 2.2a-c. 12 tools, 89% coverage |
 | Phase 3 | IN PROGRESS (~80%) | Tasks 2.3, 2.4, 2.5.1 complete. Feature tree tools ready for live testing; DLL deployment pending |
 
-**Active Task**: Task 2.5 - Live Integration (Feature tree tools complete; coverage gap remediation next)
-**Current Grade**: B+ (Feature tree tools complete; awaiting DLL deployment & live validation)
-**Orchestrator**: Sonnet 4.5 (Lead Orchestrator)
+**Active Task**: Task 2.5 - Live Integration (UI stable; ready for feature tree DLL deployment)
+**Current Grade**: B+ (All tools ready; awaiting live validation)
+**Orchestrator**: Sonnet 4.5
 
 ### What's Working
 - ✅ Core infrastructure stable (sidecar pipe, RAG memory, MCP server, Gradio UI)
@@ -46,6 +46,7 @@
 - ✅ Logo integration: Mullets + ISD Group logos replace Qwen avatar in right panel (Session 32)
 - ✅ Feature Tree tools ready: `hicad_get_feature_tree()` + `hicad_get_feature_details()` (Session 34)
 - ✅ demo_run.cmd flexible for home/work network configuration (Session 34)
+- ✅ Browser tab branding: "HiCAD Assistant" title + HiCAD.ico favicon (Session 36)
 
 ### Pending Verification
 - ⏸️ Feature tree tools: DLL deployment pending; live testing awaiting
@@ -158,6 +159,46 @@ demo_run.cmd
 ---
 
 ## RECENT CHANGES
+
+### Session 36 - UI Favicon Fix (Gradio 5.23.1 Compatibility)
+
+**Problem**: Session 35 code used `favicon_path` parameter (doesn't exist in Gradio 5.23.1) + Path import scope issue
+
+**Solution**:
+- Convert HiCAD.ico to base64 data URL, inject via `head` parameter
+- Add local `from pathlib import Path` before usage (line 783)
+- Matches pattern already used in code (line 1228-1229 for agent avatar)
+
+**Files Modified**:
+- `qwen_agent_config/custom_web_ui.py` (lines 782-790)
+
+**Result**: Browser tab displays "HiCAD Assistant" + HiCAD icon correctly
+
+---
+
+### Session 35 - MCP Connection Fix + UI Branding
+
+**MCP Configuration Fixed**:
+- Updated `qwen_agent_config/mcp_servers.json` with correct username paths (cadco)
+- Fixed: "Gradio UI unable to connect to MCP" (hardcoded barrya paths)
+
+**Git Repository Cleanup**:
+- Un-nested `rag_data/HicadCommunity/.git` → moved to `DELETED/rag_data_HicadCommunity_git_backup_20260124/`
+- Resolves RooCode checkpoint conflict; all source files preserved
+
+**UI Branding**:
+- Extracted HiCAD.ico from `C:\HiCAD\exe\HiCAD.exe` → `docs/images/HiCAD.ico`
+- Updated `custom_web_ui.py`: Browser tab title = "HiCAD Assistant", favicon = HiCAD.ico
+- No `.ico` files in .gitignore (already allowed)
+
+**Files Modified**:
+- `qwen_agent_config/mcp_servers.json`
+- `qwen_agent_config/custom_web_ui.py` (lines 782-790)
+- `rag_data/HicadCommunity/.git` (removed)
+
+**Next**: Live test MCP connection with HiCAD open.
+
+---
 
 ### Session 34 - Feature Tree Implementation Complete
 
@@ -365,4 +406,4 @@ demo_run.cmd
 
 ---
 
-**End of Handoff** | Updated 2026-01-23 (Session 34) | Executor: Haiku 4.5
+**End of Handoff** | Updated 2026-01-24 (Session 36) | Executor: Sonnet 4.5

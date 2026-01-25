@@ -490,6 +490,131 @@ def hicad_create_panel(width: float, height: float, thickness: float,
     return handle_hicad_operation(operation)
 
 
+def hicad_set_hcm_variable(
+    name: str,
+    value: Any,
+    comment: Optional[str] = None,
+    part_id: Optional[str] = None
+) -> Dict[str, Any]:
+    """Create or update an HCM variable for the active part or specified part."""
+    def operation():
+        if not name or not isinstance(name, str):
+            raise ValueError("name must be a non-empty string")
+        if value is None:
+            raise ValueError("value is required")
+        if comment is not None and not isinstance(comment, str):
+            raise ValueError("comment must be a string when provided")
+        if part_id is not None and not isinstance(part_id, str):
+            raise ValueError("part_id must be a string when provided")
+
+        payload: Dict[str, Any] = {"name": name, "value": value}
+        if comment is not None:
+            payload["comment"] = comment
+        if part_id is not None:
+            payload["part_id"] = part_id
+
+        sidecar_result = _maybe_sidecar_result("hicad_set_hcm_variable", payload)
+        if sidecar_result is None:
+            raise RuntimeError("hicad_set_hcm_variable requires the HiCAD sidecar")
+        return sidecar_result
+
+    return handle_hicad_operation(operation)
+
+
+def hicad_apply_hcm_constraint(
+    constraint_type: str,
+    entity1_id: str,
+    entity2_id: Optional[str] = None,
+    value: Optional[Any] = None,
+    sketch_id: Optional[str] = None
+) -> Dict[str, Any]:
+    """Apply an HCM constraint between sketch entities."""
+    def operation():
+        if not constraint_type or not isinstance(constraint_type, str):
+            raise ValueError("constraint_type must be a non-empty string")
+        if not entity1_id or not isinstance(entity1_id, str):
+            raise ValueError("entity1_id must be a non-empty string")
+        if entity2_id is not None and not isinstance(entity2_id, str):
+            raise ValueError("entity2_id must be a string when provided")
+        if sketch_id is not None and not isinstance(sketch_id, str):
+            raise ValueError("sketch_id must be a string when provided")
+        if value is not None and not isinstance(value, (int, float, str)):
+            raise ValueError("value must be a number or string when provided")
+
+        normalized = constraint_type.strip().lower()
+        allowed = {"distance_x", "distance_y", "distance_absolute", "coincident", "fix"}
+        if normalized not in allowed:
+            raise ValueError(f"Unsupported constraint_type: {constraint_type}")
+        if normalized != "fix" and not entity2_id:
+            raise ValueError("entity2_id is required for this constraint type")
+
+        payload: Dict[str, Any] = {
+            "constraint_type": constraint_type,
+            "entity1_id": entity1_id,
+        }
+        if entity2_id is not None:
+            payload["entity2_id"] = entity2_id
+        if value is not None:
+            payload["value"] = value
+        if sketch_id is not None:
+            payload["sketch_id"] = sketch_id
+
+        sidecar_result = _maybe_sidecar_result("hicad_apply_hcm_constraint", payload)
+        if sidecar_result is None:
+            raise RuntimeError("hicad_apply_hcm_constraint requires the HiCAD sidecar")
+        return sidecar_result
+
+    return handle_hicad_operation(operation)
+
+
+def hicad_attach_flange(
+    part_id: str,
+    edge_id: Any,
+    length: Any,
+    angle: Any,
+    bend_radius: Optional[float] = None,
+    fitting_mode: Optional[str] = None
+) -> Dict[str, Any]:
+    """Attach a flange to a selected edge of an existing sheet metal part."""
+    def operation():
+        if not part_id or not isinstance(part_id, str):
+            raise ValueError("part_id must be a non-empty string")
+        if edge_id is None:
+            raise ValueError("edge_id is required")
+        if length is None:
+            raise ValueError("length is required")
+        if angle is None:
+            raise ValueError("angle is required")
+        if not isinstance(edge_id, (int, float, str)):
+            raise ValueError("edge_id must be a number or string")
+        if not isinstance(length, (int, float, str)):
+            raise ValueError("length must be a number or string")
+        if not isinstance(angle, (int, float, str)):
+            raise ValueError("angle must be a number or string")
+        if bend_radius is not None and not isinstance(bend_radius, (int, float)):
+            raise ValueError("bend_radius must be a number when provided")
+        if fitting_mode is not None and not isinstance(fitting_mode, str):
+            raise ValueError("fitting_mode must be a string when provided")
+
+        payload: Dict[str, Any] = {
+            "part_id": part_id,
+            "edge_id": edge_id,
+            "length": length,
+            "angle": angle,
+        }
+        if bend_radius is not None:
+            payload["bend_radius"] = bend_radius
+        if fitting_mode is not None:
+            payload["fitting_mode"] = fitting_mode
+
+        sidecar_result = _maybe_sidecar_result("hicad_attach_flange", payload)
+        if sidecar_result is None:
+            raise RuntimeError("hicad_attach_flange requires the HiCAD sidecar")
+        return sidecar_result
+
+    return handle_hicad_operation(operation)
+
+
 def register_geometry_tools(mcp: FastMCP, connection_manager: HiCADConnectionManager):
     """
     Register geometry creation tools with the MCP server.
@@ -522,5 +647,20 @@ def register_geometry_tools(mcp: FastMCP, connection_manager: HiCADConnectionMan
         name="hicad_create_panel",
         description="Create a parametric sheet-metal panel with flanges in HiCAD"
     )(hicad_create_panel)
+
+    mcp.tool(
+        name="hicad_set_hcm_variable",
+        description="Create or update an HCM constraint variable in a part"
+    )(hicad_set_hcm_variable)
+
+    mcp.tool(
+        name="hicad_apply_hcm_constraint",
+        description="Apply a geometric HCM constraint between sketch entities"
+    )(hicad_apply_hcm_constraint)
+
+    mcp.tool(
+        name="hicad_attach_flange",
+        description="Attach a flange to a selected edge of an existing sheet metal part"
+    )(hicad_attach_flange)
 
     logger.info("Geometry tools registered successfully")

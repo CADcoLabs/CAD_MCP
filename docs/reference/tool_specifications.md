@@ -1,8 +1,8 @@
 # HiCAD MCP Tool Specifications
 
-**Version**: 1.2
-**Last Updated**: 2026-01-23
-**Total Tools**: 14
+**Version**: 1.3
+**Last Updated**: 2026-01-24
+**Total Tools**: 17
 
 ---
 
@@ -25,7 +25,7 @@ When `success` is false, `result` is null and `error` contains the mapped error 
 ## Table of Contents
 
 1. Version Tools (3)
-2. Geometry Tools (4)
+2. Geometry Tools (7)
 3. Data Tools (3)
 4. Feature Tree Tools (2)
 5. File Tools (2)
@@ -286,11 +286,6 @@ print(response["result"]["part_id"])
     "right": 25.4
   },
   "position": [0, 0, 0],
-  "variables": {
-    "i_l": 1000.0,
-    "i_h": 500.0,
-    "flange_length": 25.4
-  },
   "message": "Successfully created sheet metal panel with flanges"
 }
 ```
@@ -319,9 +314,137 @@ print(response["result"]["panel_id"])
 **Implementation Notes**:
 - Uses `BaseSheetCreator2` to create rectangular base sheet
 - Applies `AttachFlange2` modifiers to attach flanges to edges
-- Automatically assigns parametric variables for downstream editing
+- Does not assign parametric variables automatically (use `hicad_set_hcm_variable` after creation)
 - Follows HiCAD IMPERIAL Element Installation tutorial workflow (pages 92-99)
 - Does NOT use PathSweepCreator (sweeps cause missing flanges)
+
+---
+
+### hicad_set_hcm_variable
+
+**Category**: Creation (Parametrics)
+**Description**: Creates or updates an HCM variable for the active part or a specified part.
+**API Used**: `ISD.CAD.Data.VariableSet`, `ISD.CAD.Data.VariableSetExtensions`, `ISD.CAD.Data.VariableExpressionSet`
+**Requires HiCAD**: Yes (sidecar)
+
+**Parameters**:
+- `name` (string, required): Variable name (e.g., `i_l`, `i_h`, `thickness`).
+- `value` (number or string, required): Numeric value or expression string.
+- `comment` (string, optional): Comment to store on the variable.
+- `part_id` (string, optional): Target part hash ID (defaults to active part).
+
+**Result Payload**:
+```json
+{
+  "name": "i_l",
+  "part_id": "987654321",
+  "is_formula": false,
+  "value": 1200.0,
+  "comment": "Panel width"
+}
+```
+
+**Example Usage**:
+```python
+from hicad_mcp_server.tools.geometry_tools import hicad_set_hcm_variable
+
+response = hicad_set_hcm_variable(
+    name="i_l",
+    value=1200,
+    comment="Panel width"
+)
+print(response["result"]["value"])
+```
+
+**Error Cases**:
+- Part not found or no active part.
+- VariableSet unavailable for the part.
+- Expression values require `VariableExpressionSet` support.
+- Sidecar not connected.
+
+---
+
+### hicad_apply_hcm_constraint
+
+**Category**: Creation (Parametrics)
+**Description**: Requests a 2D sketch HCM constraint between entities.
+**API Used**: Intended `ISD.CAD.Data.Sketch`, `HCM` constraint APIs (not exposed in current build).
+**Requires HiCAD**: Yes (sidecar)
+
+**Parameters**:
+- `constraint_type` (string, required): `distance_x`, `distance_y`, `distance_absolute`, `coincident`, `fix`.
+- `entity1_id` (string, required): Sketch entity identifier.
+- `entity2_id` (string, optional): Second entity identifier (required unless `constraint_type` is `fix`).
+- `value` (number or string, optional): Dimension value when applicable.
+- `sketch_id` (string, optional): Sketch identifier (defaults to active sketch).
+
+**Example Usage**:
+```python
+from hicad_mcp_server.tools.geometry_tools import hicad_apply_hcm_constraint
+
+response = hicad_apply_hcm_constraint(
+    constraint_type="coincident",
+    entity1_id="123",
+    entity2_id="456"
+)
+```
+
+**Error Cases**:
+- Returns `NotSupportedException` because explicit HCM constraints are not exposed via the current HiCAD API.
+- No active sketch or invalid entity IDs.
+- Sidecar not connected.
+
+---
+
+### hicad_attach_flange
+
+**Category**: Creation (Sheet Metal)
+**Description**: Attaches a flange to an existing sheet metal part edge.
+**API Used**: `ISD.CAD.SheetMetal.AttachFlange2`
+**Requires HiCAD**: Yes (sidecar)
+
+**Parameters**:
+- `part_id` (string, required): Target sheet metal part ID.
+- `edge_id` (string or number, required): Edge index or edge hash code string.
+- `length` (number or string, required): Flange length in mm (must parse to a positive number).
+- `angle` (number or string, required): Flange angle in degrees (must parse to a positive number).
+- `bend_radius` (number, optional): Bend radius in mm (defaults to 2x thickness when available).
+- `fitting_mode` (string, optional): Flange fitting mode (examples: `no_shortening`, `shortening_external`, `shortening_internal`,
+  `angle_dependent_external`, `angle_dependent_internal`, `shorten_to_tangent_ext`, `shorten_to_tangent_int`,
+  `up_to_plane_external`, `up_to_plane_internal`).
+
+**Result Payload**:
+```json
+{
+  "part_id": "987654321",
+  "edge_index": 2,
+  "length": 30.0,
+  "angle": 90.0,
+  "fitting_mode": "ShorteningExternal",
+  "bend_radius": 6.0
+}
+```
+
+**Example Usage**:
+```python
+from hicad_mcp_server.tools.geometry_tools import hicad_attach_flange
+
+response = hicad_attach_flange(
+    part_id="987654321",
+    edge_id=2,
+    length=30,
+    angle=90,
+    fitting_mode="no_shortening"
+)
+print(response["result"]["edge_index"])
+```
+
+**Error Cases**:
+- Part not found or not a sheet metal part.
+- Edge index out of range or edge hash not found.
+- Non-positive length or angle.
+- Unsupported `fitting_mode` string.
+- Sidecar not connected.
 
 ---
 
@@ -651,6 +774,8 @@ print(response["result"]["file_size_bytes"])
 - File export will not overwrite existing files unless `options.overwrite` is true.
 - Selection exports require an active scene with selected nodes.
 - Import formats are limited to STEP, DXF/DWG, and IGES/IGS in current implementation.
+- Explicit HCM constraint creation is not exposed in the current HiCAD API build; `hicad_apply_hcm_constraint` returns a not-supported error.
+- Flange length/angle in `hicad_attach_flange` must be numeric values (formulas are not supported).
 
 ---
 

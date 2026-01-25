@@ -254,6 +254,12 @@ namespace HiCAD.McpSidecar
                     return CreatePart(args, context);
                 case "hicad_create_panel":
                     return CreatePanel(args, context);
+                case "hicad_set_hcm_variable":
+                    return SetHcmVariable(args, context);
+                case "hicad_apply_hcm_constraint":
+                    return ApplyHcmConstraint(args, context);
+                case "hicad_attach_flange":
+                    return AttachFlange(args, context);
                 case "hicad_query_parts":
                     return QueryParts(args, context);
                 case "hicad_get_part_properties":
@@ -756,6 +762,308 @@ namespace HiCAD.McpSidecar
             result["message"] = string.Format("Successfully created sheet metal panel {0}×{1}mm with {2} flanges",
                 width, height, flangesApplied.Count);
 
+            return result;
+        }
+
+        private static Dictionary<string, object> SetHcmVariable(
+            Dictionary<string, object> args,
+            UnconstrainedContext context)
+        {
+            EnsureDataFactories();
+
+            var name = RequireString(args, "name");
+            object rawValue;
+            if (!TryGetValue(args, "value", out rawValue) || rawValue == null)
+            {
+                throw new ArgumentException("value is required");
+            }
+
+            var comment = GetString(args, "comment");
+            var partId = GetString(args, "part_id");
+
+            var scene = context.ActiveScene;
+            ISD.CAD.Data.Part part = null;
+            if (!string.IsNullOrWhiteSpace(partId))
+            {
+                var rootAssembly = GetRootAssembly(context);
+                var found = FindNodeById(rootAssembly, partId);
+                part = found as ISD.CAD.Data.Part;
+            }
+            else
+            {
+                part = GetActivePart(scene);
+            }
+
+            if (part == null)
+            {
+                throw new InvalidOperationException("No target part found to set HCM variables");
+            }
+
+            var variableSet = part.VariableSet;
+            if (variableSet == null)
+            {
+                throw new InvalidOperationException("Variable set is not available on the target part");
+            }
+
+            bool isFormula = false;
+            double numericValue = 0.0;
+            string expression = null;
+
+            if (rawValue is string)
+            {
+                var text = rawValue.ToString().Trim();
+                if (LooksLikeFormula(text))
+                {
+                    isFormula = true;
+                    expression = text;
+                }
+                else
+                {
+                    double parsed;
+                    if (double.TryParse(text, out parsed))
+                    {
+                        numericValue = parsed;
+                    }
+                    else
+                    {
+                        isFormula = true;
+                        expression = text;
+                    }
+                }
+            }
+            else
+            {
+                numericValue = ConvertToDouble(rawValue);
+            }
+
+            if (isFormula)
+            {
+                var expressionSet = variableSet as ISD.CAD.Data.VariableExpressionSet;
+                if (expressionSet == null)
+                {
+                    throw new InvalidOperationException("VariableSet does not support expressions");
+                }
+
+                ISD.CAD.Data.VariableSetExtensions.SetValue<double>(expressionSet, name, 0.0);
+                expressionSet.SetExpression(name, expression);
+                expressionSet.ComputeExpressions();
+            }
+            else
+            {
+                ISD.CAD.Data.VariableSetExtensions.SetValue<double>(variableSet, name, numericValue);
+            }
+
+            if (!string.IsNullOrWhiteSpace(comment))
+            {
+                try
+                {
+                    var variable = variableSet.Find(name);
+                    if (variable != null)
+                    {
+                        variable.Comment = comment;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    WriteLog(string.Format("SetHcmVariable comment update failed: {0}", ex.Message));
+                }
+            }
+
+            var result = new Dictionary<string, object>(StringComparer.OrdinalIgnoreCase);
+            result["success"] = true;
+            result["name"] = name;
+            result["part_id"] = part.GetHashCode().ToString();
+            result["is_formula"] = isFormula;
+            result["value"] = isFormula ? (object)expression : (object)numericValue;
+            if (!string.IsNullOrWhiteSpace(comment))
+            {
+                result["comment"] = comment;
+            }
+            return result;
+        }
+
+        private static Dictionary<string, object> ApplyHcmConstraint(
+            Dictionary<string, object> args,
+            UnconstrainedContext context)
+        {
+            EnsureDataFactories();
+
+            var constraintType = RequireString(args, "constraint_type");
+            var normalized = constraintType.Trim().ToLowerInvariant();
+            var entity1Id = RequireString(args, "entity1_id");
+            var entity2Id = GetString(args, "entity2_id");
+            var sketchId = GetString(args, "sketch_id");
+
+            if (normalized != "distance_x"
+                && normalized != "distance_y"
+                && normalized != "distance_absolute"
+                && normalized != "coincident"
+                && normalized != "fix")
+            {
+                throw new ArgumentException(string.Format("Unsupported constraint_type '{0}'", constraintType));
+            }
+
+            if (normalized != "fix" && string.IsNullOrWhiteSpace(entity2Id))
+            {
+                throw new ArgumentException("entity2_id is required for this constraint type");
+            }
+
+            var sketch = ResolveSketch(context, sketchId);
+            if (sketch == null)
+            {
+                throw new InvalidOperationException("No active sketch found. Provide sketch_id or activate a sketch in HiCAD.");
+            }
+
+            throw new NotSupportedException(
+                "Explicit HCM constraint creation is not exposed via the HiCAD API in this build. "
+                + "Apply constraints manually in HiCAD or use Sketch.CreateAutoDimensions for automatic constraints.");
+        }
+
+        private static Dictionary<string, object> AttachFlange(
+            Dictionary<string, object> args,
+            UnconstrainedContext context)
+        {
+            EnsureDataFactories();
+
+            var partId = RequireString(args, "part_id");
+            object edgeValue;
+            if (!TryGetValue(args, "edge_id", out edgeValue) || edgeValue == null)
+            {
+                throw new ArgumentException("edge_id is required");
+            }
+
+            object lengthValue;
+            if (!TryGetValue(args, "length", out lengthValue) || lengthValue == null)
+            {
+                throw new ArgumentException("length is required");
+            }
+
+            object angleValue;
+            if (!TryGetValue(args, "angle", out angleValue) || angleValue == null)
+            {
+                throw new ArgumentException("angle is required");
+            }
+
+            var bendRadiusValue = GetDouble(args, "bend_radius");
+            var fittingModeValue = GetString(args, "fitting_mode");
+
+            var rootAssembly = GetRootAssembly(context);
+            var targetNode = FindNodeById(rootAssembly, partId);
+            var part = targetNode as ISD.CAD.Data.Part;
+            if (part == null)
+            {
+                throw new ArgumentException(string.Format("Part with ID {0} not found", partId));
+            }
+
+            var edges = part.Edges;
+            if (edges == null)
+            {
+                throw new InvalidOperationException("Part does not expose edges for flange attachment");
+            }
+
+            var edgeList = new List<ISD.CAD.Data.Edge>();
+            foreach (var edgeObj in edges)
+            {
+                var edge = edgeObj as ISD.CAD.Data.Edge;
+                if (edge != null)
+                {
+                    edgeList.Add(edge);
+                }
+            }
+
+            if (edgeList.Count == 0)
+            {
+                throw new InvalidOperationException("No edges available for flange attachment");
+            }
+
+            ISD.CAD.Data.Edge selectedEdge = null;
+            int edgeIndex;
+            if (edgeValue is int || edgeValue is long || edgeValue is double || edgeValue is float)
+            {
+                edgeIndex = Convert.ToInt32(edgeValue);
+                if (edgeIndex < 0 || edgeIndex >= edgeList.Count)
+                {
+                    throw new ArgumentException(string.Format("edge_id index {0} out of range (0..{1})", edgeIndex, edgeList.Count - 1));
+                }
+                selectedEdge = edgeList[edgeIndex];
+            }
+            else
+            {
+                var edgeId = edgeValue.ToString();
+                if (int.TryParse(edgeId, out edgeIndex))
+                {
+                    if (edgeIndex < 0 || edgeIndex >= edgeList.Count)
+                    {
+                        throw new ArgumentException(string.Format("edge_id index {0} out of range (0..{1})", edgeIndex, edgeList.Count - 1));
+                    }
+                    selectedEdge = edgeList[edgeIndex];
+                }
+                else
+                {
+                    foreach (var edge in edgeList)
+                    {
+                        if (edge.GetHashCode().ToString() == edgeId)
+                        {
+                            selectedEdge = edge;
+                            break;
+                        }
+                    }
+                }
+            }
+
+            if (selectedEdge == null)
+            {
+                throw new ArgumentException("Unable to resolve edge_id to a sheet metal edge");
+            }
+
+            var length = ParseNumericValue(lengthValue, "length");
+            var angle = ParseNumericValue(angleValue, "angle");
+
+            if (length <= 0)
+            {
+                throw new ArgumentException("length must be positive");
+            }
+
+            if (angle <= 0)
+            {
+                throw new ArgumentException("angle must be positive");
+            }
+
+            if (!bendRadiusValue.HasValue)
+            {
+                var thickness = GetDoubleProperty(part, "Thickness")
+                    ?? GetDoubleProperty(part, "SheetThickness");
+                if (thickness.HasValue)
+                {
+                    bendRadiusValue = thickness.Value * 2.0;
+                }
+            }
+
+            var fittingMode = ParseFittingMode(fittingModeValue);
+            Radius bendRadius = bendRadiusValue.HasValue ? new Radius(bendRadiusValue.Value) : default(Radius);
+
+            var flangeModifier = new AttachFlange2(
+                selectedEdge,
+                bendRadius,
+                angle,
+                new Extent(length),
+                null,
+                AttachFlange2.LengthParam.LengthMode.DirectExternal,
+                fittingMode);
+
+            part.Apply(flangeModifier);
+
+            var result = new Dictionary<string, object>(StringComparer.OrdinalIgnoreCase);
+            result["success"] = true;
+            result["part_id"] = partId;
+            result["edge_index"] = edgeList.IndexOf(selectedEdge);
+            result["length"] = length;
+            result["angle"] = angle;
+            result["fitting_mode"] = fittingMode.ToString();
+            if (bendRadiusValue.HasValue)
+            {
+                result["bend_radius"] = bendRadiusValue.Value;
+            }
             return result;
         }
 
@@ -1571,6 +1879,33 @@ namespace HiCAD.McpSidecar
             return null;
         }
 
+        private static ISD.CAD.Data.Sketch ResolveSketch(UnconstrainedContext context, string sketchId)
+        {
+            if (context == null)
+            {
+                return null;
+            }
+
+            var scene = context.ActiveScene;
+            if (!string.IsNullOrWhiteSpace(sketchId))
+            {
+                var rootAssembly = GetRootAssembly(context);
+                var found = FindNodeById(rootAssembly, sketchId);
+                var byId = found as ISD.CAD.Data.Sketch;
+                if (byId != null)
+                {
+                    return byId;
+                }
+            }
+
+            var activeSketch = GetPropertyValue(scene, "ActiveSketch")
+                ?? GetPropertyValue(context, "ActiveSketch")
+                ?? GetPropertyValue(scene, "Active2DSketch")
+                ?? GetPropertyValue(context, "Active2DSketch");
+
+            return activeSketch as ISD.CAD.Data.Sketch;
+        }
+
         private static IEnumerable GetChildren(object node)
         {
             var subParts = GetPropertyValue(node, "SubParts");
@@ -1943,6 +2278,102 @@ namespace HiCAD.McpSidecar
             }
 
             throw new ArgumentException("Value must be numeric");
+        }
+
+        private static double ParseNumericValue(object value, string name)
+        {
+            if (value == null)
+            {
+                throw new ArgumentException(string.Format("{0} is required", name));
+            }
+
+            if (value is string)
+            {
+                double parsed;
+                if (!double.TryParse(value.ToString(), out parsed))
+                {
+                    throw new ArgumentException(string.Format("{0} must be numeric", name));
+                }
+                return parsed;
+            }
+
+            return ConvertToDouble(value);
+        }
+
+        private static bool LooksLikeFormula(string value)
+        {
+            if (string.IsNullOrWhiteSpace(value))
+            {
+                return false;
+            }
+
+            for (int i = 0; i < value.Length; i++)
+            {
+                var c = value[i];
+                if (char.IsLetter(c))
+                {
+                    return true;
+                }
+
+                if (c == '?' || c == ':' || c == '*' || c == '/' || c == '(' || c == ')' || c == '<' || c == '>' || c == '=')
+                {
+                    return true;
+                }
+
+                if ((c == '+' || c == '-') && i > 0)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        private static AttachFlange2.FittingModeParam.FittingMode ParseFittingMode(string mode)
+        {
+            if (string.IsNullOrWhiteSpace(mode))
+            {
+                return AttachFlange2.FittingModeParam.FittingMode.ShorteningExternal;
+            }
+
+            var normalized = NormalizeFittingMode(mode);
+            switch (normalized)
+            {
+                case "no shortening":
+                    return AttachFlange2.FittingModeParam.FittingMode.NoShortening;
+                case "angle dependent external":
+                    return AttachFlange2.FittingModeParam.FittingMode.AngleDependentExternal;
+                case "angle dependent internal":
+                    return AttachFlange2.FittingModeParam.FittingMode.AngleDependentInternal;
+                case "shorten outer":
+                case "shortening external":
+                    return AttachFlange2.FittingModeParam.FittingMode.ShorteningExternal;
+                case "shorten inner":
+                case "shortening internal":
+                    return AttachFlange2.FittingModeParam.FittingMode.ShorteningInternal;
+                case "shorten to tangent ext":
+                    return AttachFlange2.FittingModeParam.FittingMode.ShortenToTangentExt;
+                case "shorten to tangent int":
+                    return AttachFlange2.FittingModeParam.FittingMode.ShortenToTangentInt;
+                case "up to plane external":
+                    return AttachFlange2.FittingModeParam.FittingMode.UpToPlaneExternal;
+                case "up to plane internal":
+                    return AttachFlange2.FittingModeParam.FittingMode.UpToPlaneInternal;
+                default:
+                    throw new ArgumentException(string.Format("Unsupported fitting_mode '{0}'", mode));
+            }
+        }
+
+        private static string NormalizeFittingMode(string mode)
+        {
+            var normalized = mode.Trim().ToLowerInvariant()
+                .Replace("_", " ")
+                .Replace(",", " ");
+            while (normalized.Contains("  "))
+            {
+                normalized = normalized.Replace("  ", " ");
+            }
+            return normalized;
         }
 
         private static bool TryGetValue(Dictionary<string, object> payload, string key, out object value)

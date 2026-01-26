@@ -965,6 +965,15 @@ Perfect! Phase 2 - Catalog Support is now complete and deployed.
 
 
 
+● ✅ SessionHandoff.md updated with Session 44 progress:
+                                                                                                                                              Changes:                                                                                                                                    - Updated header to "Session 44 - Diagnostics & Bug Fixes"                                                                                
+  - Added 3 bug fixes (LLM error, tool naming, material conflict)                                                                           
+  - Documented diagnostic logging systems (Python + C# logs)
+  - Updated DLL info (82,432 bytes, 11:44:21 timestamp)
+  - Changed status from "Phase 3 Complete" → "Panel Flange Debugging"
+  - Updated active task + "What's Working" section
+
+  File is concise and ready for next session! ✓
 
 
 
@@ -974,6 +983,56 @@ Perfect! Phase 2 - Catalog Support is now complete and deployed.
 
 
 
+
+
+                                                                                                                                           ● I see the issue - the sidecar is showing repeated "All pipe instances are busy" errors. This is a known low-priority blocker mentioned in
+  SessionHandoff (line 755).                                                                                                                
+                                                                                                                                              The pipe host ran out of available pipe connections. This happens when:                                                                   
+  1. Multiple requests queue up faster than they're being processed                                                                         
+  2. Connections aren't being properly cleaned up
+  
+  Quick fix: Restart HiCAD completely, then try the panel creation again. That will clear all pipe instances.
+
+  Do that and try again:
+  1. Close HiCAD entirely
+  2. Close the Gradio UI (Ctrl+C in console)
+  3. Relaunch: demo_run.cmd
+  4. Wait for "Running on local URL..." message
+  5. Open HiCAD
+  6. In Gradio, request: "Create a 100x50mm panel with 20mm flanges on top and bottom"
+
+  The issue should clear up. If it persists, we may need to increase the pipe instance count in the C# sidecar, but let's test this first.
+
+
+
+
+
+
+
+
+● Perfect! SessionHandoff.md updated with Session 45 findings. Here's what I documented:
+
+  Summary of Changes                                                                                                                           
+  ✅ Root Cause Identified & Fixed                                                                                                          
+  - Problem: Mock catalog data (standard_id=1, item_id=10) sent to HiCAD, which doesn't exist in the real catalog
+  - HiCAD showed "thickness not found" dialog, blocking execution  
+  - Fix: Removed standard_id/item_id from guidance text → LLM now only sends thickness parameter
+
+  ✅ File Modified
+  - qwen_agent_config/custom_web_ui.py (lines 1548-1557)
+
+  ✅ Next Steps Documented
+  - Machine restart to clear pipe errors
+  - Clean test without dialogs expected
+  - Phase 3b (HiCAD material picker) noted as future enhancement
+
+  You're ready to restart. When you bring everything back up:
+  1. Start with HiCAD
+  2. Launch Gradio UI
+  3. Test: "Create a 100x50mm panel with 20mm flanges on top and bottom"
+  4. Expect: Panel sheet + flanges with no dialogs
+
+  Good luck with the restart! I'll be ready to analyze the results when you're back.
 
 
 

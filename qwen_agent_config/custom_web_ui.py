@@ -780,6 +780,23 @@ class HiCADWebUI:
         self._cache_timestamp = None
         self.CACHE_TTL = 900  # 15 minutes in seconds
 
+        # Diagnostic logging
+        self._log_file = Path(__file__).resolve().parent.parent / "PANEL_CREATION_LOG.txt"
+        self._log_to_file("="*80)
+        self._log_to_file("HiCAD Panel Creation Diagnostic Log - Session Started")
+        self._log_to_file("="*80)
+
+    def _log_to_file(self, message: str) -> None:
+        """Write diagnostic message to log file with timestamp."""
+        try:
+            from datetime import datetime
+            timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S.%f")[:-3]
+            log_line = f"[{timestamp}] {message}\n"
+            with open(self._log_file, "a", encoding="utf-8") as f:
+                f.write(log_line)
+        except Exception as e:
+            logger.warning(f"Failed to write diagnostic log: {e}")
+
     def _estimate_tokens(self, history: List[Message]) -> int:
         """Estimate token count from conversation history.
 
@@ -1209,21 +1226,30 @@ class HiCADWebUI:
         if self.verbose:
             logger.info("agent_run input:\n" + pprint.pformat(_history, indent=2))
 
+        self._log_to_file("--- AGENT_RUN CALLED ---")
+        self._log_to_file(f"History entries: {len(_history)}")
+
         # === PHASE 3: PRE-ASK PANEL DETECTION ===
         last_user_message = self._extract_last_user_message(_history)
+        self._log_to_file(f"Last user message: {last_user_message}")
+
         if self._detect_panel_request(last_user_message):
             logger.info(f"Panel creation detected: {last_user_message}")
+            self._log_to_file(f"✓ PANEL DETECTED: {last_user_message}")
 
             # For MVP: Use default edges (top+bottom) and mock material selection
             # In future: Add full Gradio modal dialogs here
             default_edges = {'top': True, 'bottom': True, 'left': False, 'right': False}
+            self._log_to_file(f"  Default edges: {default_edges}")
 
             # Get catalog and pick first material as default
             materials = self._get_base_sheets_catalog()
             selected_material = materials[0] if materials else None
+            self._log_to_file(f"  Selected material: {selected_material}")
 
             # Append guidance to history to inform LLM
             self._append_material_and_edge_guidance(_history, selected_material, default_edges)
+            self._log_to_file(f"  Guidance appended to history")
 
             # Show status in UI
             if not _chatbot[-1][1]:
@@ -1232,6 +1258,8 @@ class HiCADWebUI:
                 selected_material['label'] if selected_material else "Generic thickness"
             )
             yield _chatbot, _history
+        else:
+            self._log_to_file(f"✗ Panel NOT detected in message")
 
         num_input_bubbles = len(_chatbot) - 1
         num_output_bubbles = 1
@@ -1241,6 +1269,20 @@ class HiCADWebUI:
         if self.agent_hub:
             agent_runner = self.agent_hub
         responses = []
+
+        # Log history before agent execution
+        self._log_to_file(f"BEFORE agent_runner.run() - History has {len(_history)} messages:")
+        for i, msg in enumerate(_history):
+            role = msg.get(ROLE, "?")
+            content = msg.get(CONTENT, [])
+            if isinstance(content, list):
+                content_str = f"{len(content)} items"
+                if content and isinstance(content[0], dict) and "text" in content[0]:
+                    content_str += f" (first: {content[0]['text'][:80]}...)"
+            else:
+                content_str = str(content)[:80]
+            self._log_to_file(f"  [{i}] role={role} content={content_str}")
+
         try:
             for responses in agent_runner.run(_history, **self.run_kwargs):
                 if not responses:
@@ -1249,10 +1291,23 @@ class HiCADWebUI:
                     logger.info("Interrupted. Waiting for user input!")
                     break
 
+                # Log raw responses for diagnostics
+                self._log_to_file(f"Response received: {len(responses)} items")
+                for i, resp in enumerate(responses):
+                    resp_role = resp.get(ROLE, "?")
+                    resp_content = resp.get(CONTENT, "")
+                    if isinstance(resp_content, str):
+                        resp_content_str = resp_content[:100]
+                    else:
+                        resp_content_str = str(resp_content)[:100]
+                    self._log_to_file(f"  [{i}] role={resp_role} content={resp_content_str}...")
+
                 display_responses = convert_fncall_to_text(responses)
                 if not display_responses:
+                    self._log_to_file("  (no display_responses after convert_fncall_to_text)")
                     continue
                 if display_responses[-1][CONTENT] is None:
+                    self._log_to_file("  (display_responses[-1][CONTENT] is None)")
                     continue
 
                 while len(display_responses) > num_output_bubbles:
@@ -1303,6 +1358,9 @@ class HiCADWebUI:
 
         if self.verbose:
             logger.info("agent_run response:\n" + pprint.pformat(responses, indent=2))
+
+        self._log_to_file(f"agent_run COMPLETED - {len(responses)} responses")
+        self._log_to_file("="*80)
 
     def flushed(self):
         from qwen_agent.gui.gradio_dep import gr
@@ -1481,16 +1539,21 @@ class HiCADWebUI:
         """
         Append system guidance to history to inform the LLM about user selections.
 
-        This helps the agent include correct standard_id, item_id, and flanges in tool call.
+        This helps the agent include correct standard_id, item_id, thickness, and flanges in tool call.
         """
         guidance_lines = [
             "\n--- User Selection Guidance (for panel creation) ---",
         ]
 
         if material:
+            thickness = material.get('thickness', '?')
             guidance_lines.append(
                 f"Material: {material['label']} "
-                f"(standard_id={material['standard_id']}, item_id={material['item_id']})"
+                f"(thickness={thickness}mm)"
+            )
+            guidance_lines.append(
+                f"IMPORTANT: Use thickness={thickness} for the panel. "
+                f"Do NOT use a different thickness value."
             )
         else:
             guidance_lines.append("Material: Generic thickness (no standard_id/item_id)")
@@ -1503,13 +1566,20 @@ class HiCADWebUI:
 
         guidance_text = "\n".join(guidance_lines)
 
-        # Append as system message to history
+        # Append as assistant message (context for the LLM about user selections)
         history.append({
-            ROLE: "system",
+            ROLE: "assistant",
             CONTENT: [{"text": guidance_text}],
         })
 
         logger.info(f"Appended guidance: {guidance_text}")
+
+        # Diagnostic logging
+        self._log_to_file(f"Guidance appended to history:")
+        self._log_to_file(f"---BEGIN GUIDANCE---")
+        for line in guidance_lines:
+            self._log_to_file(f"  {line}")
+        self._log_to_file(f"---END GUIDANCE---")
 
     def _create_agent_info_block(self, agent_index=0):
         from qwen_agent.gui.gradio_dep import gr

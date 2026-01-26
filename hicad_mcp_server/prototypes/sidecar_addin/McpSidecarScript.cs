@@ -749,6 +749,21 @@ namespace HiCAD.McpSidecar
 
             // Phase 4: Attach flanges with variable-based formulas
             var flangesApplied = new Dictionary<string, object>(StringComparer.OrdinalIgnoreCase);
+
+            WriteLog("Phase 4 START: Flange attachment");
+            if (flangesDict == null)
+            {
+                WriteLog("  → flangesDict is NULL");
+            }
+            else
+            {
+                WriteLog(string.Format("  → flangesDict has {0} entries", flangesDict.Count));
+                foreach (var kvp in flangesDict)
+                {
+                    WriteLog(string.Format("    - {0}: {1}", kvp.Key, kvp.Value));
+                }
+            }
+
             if (flangesDict != null && flangesDict.Count > 0)
             {
                 try
@@ -758,25 +773,36 @@ namespace HiCAD.McpSidecar
                     var leftFlange = GetDouble(flangesDict, "left") ?? 0;
                     var rightFlange = GetDouble(flangesDict, "right") ?? 0;
 
+                    WriteLog(string.Format("  → Extracted flange lengths: top={0}, bottom={1}, left={2}, right={3}",
+                        topFlange, bottomFlange, leftFlange, rightFlange));
+
                     if (topFlange < 0 || bottomFlange < 0 || leftFlange < 0 || rightFlange < 0)
                     {
                         throw new ArgumentException("Flange lengths must be non-negative");
                     }
 
-                    flangesApplied = AttachFlangesWithFormulas(panel, thickness, new[]
+                    var flangeConfigs = new[]
                     {
                         new { Name = "bottom", Length = bottomFlange, Position = "bottom" },
                         new { Name = "right", Length = rightFlange, Position = "right" },
                         new { Name = "top", Length = topFlange, Position = "top" },
                         new { Name = "left", Length = leftFlange, Position = "left" }
-                    });
+                    };
 
-                    WriteLog(string.Format("Phase 4: Flanges attached with variable formulas ({0} flanges)", flangesApplied.Count));
+                    WriteLog(string.Format("  → Calling AttachFlangesWithFormulas with {0} configs", flangeConfigs.Length));
+                    flangesApplied = AttachFlangesWithFormulas(panel, thickness, flangeConfigs);
+
+                    WriteLog(string.Format("Phase 4 END: Flanges attached ({0} successful)", flangesApplied.Count));
                 }
                 catch (Exception ex)
                 {
                     WriteLog(string.Format("WARNING: Flange attachment failed: {0}", ex.Message));
+                    WriteLog(string.Format("  Stack: {0}", ex.StackTrace));
                 }
+            }
+            else
+            {
+                WriteLog("Phase 4 SKIP: flangesDict is null or empty - no flanges requested");
             }
 
             // Phase 4b: Apply constraints to flange features (connection_top=1, connection_bottom=1, etc.)
@@ -1001,8 +1027,13 @@ namespace HiCAD.McpSidecar
         {
             // Try each edge by attempting flange attachment
             // Return the first edge that works (doesn't throw "not adjacent" error)
+            WriteLog(string.Format("      FindValidEdgeForFlange: position='{0}', available edges={1}", position, edges == null ? "null" : edges.Count.ToString()));
+
             if (edges == null || edges.Count == 0)
+            {
+                WriteLog("        → ERROR: edges is null or empty");
                 return null;
+            }
 
             // For now, return edges based on assumed order: 0=bottom, 1=right, 2=top, 3=left
             // This will be refined by trial attempts
@@ -1015,12 +1046,26 @@ namespace HiCAD.McpSidecar
             };
 
             int index;
-            if (positionToIndex.TryGetValue(position, out index) && index < edges.Count)
+            if (positionToIndex.TryGetValue(position, out index))
             {
-                return edges[index];
+                WriteLog(string.Format("        → position '{0}' maps to index {1}", position, index));
+                if (index < edges.Count)
+                {
+                    WriteLog(string.Format("        → index {0} is valid (< {1}), returning edge", index, edges.Count));
+                    return edges[index];
+                }
+                else
+                {
+                    WriteLog(string.Format("        → ERROR: index {0} is out of range (edge count={1})", index, edges.Count));
+                }
+            }
+            else
+            {
+                WriteLog(string.Format("        → Unknown position '{0}'", position));
             }
 
             // Fallback: return first available edge
+            WriteLog("        → Fallback: returning first edge");
             return edges.Count > 0 ? edges[0] : null;
         }
 
@@ -1029,30 +1074,42 @@ namespace HiCAD.McpSidecar
             double thickness,
             dynamic[] flangeConfigs)
         {
-            WriteLog("AttachFlangesWithFormulas: Attaching flanges with position-based edge selection");
+            WriteLog("AttachFlangesWithFormulas: START");
+            WriteLog(string.Format("  → thickness={0}, flangeConfigs.Length={1}", thickness, flangeConfigs.Length));
 
             var flangesApplied = new Dictionary<string, object>(StringComparer.OrdinalIgnoreCase);
             var edges = panel.Edges;
 
             if (edges == null)
             {
-                WriteLog("WARNING: No edges available on panel");
+                WriteLog("  → ERROR: panel.Edges is NULL");
                 return flangesApplied;
             }
 
+            WriteLog(string.Format("  → panel.Edges collection has {0} items", edges.Count));
+
             var edgeList = new List<ISD.CAD.Data.Edge>();
+            int edgeIndex = 0;
             foreach (var edge in edges)
             {
                 var edgeObj = edge as ISD.CAD.Data.Edge;
                 if (edgeObj != null)
                 {
                     edgeList.Add(edgeObj);
+                    WriteLog(string.Format("    [Edge {0}] Added to list (valid Edge object)", edgeIndex));
                 }
+                else
+                {
+                    WriteLog(string.Format("    [Edge {0}] Skipped (not an Edge object, type={1})", edgeIndex, edge.GetType().Name));
+                }
+                edgeIndex++;
             }
+
+            WriteLog(string.Format("  → edgeList has {0} valid Edge objects", edgeList.Count));
 
             if (edgeList.Count < 4)
             {
-                WriteLog(string.Format("WARNING: Expected 4 edges, found {0}", edgeList.Count));
+                WriteLog(string.Format("  → WARNING: Expected 4 edges, found {0}", edgeList.Count));
             }
 
             foreach (var flangeConfig in flangeConfigs)
@@ -1061,18 +1118,28 @@ namespace HiCAD.McpSidecar
                 var position = (string)flangeConfig.Position;
                 var name = (string)flangeConfig.Name;
 
-                if (length <= 0) continue;
+                WriteLog(string.Format("  → Processing flange: name={0}, position={1}, length={2}", name, position, length));
+
+                if (length <= 0)
+                {
+                    WriteLog(string.Format("    SKIP: length <= 0"));
+                    continue;
+                }
 
                 var edge = FindValidEdgeForFlange(edgeList, position);
                 if (edge == null)
                 {
-                    WriteLog(string.Format("AttachFlangesWithFormulas: Could not find valid edge for {0} position", position));
+                    WriteLog(string.Format("    ERROR: Could not find valid edge for position '{0}'", position));
                     continue;
                 }
+
+                WriteLog(string.Format("    ✓ Found edge for position '{0}'", position));
 
                 try
                 {
                     var bendRadius = new ISD.BaseTypes.Radius(thickness * 2.0);
+                    WriteLog(string.Format("    → bendRadius={0}", bendRadius));
+
                     var flangeModifier = new AttachFlange2(
                         edge,
                         bendRadius,
@@ -1082,16 +1149,22 @@ namespace HiCAD.McpSidecar
                         AttachFlange2.LengthParam.LengthMode.DirectExternal,
                         AttachFlange2.FittingModeParam.FittingMode.ShorteningExternal);
 
+                    WriteLog(string.Format("    → AttachFlange2 object created"));
+
                     panel.Apply(flangeModifier);
+                    WriteLog(string.Format("    → panel.Apply(flangeModifier) executed"));
+
                     flangesApplied[name] = length;
-                    WriteLog(string.Format("AttachFlangesWithFormulas: Applied {0} flange", name));
+                    WriteLog(string.Format("    ✓ {0} flange APPLIED (length={1})", name, length));
                 }
                 catch (Exception ex)
                 {
-                    WriteLog(string.Format("AttachFlangesWithFormulas: Failed for {0}: {1}", name, ex.Message));
+                    WriteLog(string.Format("    ✗ {0} flange FAILED: {1}", name, ex.Message));
+                    WriteLog(string.Format("      Stack: {0}", ex.StackTrace));
                 }
             }
 
+            WriteLog(string.Format("AttachFlangesWithFormulas: END ({0} flanges applied)", flangesApplied.Count));
             return flangesApplied;
         }
 

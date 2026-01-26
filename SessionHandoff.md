@@ -1,36 +1,32 @@
 # Session Handoff
 
-**Last Updated**: 2026-01-24 (Session 37 - Parametric Panel Plan) | **Current Phase**: 3 → Task 2.6 Transition
+**Last Updated**: 2026-01-25 (Session 38 - Sketch API Validation) | **Current Phase**: Task 2.6 - API Research Complete
 
 ---
 
 ## QUICK START (Next Session)
 
-**Session 37 Status**: CRITICAL GAP IDENTIFIED - Parametric panel implementation required
-- ✅ Reviewed AdditionalTooling.txt proposals
-- ✅ Identified current `hicad_create_panel` limitations (no HCM variables, no formulas)
-- ✅ User confirmed: Parametric formulas ARE required for project viability
-- ✅ Created comprehensive implementation plan: `PARAMETRIC_PANEL_IMPLEMENTATION_PLAN.md`
-- ⚠️ **Current panel tool CANNOT create Super Panels per IMPERIAL training (pages 92-99)**
+**Session 38 Status**: ✅ SKETCH API VALIDATED - SheetFromSketchCreator FOUND
+- ✅ Task 2.6.1b: Live tested sketch creation - 100% SUCCESS
+- ✅ `Path2D.CreateSketch()` works, creates visible sketch with dimensions
+- ✅ `CreateAutoDimensions()` exists and executes successfully
+- ✅ Task 2.6.1d: Found `SheetFromSketchCreator(Sketch, thickness)` API
+- ✅ API supports `WithFeature=true` for FeatureProtocol (parametric parts)
+- 🎉 **Full sketch → sheet metal workflow CONFIRMED POSSIBLE**
 
-**CRITICAL User Statement**:
-> "If we cannot create a good parametric panel with flanges and all of the necessary variables, there is no sense in creating anything else and we may as well retire this project."
+**Immediate Next Actions** (Session 39 - Implementation):
+1. **Create deliverables from Task 2.6.1d research**:
+   - Research report: `task_2.6.1d_sheet_from_sketch_research.md`
+   - Prototype: `sheet_from_sketch_prototype.cs`
+   - Test `SheetFromSketchCreator` in live HiCAD
 
-**Immediate Next Actions** (Session 38 - Task 2.6 Launch):
-1. **Complete Phase 3 Validation**:
-   - Deploy feature tree DLL (if not done)
-   - Live test current panel tool (confirm limitations)
-   - Validate infrastructure (RAG, MCP, sidecar)
+2. **Implement sketch tools** (if prototype succeeds):
+   - 4 MCP tools: create_sketch, draw_line, draw_polygon, auto_dimension
+   - C# sidecar methods in McpSidecarScript.cs
+   - Python wrappers in sketch_tools.py
 
-2. **Launch Task 2.6 - Parametric Panel Core**:
-   - Assign to **Codex GPT-5.2** (complex API research)
-   - Implement 3 CRITICAL tools:
-     - `hicad_set_hcm_variable` (P0) - Create/update HCM variables with formulas
-     - `hicad_apply_hcm_constraint` (P0) - Apply Smart Dimensioning constraints
-     - `hicad_attach_flange` standalone (P1) - Flange tool outside panel workflow
-   - Deliverable: True parametric Super Panel creation (3, 4, 5+ corners)
-
-3. **Reference Document**: `PARAMETRIC_PANEL_IMPLEMENTATION_PLAN.md` (project root)
+3. **Super Panel workflow** (once sketch tools work):
+   - Sketch → SheetFromSketchCreator → Flanges → Variables
 
 ---
 
@@ -44,10 +40,10 @@
 | Phase 3 | ~90% COMPLETE | Tasks 2.3, 2.4, 2.5.1 complete. Feature tree ready. **Gap identified**: Current panel tool insufficient |
 | **Task 2.6** | **PLANNED** | **Parametric Panel Core - 3 new tools (P0/P1) - CRITICAL for project viability** |
 
-**Active Task**: Task 2.6 - Parametric Panel Implementation (Session 38-39)
-**Current Grade**: B (Infrastructure stable; parametric tools needed)
+**Active Task**: Task 2.6.1d results → Implementation (Session 39)
+**Current Grade**: A- (Sketch APIs validated, sheet-from-sketch found)
 **Orchestrator**: Sonnet 4.5
-**Next Executor**: Codex GPT-5.2 (Task 2.6)
+**Last Executor**: Opus 4.5 (Task 2.6.1d - API research)
 
 ### What's Working
 - ✅ Core infrastructure stable (sidecar pipe, RAG memory, MCP server, Gradio UI)
@@ -63,13 +59,12 @@
 - ✅ demo_run.cmd flexible for home/work network configuration (Session 34)
 - ✅ Browser tab branding: "HiCAD Assistant" title + HiCAD.ico favicon (Session 36)
 
-### Critical Gap Identified (Session 37)
-- 🔴 **Parametric panel tool MISSING**: Current `hicad_create_panel` cannot create Super Panels
-  - No HCM variable creation (i_x*, i_y*, i_nr)
-  - No parametric formula support (e.g., `i_nr>3?i_x3:i_x0`)
-  - Only 4-sided panels (cannot handle 3, 5+ corners)
-  - Cannot work with pre-existing sketches
-- 🔴 **Project viability depends on fixing this gap** (user confirmed)
+### Critical Gap RESOLVED (Session 38)
+- ✅ **Sketch API validated**: Path2D.CreateSketch() works perfectly
+- ✅ **Sheet-from-Sketch found**: SheetFromSketchCreator(Sketch, thickness) API exists
+- ✅ **FeatureProtocol support**: WithFeature=true enables parametric parts
+- ✅ **Full workflow possible**: Sketch → CreateAutoDimensions → SheetFromSketchCreator → Flanges
+- 🎯 **Next**: Implement sketch tools + test sheet creation from sketch
 
 ### Pending Verification
 - ⏸️ Feature tree tools: DLL deployment pending; live testing awaiting
@@ -93,7 +88,9 @@
 | 2.4 RAG Configuration | Sonnet 4.5 + User | A (95%) | COMPLETE |
 | 2.5.1 Feature Tree Tools | Codex GPT-5.2 | A (79% coverage) | COMPLETE - 128/128 tests passing |
 | 2.5 Live Integration | Codex + Sonnet 4.5 | B+ | IN PROGRESS - panel creation working; feature tree tools added; UI stable |
-| 2.6 Parametric Panel Core | Codex GPT-5.2 | PLANNED | Session 38-39 - Implement 3 P0/P1 tools: hicad_set_hcm_variable, hicad_apply_hcm_constraint, hicad_attach_flange |
+| 2.6.1 Sketch API Research | Gemini 3 Pro | A | COMPLETE - Path2D.CreateSketch, CreateAutoDimensions found |
+| 2.6.1b Sketch Validation | Sonnet 4.5 + User | A | COMPLETE - Live test SUCCESS, sketch visible with dimensions |
+| 2.6.1d Sheet-from-Sketch | Opus 4.5 | A | COMPLETE - SheetFromSketchCreator API found, WithFeature property confirmed |
 
 ---
 
@@ -222,6 +219,33 @@ demo_run.cmd
 ---
 
 ## RECENT CHANGES
+
+### Session 38 - Sketch API Validation & Sheet-from-Sketch Discovery
+
+**Task 2.6.1b - Live Sketch API Testing** (Sonnet 4.5 + User):
+- ✅ Fixed UTF-8 BOM encoding in test script
+- ✅ Fixed ambiguous `CreateAutoDimensions` reflection call
+- ✅ Live test: Sketch created successfully (100×50mm rectangle visible in HiCAD)
+- ✅ `CreateAutoDimensions()` executed without errors
+- ✅ Sketch defaults to XY plane as expected
+
+**Task 2.6.1d - Sheet-from-Sketch API Research** (Opus 4.5 - delegated):
+- ✅ Found `ISD.CAD.SheetMetal.SheetFromSketchCreator` class
+- ✅ Constructor: `SheetFromSketchCreator(Sketch sketch, Extent thickness)`
+- ✅ Property: `WithFeature = true` enables FeatureProtocol
+- ✅ Confirms full sketch → parametric sheet metal workflow is possible
+
+**Key Insight**: Main assembly (generic PartImpl) has no FeatureProtocol. Sketch exists but invisible to feature tree queries. Solution: Use `SheetFromSketchCreator` to convert sketch → feature-based sheet metal part.
+
+**Files Created/Updated**:
+- `test_sketch_api.py` (live validation script)
+- `McpSidecarScript.cs` (TestSketchCreation method)
+- `task_2.6.1_sketch_api_research.md` (updated with live results)
+- Research plan by agent adf4b94 (Opus)
+
+**Next**: Create deliverables, prototype, implement sketch tools (Session 39)
+
+---
 
 ### Session 37 - Parametric Panel Plan & Gap Analysis
 

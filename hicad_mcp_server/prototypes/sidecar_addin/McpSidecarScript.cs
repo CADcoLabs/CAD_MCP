@@ -17,8 +17,10 @@ using ISD.CAD.Creators;
 using ISD.CAD.Creators.Paths;
 using ISD.CAD.IO;
 using ISD.CAD.SheetMetal;
+using ISD.CAD.Data;
 using ISD.Math;
 using ISD.Scripting;
+using System.Reflection;
 
 namespace HiCAD.McpSidecar
 {
@@ -274,6 +276,8 @@ namespace HiCAD.McpSidecar
                     return ImportFile(args, context);
                 case "hicad_export_file":
                     return ExportFile(args, context);
+                case "test_sketch_creation":
+                    return TestSketchCreation(args, context);
                 default:
                     throw new ArgumentException(string.Format("unknown tool '{0}'", toolName));
             }
@@ -1519,6 +1523,129 @@ namespace HiCAD.McpSidecar
             result["file_size_bytes"] = fileInfo.Length;
             result["message"] = string.Format("Successfully exported to {0} file: {1}", fileFormat.ToUpperInvariant(), filePath);
             return result;
+        }
+
+        private static Dictionary<string, object> TestSketchCreation(
+            Dictionary<string, object> args,
+            UnconstrainedContext context)
+        {
+            // Test sketch creation to validate HiCAD API capabilities
+            var result = new Dictionary<string, object>(StringComparer.OrdinalIgnoreCase);
+            var logs = new List<string>();
+
+            try
+            {
+                logs.Add("Starting sketch creation test...");
+
+                // 1. Create a Path2D (Container for sketch geometry)
+                var path = new Path2D();
+                logs.Add("Created Path2D instance");
+
+                // 2. Define geometry (100x50 rectangle)
+                var p0 = new Point2D(0, 0);
+                var p1 = new Point2D(100, 0);
+                var p2 = new Point2D(100, 50);
+                var p3 = new Point2D(0, 50);
+
+                path.AddLineSegment(p0, p1);
+                path.AddLineSegment(p1, p2);
+                path.AddLineSegment(p2, p3);
+                path.AddLineSegment(p3, p0);
+                logs.Add("Added 4 line segments (100x50 rectangle)");
+
+                // 3. Get active assembly
+                var activeScene = context.ActiveScene;
+                if (activeScene == null)
+                {
+                    result["success"] = false;
+                    result["error"] = "No active scene. Please open or create a drawing first.";
+                    result["logs"] = logs;
+                    return result;
+                }
+
+                var mainAssembly = activeScene.MainAssembly;
+                if (mainAssembly == null)
+                {
+                    result["success"] = false;
+                    result["error"] = "No main assembly found in active scene.";
+                    result["logs"] = logs;
+                    return result;
+                }
+                logs.Add(string.Format("Found MainAssembly: {0}", mainAssembly.GetType().Name));
+
+                // 4. Create the Sketch
+                var sketch = path.CreateSketch(mainAssembly);
+
+                if (sketch == null)
+                {
+                    result["success"] = false;
+                    result["error"] = "Sketch creation failed (returned null)";
+                    result["logs"] = logs;
+                    return result;
+                }
+
+                logs.Add(string.Format("SUCCESS: Sketch created! Type: {0}", sketch.GetType().FullName));
+
+                // 5. Explore sketch properties via reflection
+                var sketchType = sketch.GetType();
+                var methods = sketchType.GetMethods(BindingFlags.Public | BindingFlags.Instance);
+                var methodNames = new List<string>();
+                foreach (var m in methods)
+                {
+                    if (!m.Name.StartsWith("get_") && !m.Name.StartsWith("set_") &&
+                        m.DeclaringType != typeof(object))
+                    {
+                        methodNames.Add(m.Name);
+                    }
+                }
+                logs.Add(string.Format("Sketch methods found: {0}", string.Join(", ", methodNames)));
+
+                // 6. Check for CreateAutoDimensions (get parameterless version to avoid ambiguity)
+                var autoDimMethod = sketchType.GetMethod("CreateAutoDimensions", Type.EmptyTypes);
+                var hasAutoDimensions = autoDimMethod != null;
+                logs.Add(string.Format("CreateAutoDimensions method found: {0}", hasAutoDimensions));
+
+                // 7. Attempt to call CreateAutoDimensions if it exists
+                if (hasAutoDimensions)
+                {
+                    try
+                    {
+                        autoDimMethod.Invoke(sketch, null);
+                        logs.Add("SUCCESS: CreateAutoDimensions() executed");
+                        result["auto_dimensions_result"] = "success";
+                    }
+                    catch (Exception adEx)
+                    {
+                        var innerMsg = adEx.InnerException != null ? adEx.InnerException.Message : adEx.Message;
+                        logs.Add(string.Format("CreateAutoDimensions FAILED: {0}", innerMsg));
+                        result["auto_dimensions_result"] = string.Format("failed: {0}", innerMsg);
+                    }
+                }
+                else
+                {
+                    logs.Add("WARNING: CreateAutoDimensions() method not found (tried parameterless overload)");
+                    result["auto_dimensions_result"] = "method_not_found";
+                }
+
+                // 8. Return success with detailed info
+                result["success"] = true;
+                result["sketch_type"] = sketchType.FullName;
+                result["sketch_methods"] = methodNames;
+                result["has_create_auto_dimensions"] = hasAutoDimensions;
+                result["logs"] = logs;
+                result["message"] = "Sketch creation test completed. Check HiCAD UI for the sketch.";
+                return result;
+            }
+            catch (Exception ex)
+            {
+                logs.Add(string.Format("CRITICAL ERROR: {0}", ex.ToString()));
+                result["success"] = false;
+                result["error"] = ex.Message;
+                result["exception_type"] = ex.GetType().FullName;
+                result["stack_trace"] = ex.StackTrace;
+                result["logs"] = logs;
+                return result;
+            }
         }
 
         private static void EnsureCreatorFactories()

@@ -1,0 +1,124 @@
+﻿Failed to load ISD.Math.dll: Could not load file or assembly 'ISD.Math.dll' or one of its dependencies. The specified module could not be found.
+Failed to load ISD.TopGeom.Topology.dll: Could not load file or assembly 'ISD.TopGeom.Topology.dll' or one of its dependencies. The specified module could not be found.
+Failed to load ISD.TopGeom.Geometry.dll: Could not load file or assembly 'ISD.TopGeom.Geometry.dll' or one of its dependencies. The specified module could not be found.
+Loaded Core: ISD.Core.API.dll
+Loaded Core: ISD.BaseTypes.dll
+Loaded Core: ISD.CAD.Base.dll
+Loaded Core: ISD.CAD.Data.dll
+Loaded Core: ISD.CAD.Creators.dll
+
+=== Searching for 'Sketch' Type ===
+Error loading types from ISD.Core.API
+ - Could not load file or assembly 'ISD.TopGeom.Geometry.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.TopGeom.Geometry.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.TopGeom.Geometry.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.TopGeom.Geometry.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.TopGeom.Geometry.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.TopGeom.Geometry.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.TopGeom.Geometry.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.TopGeom.Geometry.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.TopGeom.Geometry.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.TopGeom.Topology.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.TopGeom.Geometry.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.TopGeom.Geometry.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.TopGeom.Geometry.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.TopGeom.Geometry.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.TopGeom.Geometry.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.TopGeom.Geometry.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.TopGeom.Geometry.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.TopGeom.Geometry.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.TopGeom.Geometry.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.TopGeom.Geometry.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.TopGeom.Geometry.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.TopGeom.Geometry.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.TopGeom.Geometry.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.TopGeom.Geometry.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.Math.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.TopGeom.Topology.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.Math.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.TopGeom.Geometry.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.Math.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.Math.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.Math.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.Math.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.TopGeom.Geometry.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.TopGeom.Geometry.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.TopGeom.Geometry.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.TopGeom.Topology.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.TopGeom.Topology.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.TopGeom.Topology.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.TopGeom.Topology.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.TopGeom.Topology.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.TopGeom.Topology.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.Math.dll' or one of its dependencies. The specified module could not be found.
+Error loading types from ISD.CAD.Data
+ - Could not load file or assembly 'ISD.Math.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.Math.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.Math.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.Math.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.Math.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.Math.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.Math.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.Math.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.Math.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.Math.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.Math.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.Math.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.Math.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.Math.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.Math.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.Math.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.Math.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.Math.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.Math.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.Math.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.Math.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.Math.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.Math.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.Math.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.Math.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.Math.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.Math.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.Math.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.Math.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.Math.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.Math.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.Math.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.Math.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.Math.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.Math.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.Math.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.Math.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.Math.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.Math.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.Math.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.Math.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.Math.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.Math.dll' or one of its dependencies. The specified module could not be found.
+Error loading types from ISD.CAD.Creators
+ - Could not load file or assembly 'ISD.Math.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.Math.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.Math.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.Math.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.Math.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.Math.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.Math.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.Math.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.Math.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.Math.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.Math.dll' or one of its dependencies. The specified module could not be found.
+ - Could not load file or assembly 'ISD.Math.dll' or one of its dependencies. The specified module could not be found.
+
+=== Searching for 'CreateSketch' Methods ===
+
+=== Searching for 'CreateAutoDimensions' ===
+
+Found Path2D: ISD.CAD.Data.Path2D
+
+=== Path2D Methods (Selected) ===
+CreateSketch
+CreateCompositeEdge
+CreateCompositeEdge
+CreateSketch
+CreateCompositeEdge
+CreateCompositeEdge

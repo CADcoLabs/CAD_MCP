@@ -8,6 +8,7 @@ C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe /target:library /out:Mcp
   /reference:C:\HiCAD\exe\API\ISD.CAD.Data.dll ^
   /reference:C:\HiCAD\exe\API\ISD.CAD.Modifiers.dll ^
   /reference:C:\HiCAD\exe\API\ISD.CAD.IO.dll ^
+  /reference:C:\HiCAD\exe\API\ISD.CAD.PartSrv.dll ^
   /reference:C:\HiCAD\exe\API\ISD.Math.dll ^
   /reference:C:\HiCAD\exe\API\ISD.Scripting.dll ^
   /reference:C:\HiCAD\exe\API\HiCAD.Contexts.dll ^

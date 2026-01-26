@@ -357,11 +357,94 @@ def hicad_create_part(part_type: str, parameters: Dict[str, Any],
     return handle_hicad_operation(operation)
 
 
+def hicad_query_catalog(table_name: str) -> Dict[str, Any]:
+    """Query HiCAD catalog table to retrieve available materials and specifications.
+
+    Args:
+        table_name: Name of the catalog table (e.g., 'BASE_SHEETS')
+
+    Returns:
+        Dict with:
+        - table_id: Catalog table ID
+        - columns: List of column names
+        - rows: List of rows, each a dict with column values
+        - row_count: Number of rows returned
+    """
+
+    def operation():
+        # Query catalog via sidecar
+        sidecar_result = _maybe_sidecar_result(
+            "hicad_query_catalog",
+            {
+                "table_name": table_name,
+            },
+        )
+        if sidecar_result is not None:
+            return sidecar_result
+
+        # Fallback: Direct API (requires ISD.CAD.PartSrv assembly)
+        try:
+            clr.AddReference("ISD.CAD.PartSrv")
+            from ISD.CAD.PartSrv import PartSrv
+        except Exception as e:
+            raise RuntimeError(f"Failed to load ISD.CAD.PartSrv assembly: {e}") from e
+
+        try:
+            cat_part_srv = PartSrv()
+            table_info = cat_part_srv.GetTable(table_name)
+
+            if table_info is None:
+                raise ValueError(f"Catalog table '{table_name}' not found")
+
+            data_table = table_info.GetData()
+            rows = []
+            column_names = []
+
+            # Extract column names
+            for col in data_table.Columns:
+                column_names.append(col.ColumnName)
+
+            # Extract all rows
+            for data_row in data_table.Rows:
+                row_dict = {}
+                for col_name in column_names:
+                    row_dict[col_name] = data_row[col_name] if data_row[col_name] is not None else ""
+                rows.append(row_dict)
+
+            return {
+                "success": True,
+                "table_name": table_name,
+                "table_id": table_info.Id,
+                "columns": column_names,
+                "rows": rows,
+                "row_count": len(rows),
+                "message": f"Successfully queried catalog table '{table_name}' ({len(rows)} rows)",
+            }
+        except Exception as e:
+            logger.error(f"Error querying catalog: {e}")
+            raise
+
+    return handle_hicad_operation(operation)
+
+
 def hicad_create_panel(width: float, height: float, thickness: float,
                       flanges: Optional[Dict[str, float]] = None,
                       position: Optional[List[float]] = None,
-                      name: Optional[str] = None) -> Dict[str, Any]:
-    """Create a parametric sheet-metal panel with flanges in HiCAD."""
+                      name: Optional[str] = None,
+                      standard_id: Optional[int] = None,
+                      item_id: Optional[int] = None) -> Dict[str, Any]:
+    """Create a parametric sheet-metal panel with flanges in HiCAD.
+
+    Args:
+        width: Panel width in mm
+        height: Panel height in mm
+        thickness: Sheet thickness in mm (ignored if standard_id/item_id provided)
+        flanges: Dict of flange definitions {'top': 25, 'bottom': 25, ...}
+        position: [x, y, z] coordinates for panel placement
+        name: Optional name for the panel
+        standard_id: Catalog table ID for semi-finished product (e.g., BASE_SHEETS)
+        item_id: Catalog row ID for specific material
+    """
     if position is None:
         position = [0, 0, 0]
     if flanges is None:
@@ -384,16 +467,24 @@ def hicad_create_panel(width: float, height: float, thickness: float,
                 raise ValueError(f"Invalid flange side: {side}. Must be 'top', 'bottom', 'left', or 'right'")
 
         # Try sidecar first (preferred path for sheet metal operations)
+        payload = {
+            "width": width,
+            "height": height,
+            "thickness": thickness,
+            "flanges": flanges,
+            "position": position,
+            "name": name,
+        }
+
+        # Add optional catalog parameters if provided
+        if standard_id is not None:
+            payload["standard_id"] = standard_id
+        if item_id is not None:
+            payload["item_id"] = item_id
+
         sidecar_result = _maybe_sidecar_result(
             "hicad_create_panel",
-            {
-                "width": width,
-                "height": height,
-                "thickness": thickness,
-                "flanges": flanges,
-                "position": position,
-                "name": name,
-            },
+            payload,
         )
         if sidecar_result is not None:
             return sidecar_result

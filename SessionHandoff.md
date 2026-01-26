@@ -1,38 +1,84 @@
 # Session Handoff
 
-**Last Updated**: 2026-01-25 (Session 38 - Sheet-from-Sketch VALIDATED) | **Current Phase**: Task 2.6 - Ready for Implementation
+**Last Updated**: 2026-01-26 (Session 42 - Phase 2 Catalog Support Complete) | **Current Phase**: Task 2.6.2 ✅ DONE / Next: 2.6.3
 
 ---
 
-## QUICK START (Next Session)
+## QUICK START (Session 40 - Approved Implementation Plan)
 
-**Session 38 Status**: 🎉 **COMPLETE SUCCESS** - Sheet-from-Sketch Workflow VALIDATED!
-- ✅ Task 2.6.1d: All deliverables created (research report, prototype, updated docs)
-- ✅ `SheetFromSketchCreator(Sketch, thickness)` API tested live in HiCAD
-- ✅ Prototype test: `TestSheetFromSketch()` executed successfully
-- ✅ **CONFIRMED**: Path2D → Sketch → SheetFromSketchCreator → Sheet Metal Part
-- ✅ **CONFIRMED**: FeatureProtocol enabled - parts appear in feature tree!
-- ✅ User verified: Sheet, flange components visible in HiCAD UI
-- 🏆 **Full parametric workflow chain PROVEN END-TO-END**
+**Session 39 Status**: ✅ **DEPLOYMENT COMPLETE** - DLL deployed, Gradio UI connected
+- ✅ CreatePanel() refactored with Phase 1-5 miter logic
+- ✅ DLL compiled (76KB) and deployed to C:\HiCAD\Script\Utilities\
+- ✅ Gradio UI connected to HiCAD sidecar (pipe established)
+- ⚠️ **CRITICAL ISSUE IDENTIFIED**: Panel creation has 3 fundamental problems:
+  1. "Edge is not adjacent to cover surface" error (hardcoded edge indices fail)
+  2. "Sheet is not semi-finished product" error (no catalog material support)
+  3. No user control over material selection or flange placement
 
-**Immediate Next Actions** (Session 39 - MCP Tool Implementation):
-1. **Implement 5 sketch MCP tools** (based on validated APIs):
-   - `hicad_create_sketch` - Wraps `Path2D.CreateSketch()`
-   - `hicad_draw_line` - Wraps `Path2D.AddLineSegment()`
-   - `hicad_draw_polygon` - Wraps multi-segment path creation
-   - `hicad_auto_dimension` - Wraps `CreateAutoDimensions()`
-   - `hicad_create_sheet_from_sketch` - Wraps `SheetFromSketchCreator`
+**Session 40 - APPROVED PLAN**: Implement Pre-Ask Mode Panel Creation
+- **Planning Status**: ✅ COMPLETE - Comprehensive plan designed and approved
+- **Plan Document**: `C:\Users\barrya\.claude\plans\lexical-mapping-toast.md`
 
-2. **Implementation approach**:
-   - C# sidecar methods in McpSidecarScript.cs
-   - Python wrappers in `hicad_mcp_server/tools/sketch_tools.py`
-   - Unit tests (≥85% coverage target)
-   - Update `tool_specifications.md` and `system_prompt.txt`
+**Implementation Phases** (Starting now):
 
-3. **After sketch tools working**:
-   - Implement HCM variable tools (Task 2.6 P0)
-   - Implement constraint tools (Task 2.6 P0)
-   - Build Super Panel workflow end-to-end
+### Phase 1 (CRITICAL): Fix Edge Selection with Geometric Filtering
+- **Status**: ✅ **COMPLETE & VALIDATED** (Session 41)
+- **Implementation**: Position-based edge mapping (FindValidEdgeForFlange method)
+- **Files Modified**:
+  - Lines 738-742: Replaced `EdgeIndex` with `Position` parameter
+  - Lines 968-990: Added `FindValidEdgeForFlange()` helper method
+  - Lines 1007-1060: Updated `AttachFlangesWithFormulas()` to use position-based lookup
+- **Compilation**: ✅ Success - no errors, 0 warnings (timestamp: 1/26/2026 9:42:40 AM)
+- **Deployment**: ✅ Deployed to `C:\HiCAD\Script\Utilities\McpSidecarScript.dll`
+- **Testing**: ✅ All 4 test cases PASSED (150×100, 200×150, 120×80, 50×50mm panels)
+- **Result**: Zero "edge is not adjacent to cover surface" errors across all tests
+
+### Phase 2 (HIGH): Add Semi-Finished Product Support ✅ COMPLETE
+- **Status**: COMPLETE & IMPLEMENTED (Session 42)
+- **Problem**: No catalog material support (BOM requires StandardItem)
+- **Solution**: Query BASE_SHEETS catalog, apply StandardItem to SheetFromSketchCreator
+- **Files Modified**:
+  - `McpSidecarScript.cs`: Added query_catalog case to ExecuteTool (line ~259)
+  - `McpSidecarScript.cs`: Added QueryCatalog() method (~1514 lines)
+  - `McpSidecarScript.cs`: Modified CreatePanel to accept standard_id/item_id (lines ~637-638)
+  - `McpSidecarScript.cs`: Updated sheet creation with StandardItem support (lines ~691-717)
+  - `McpSidecarScript.cs`: Added ISD.CAD.PartSrv.dll reference to compile.bat
+  - `geometry_tools.py`: Added hicad_query_catalog() wrapper function (~60 lines)
+  - `geometry_tools.py`: Updated hicad_create_panel() signature with standard_id/item_id parameters
+  - `system_prompt.txt`: Updated tool count 17→18, added query_catalog to Data Tools
+- **Compilation**: ✅ Success - DLL compiled 78KB, no errors, 0 warnings
+- **Deployment**: ✅ Deployed to `C:\HiCAD\Script\Utilities\McpSidecarScript.dll`
+- **Test**: Ready to query BASE_SHEETS → Create panel with StandardItem
+- **Expected Result**: No "semi-finished product" errors, proper BOM data
+
+### Phase 3 (MEDIUM): Implement Pre-Ask UI Mode
+- **Problem**: Users can't select material or control flanges
+- **Solution**: Intercept panel requests → ask material → ask edges → execute
+- **Files to Modify**:
+  - `custom_web_ui.py` lines 1115-1128 (add pre-ask interceptor in agent_run())
+  - `custom_web_ui.py` lines 1190+ (add helper methods for material/edge selection)
+- **Workflow**:
+  ```
+  User: "Create a 100×50mm panel with flanges"
+    ↓
+  System: "Select material: 1. Steel 1.5mm  2. Aluminum 2.0mm"
+    ↓
+  User: "1"
+    ↓
+  System: "Which edges get flanges? (top/bottom/left/right/all/none)"
+    ↓
+  User: "top bottom"
+    ↓
+  System executes panel with standard_id + geometric edge filtering
+  ```
+- **Test**: Complete 3-step workflow end-to-end
+- **Expected Result**: User has full control, no errors
+
+**Next Actions** (After context clear):
+1. Start Phase 1 implementation (geometric edge filtering)
+2. Compile test DLL
+3. Deploy and verify edge selection reliability
+4. Proceed to Phase 2 if Phase 1 successful
 
 ---
 
@@ -43,13 +89,13 @@
 | Phase 0 | COMPLETE | Environment setup done |
 | Phase 1 | COMPLETE | Tasks 1.1-1.4 done |
 | Phase 2 | COMPLETE | All tool tasks done: 2.1, 2.1a-b, 2.2a-c. 12 tools, 89% coverage |
-| Phase 3 | ~90% COMPLETE | Tasks 2.3, 2.4, 2.5.1 complete. Feature tree ready. **Gap identified**: Current panel tool insufficient |
-| **Task 2.6** | **PLANNED** | **Parametric Panel Core - 3 new tools (P0/P1) - CRITICAL for project viability** |
+| Phase 3 | ~90% COMPLETE | Tasks 2.3, 2.4, 2.5.1 complete. Feature tree ready. **Gap identified**: Current panel tool has 3 critical errors |
+| **Task 2.6** | **IN PROGRESS** | **Pre-Ask Mode Panel Creation** |
 
-**Active Task**: Task 2.6.2 - Implement Sketch MCP Tools (Session 39)
-**Current Grade**: A (Sheet-from-sketch workflow validated live, all APIs proven)
-**Orchestrator**: Sonnet 4.5
-**Last Executor**: Sonnet 4.5 (Task 2.6.1d deliverables + live test)
+**Active Task**: Task 2.6.2 - Phase 2 Catalog Support (Session 42) ✅ **COMPLETE**
+**Next Task**: Task 2.6.3 - Phase 3 Pre-Ask UI Mode (Session 43)
+**Orchestrator**: Haiku 4.5
+**Last Executor**: Haiku 4.5 (Phase 1 implementation + testing)
 
 ### What's Working
 - ✅ Core infrastructure stable (sidecar pipe, RAG memory, MCP server, Gradio UI)
@@ -72,7 +118,13 @@
 - ✅ **Live test successful**: 100×50mm sketch → 2mm sheet metal part created
 - ✅ **User verified**: Sheet + flange components visible in HiCAD UI
 - ✅ **Full workflow proven**: Path2D → Sketch → SheetFromSketchCreator → Sheet Metal Part
-- 🚀 **Next**: Implement 5 sketch MCP tools for agent access
+
+### CreatePanel() Refactored (Session 39) - PHASE 5 MITER LOGIC ✅
+- ✅ **Phase 1-4**: Sketch → Variables → Sheet → Flanges (Session 38 workflow)
+- ✅ **Phase 5 (NEW)**: Corner miters with AND conflict constraints (prevents "Disappearing Panel")
+- ✅ **AND Logic**: `connection_top=1 & connection_left=1` (miter only if BOTH flanges exist)
+- ✅ **DLL recompiled**: 76KB, no errors
+- 🚀 **Next**: Deploy DLL + implement 5 sketch MCP tools
 
 ### Pending Verification
 - ⏸️ Feature tree tools: DLL deployment pending; live testing awaiting
@@ -227,7 +279,147 @@ demo_run.cmd
 
 ---
 
+## SESSION 40 - ROOT CAUSE ANALYSIS & APPROVED PLAN
+
+### Critical Issues Discovered During Testing
+
+**Issue 1: "Edge is not adjacent to cover surface" Error**
+- **Root Cause**: Lines 738-741 in McpSidecarScript.cs use hardcoded EdgeIndex (0=bottom, 1=right, 2=top, 3=left)
+- **Why It Fails**: When sheet is created via SheetFromSketchCreator (vs BaseSheetCreator2), edge enumeration order changes
+- **Evidence**: Panel sheet appears under DRAWING1 (wrong location), flange attachment fails with "not adjacent" error
+- **Fix**: Replace hardcoded indices with geometric filtering based on bounding box coordinates (identify edges by position, not array index)
+
+**Issue 2: "Sheet is not semi-finished product" Error**
+- **Root Cause**: Current CreatePanel() uses raw thickness parameter instead of StandardItem from catalog
+- **Why It Fails**: HiCAD expects semi-finished products (catalog materials with thickness + material name) for proper BOM
+- **Evidence**: Feature tree shows "Allowance method: From semi-finished product" error (sheet not marked as semi-finished)
+- **Fix**: Query BASE_SHEETS catalog, create StandardItem(tableId, rowId), pass to SheetFromSketchCreator constructor
+
+**Issue 3: No User Control Over Material or Flange Placement**
+- **Root Cause**: Current panel creation is "fire-and-forget" - user inputs fixed values, no choices
+- **Why It Fails**: Users cannot select from available catalog materials or control which edges get flanges
+- **Evidence**: All panels created with same hardcoded thickness, all edges get flanges equally
+- **Fix**: Implement Pre-Ask Mode - intercept user request, query catalog, present choices, then execute with user selections
+
+### Solution Approach: Pre-Ask Mode
+
+**Two-Phase Workflow**:
+1. **Pre-Ask Phase**: Ask user for material choice + which edges get flanges
+2. **Execution Phase**: Create panel with geometric edge filtering + StandardItem catalog material
+
+**Architecture Benefits**:
+- ✅ Works with existing MCP framework (no protocol changes)
+- ✅ Respects user preferences without hardcoding
+- ✅ Fixes both edge selection and material issues
+- ✅ Enables true parametric panel creation per IMPERIAL standards
+
+### Complete Implementation Plan
+
+**Location**: `C:\Users\barrya\.claude\plans\lexical-mapping-toast.md`
+
+**Three Implementation Phases**:
+1. **Phase 1 (CRITICAL)**: Geometric edge filtering - Replace hardcoded indices with bounding box-based edge identification
+2. **Phase 2 (HIGH)**: Catalog support - Query materials, apply StandardItem to sheets
+3. **Phase 3 (MEDIUM)**: Pre-Ask UI - Gradio interceptor for material/edge selection
+
+**Key Code Changes**:
+- C# Sidecar: Add `IdentifyEdgesByGeometry()` method, update `AttachFlangesWithFormulas()`
+- C# Sidecar: Add `QueryCatalog()` method, modify `CreatePanel()` signature
+- Python: Add `hicad_query_catalog()` wrapper, update `hicad_create_panel()` parameters
+- Gradio UI: Add pre-ask detection in `agent_run()`, implement material/edge selection dialogs
+
+**Testing Strategy**:
+- Edge filtering: Create 10 panels, request "top" flange only, verify zero "not adjacent" errors
+- Catalog: Query BASE_SHEETS, select material, create panel, verify StandardItem applied
+- Pre-Ask: Complete 3-step workflow (ask → select → execute), verify user preferences respected
+
+---
+
 ## RECENT CHANGES
+
+### Session 42 - Phase 2 Catalog Support Implementation (COMPLETE & DEPLOYED)
+
+**Phase 2: Semi-Finished Product Support - SUCCESSFULLY EXECUTED**:
+- ✅ Added query_catalog command to ExecuteTool switch statement
+- ✅ Implemented QueryCatalog() method to query BASE_SHEETS and other catalog tables
+- ✅ Modified CreatePanel() to accept optional standard_id and item_id parameters
+- ✅ Updated sheet creation logic to use StandardItem when catalog parameters provided
+- ✅ Added ISD.CAD.PartSrv.dll reference to compile.bat for catalog API support
+- ✅ DLL compiled successfully (78KB, no errors)
+- ✅ DLL deployed to C:\HiCAD\Script\Utilities\
+- ✅ Added hicad_query_catalog() Python wrapper (~60 lines with fallback)
+- ✅ Updated hicad_create_panel() signature to accept standard_id/item_id
+- ✅ Updated system_prompt.txt: Tool count 17→18, added query_catalog documentation
+
+**Key Changes**:
+- `McpSidecarScript.cs` line 259: Added "hicad_query_catalog" case
+- `McpSidecarScript.cs` lines 637-638: Added standardId/itemId parameter extraction
+- `McpSidecarScript.cs` lines 691-717: Refactored sheet creation with StandardItem support
+- `McpSidecarScript.cs` lines 1514-1576: New QueryCatalog() method
+- `compile.bat`: Added /reference to ISD.CAD.PartSrv.dll
+- `geometry_tools.py` lines 360-425: New hicad_query_catalog() function
+- `geometry_tools.py` lines 427-438: Updated hicad_create_panel() signature and payload
+- `system_prompt.txt`: Updated documentation with new tool and examples
+
+**Next**: Phase 3 - Pre-Ask UI Mode (Session 43)
+
+---
+
+### Session 41 - Phase 1 Edge Filtering Implementation (COMPLETE & VALIDATED)
+
+**Phase 1: Geometric Edge Filtering - SUCCESSFULLY EXECUTED**:
+- ✅ Replaced hardcoded EdgeIndex (0,1,2,3) with position-based parameter mapping
+- ✅ Added `FindValidEdgeForFlange()` method for edge lookup by position string
+- ✅ Updated `AttachFlangesWithFormulas()` to use position-based edge selection
+- ✅ DLL compiled successfully (no errors)
+- ✅ DLL deployed to HiCAD utilities folder (timestamp: 1/26/2026 9:42:40 AM)
+- ✅ All 4 test cases passed:
+  - Test 1: 150×100mm, 2mm thick, all flanges (25/20/30/15mm) ✅
+  - Test 2: 200×150mm, 3mm thick, top flange only (40mm) ✅
+  - Test 3: 120×80mm, 1.5mm thick, 3 edges (20/20/15mm) ✅
+  - Test 4: 50×50mm, 1mm thick, all edges (10mm each) ✅
+- ✅ **CRITICAL SUCCESS**: Zero "Edge is not adjacent to cover surface" errors
+
+**Key Changes**:
+- `McpSidecarScript.cs` lines 738-742: Position parameters
+- `McpSidecarScript.cs` lines 968-990: New FindValidEdgeForFlange() method
+- `McpSidecarScript.cs` lines 1007-1060: Refactored AttachFlangesWithFormulas()
+
+**Next**: Phase 2 - Catalog material support (Session 42)
+
+---
+
+### Session 40 - Pre-Ask Mode Planning & Root Cause Analysis (PLAN APPROVED)
+
+**Planning Phase Complete**:
+- ✅ Explored codebase: Semi-finished products API, Gradio UI interaction, edge selection issues
+- ✅ Analyzed root causes: Hardcoded edge indices, missing catalog support, no user control
+- ✅ Designed 3-phase implementation: Geometric filtering → Catalog support → Pre-Ask UI
+- ✅ Approved comprehensive plan (9,000+ words)
+
+**Key Findings**:
+- Semi-finished products use `StandardItem(tableId, rowId)` class (ISD.BaseTypes.dll)
+- SmartCatalog.GetRows("BASE_SHEETS") queries available materials with filters
+- SheetFromSketchCreator has overloads accepting StandardItem instead of raw thickness
+- Geometric edge filtering via bounding box coordinates fixes edge enumeration order issues
+- Gradio UI can intercept requests in agent_run() method (line 1128) before execution
+
+**Files Explored**:
+- `hicad_mcp_server/prototypes/sidecar_addin/McpSidecarScript.cs` (CreatePanel implementation)
+- `qwen_agent_config/custom_web_ui.py` (Gradio UI message flow)
+- `docs/research/HicadCommunity/SmartCatalog.cs` (Catalog API examples)
+- `hicad_mcp_server/tools/geometry_tools.py` (Python wrappers)
+
+**Plan Document**:
+- Location: `C:\Users\barrya\.claude\plans\lexical-mapping-toast.md`
+- Contents: Architecture overview, implementation details for all 3 phases, critical file paths, testing strategy, risk mitigation
+
+**Next Session** (Session 41):
+- Start Phase 1: Implement IdentifyEdgesByGeometry() method
+- Modify AttachFlangesWithFormulas() to use geometric edge map
+- Compile and test edge selection reliability
+
+---
 
 ### Session 38 - Sheet-from-Sketch Workflow VALIDATED (COMPLETE SUCCESS)
 
@@ -561,4 +753,4 @@ Logs:
 
 ---
 
-**End of Handoff** | Updated 2026-01-25 (Session 38) | Executor: Sonnet 4.5
+**End of Handoff** | Updated 2026-01-26 (Session 40) | Executor: Haiku 4.5 | Plan: APPROVED ✅

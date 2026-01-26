@@ -709,6 +709,151 @@ Excellent! The DLL has been compiled successfully with the bend radius fix. Here
 
 
 
+● ✅ DLL deployed to C:\HiCAD\Script\Utilities\ (76KB)                                                                                      
+  
+  To test, follow these steps:                                                                                                                 
+  1. Close HiCAD completely (if running)                                                                                                    
+  2. Restart HiCAD (new DLL loads on startup)
+  3. Start Gradio UI:
+  cd C:\Users\barrya\source\repos\CAD_MCP
+  demo_run.cmd
+  4. Test panel creation in the Gradio chat:
+  "Create a 100×50mm parametric panel with 4 corners and 25mm flanges on all sides"
+  5. Verify in HiCAD UI:
+    - Panel should appear with sheet + 4 flanges
+    - Feature tree shows parts
+    - Check console/sidecar logs for Phase 1-5 messages, especially:
+        - "Phase 5: Corner miters created with AND conflict logic"
+      - AND constraint formulas logged
+  6. Test variable toggling (if variable access works):
+  "Set i_nr to 3" (should reshape to triangle)
+
+  Let me know what happens when you run it. Any errors or unexpected behavior?
+
+
+
+
+
+
+                                                                                                                                           
+  This reveals a fundamental architectural limitation: The current MCP tools are fire-and-forget - they execute completely and return       
+  results. There's no mechanism to pause mid-execution and ask the user to select edges or catalog items.
+
+  To properly implement parametric panels, we need interactive capability. Here are the options:
+
+  Option 1: Full Interactive Mode (Complex)
+  - Modify MCP protocol to support "awaiting user input" responses
+  - Gradio UI pauses and presents selection dialogs (edge selection, semi-finished product dropdown, etc.)
+  - Tool resumes when user provides input
+  - Pro: Matches HiCAD's actual workflow perfectly
+  - Con: Significant architectural change needed
+
+  Option 2: Pre-Ask Mode (Simpler)
+  - Before creating the panel, Gradio asks: "Which semi-finished product? (e.g., 8 Gauge Aluminum, 3mm Steel, etc.)"
+  - Then: "Which edges get flanges?" (user selects from list)
+  - Then execute complete panel creation with user's answers
+  - Pro: Easier to implement, less invasive
+  - Con: Still need to know available semi-finished products
+
+  Option 3: Two-Step Process (Quickest)
+  - Step 1: hicad_create_panel creates basic sheet (accept generic thickness for now)
+  - Step 2: Add new tools:
+    - hicad_link_semi_finished (user selects catalog product)
+    - hicad_select_flange_edges (user picks which edges get flanges)
+  - Pro: Works with current architecture
+  - Con: Manual workflow each time
+
+  Which approach do you prefer? I'd recommend Option 2 (Pre-Ask Mode) as a good middle ground - simpler than full interactivity but captures
+   the user workflow properly.
+
+  What's your preference?
+
+● Perfect! I've documented the approved plan comprehensively:
+
+  📚 Documentation Complete                                                                                                                    
+  Three Key Documents Created:                                                                                                              
+  
+  1. SessionHandoff.md (UPDATED)
+    - Quick Start section: New Session 40 planning results + 3 critical issues identified
+    - Status table: Updated to show Plan is APPROVED
+    - New section: Root Cause Analysis + Solution Approach
+    - New section: Session 40 - Planning & Analysis complete
+  2. SESSION_40_PRE_ASK_MODE_PLAN.md (NEW - Quick Reference)
+    - Quick reference format for implementation
+    - Exact code changes needed for Phase 1 (with line numbers)
+    - Testing instructions
+    - Timeline for all 3 phases
+  3. lexical-mapping-toast.md (In .claude/plans/)
+    - Complete 9,000+ word detailed plan
+    - Architecture overview
+    - All implementation details for all 3 phases
+    - Testing strategy and risk mitigation
+
+  ---
+  🎯 Ready for Implementation
+
+  Plan Summary:
+  - ✅ Phase 1 (CRITICAL): Geometric edge filtering - Replace hardcoded edge indices with bounding box-based identification
+  - ✅ Phase 2 (HIGH): Catalog support - Query materials, apply StandardItem
+  - ✅ Phase 3 (MEDIUM): Pre-Ask UI - Gradio interceptor for user choices
+
+  For Next Session:
+  1. Read docs/SESSION_40_PRE_ASK_MODE_PLAN.md (5 min overview)
+  2. Start Phase 1 implementation in McpSidecarScript.cs
+  3. Follow exact code changes specified (with line numbers)
+  4. Compile, deploy, test
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
   
 

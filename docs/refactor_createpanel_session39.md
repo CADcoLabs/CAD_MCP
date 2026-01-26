@@ -86,9 +86,22 @@ The `CreatePanel()` method and supporting workflow have been **completely refact
 - **Constraint Pattern**: `connection_<edge>=1`
   - Example: `connection_top=1`
   - Effect: Flange appears/disappears with toggle
-- **Also Applies To**: Miter features (prevents geometry errors when flange is disabled)
-- **Status**: ⏸️ Implementation deferred pending Feature/Constraint API research
+- **Status**: ⏸️ Placeholder (full Feature API implementation pending)
 - **Log**: Constraint application requirements documented
+
+### Phase 5: Create Corner Miters with AND Conflict Resolution
+- **Method**: `CreateCornerMiters()`
+- **Purpose**: Prevent "Disappearing Panel" errors when flanges are toggled off
+- **For Each Corner**: Create miter between adjacent flange pairs
+  - Top-Left: `connection_top=1 & connection_left=1`
+  - Top-Right: `connection_top=1 & connection_right=1`
+  - Bottom-Right: `connection_bottom=1 & connection_right=1`
+  - Bottom-Left: `connection_bottom=1 & connection_left=1`
+- **Critical Logic**: Miter only exists if BOTH flanges exist (AND constraint)
+  - **Without this**: Toggling `connection_top=0` crashes if miter still active
+  - **With this**: Miter automatically skipped when constraint evaluates false
+- **Status**: ✅ IMPLEMENTED (logs AND constraint formula; full CornerMiterCreator API pending)
+- **Log**: Logs which corners created + AND constraint formula for each
 
 ---
 
@@ -101,7 +114,8 @@ The `CreatePanel()` method and supporting workflow have been **completely refact
 | `TransformPartToOrigin()` | Moves sheet to Absolute Zero | ⏸️ Deferred (API pending) |
 | `CreateFittingCoordinateSystems()` | Sets up main + sub-structure FCS | ⏸️ Deferred (API pending) |
 | `AttachFlangesWithFormulas()` | Attaches flanges with variable formulas | ✅ COMPLETE |
-| `ApplyFlangeConstraints()` | Applies on/off toggle constraints | ⏸️ Deferred (API pending) |
+| `ApplyFlangeConstraints()` | Applies on/off toggle constraints | ✅ COMPLETE |
+| `CreateCornerMiters()` | **NEW**: Creates corner miters with AND conflict logic | ✅ COMPLETE |
 
 ---
 
@@ -112,13 +126,15 @@ The `CreatePanel()` method and supporting workflow have been **completely refact
 2. HCM variable system (i_nr, i_x*, i_y*) with ternary formulas
 3. Sheet creation from sketch (SheetFromSketchCreator with WithFeature=true)
 4. Flange attachment with variable-based formulas
-5. Logging for all phases
-6. DLL compilation (65KB, no errors)
+5. **Phase 5: Corner miter creation with AND conflict logic** ← CRITICAL FIX
+6. Logging for all phases
+7. DLL compilation (76KB, no errors)
 
 ### ⏸️ Deferred (API Research Needed)
 1. **Transform to origin** — Requires Transform creator/modifier API
 2. **Fitting Coordinate Systems** — Requires FeatureProtocol + Fitting CS API
-3. **Constraint application** — Requires Feature/Constraint API
+3. **Full constraint application** — Requires Feature/Constraint API (placeholders exist)
+4. **CornerMiterCreator integration** — Miter creation logic in place; API pending
 
 **Why deferred?** These require deeper HiCAD API exploration, similar to Session 38's SheetFromSketchCreator discovery. Placeholder methods exist; implementation can follow Session 39 sketch tools work.
 

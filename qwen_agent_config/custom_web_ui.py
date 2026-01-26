@@ -7,8 +7,9 @@ from __future__ import annotations
 import os
 import pprint
 import re
+import time
 from pathlib import Path
-from typing import Dict, List, Optional, Union, Callable
+from typing import Dict, List, Optional, Union, Callable, Tuple, Any
 
 from qwen_agent import Agent, MultiAgentHub
 from qwen_agent.agents.user_agent import PENDING_USER_INPUT
@@ -596,6 +597,93 @@ button, .file-upload, select, input {
   background: rgba(56, 139, 253, 0.3) !important;
   color: #f0f6fc !important;
 }
+
+/* ============================================
+   Pre-Ask Mode: Panel Creation Dialogs
+   ============================================ */
+
+.pre_ask_modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: linear-gradient(135deg, rgba(22, 27, 34, 0.98) 0%, rgba(30, 36, 43, 0.98) 100%);
+  border: 2px solid #388bfd;
+  border-radius: 16px;
+  padding: 32px;
+  z-index: 2000;
+  min-width: 450px;
+  max-width: 600px;
+  box-shadow:
+    0 25px 50px rgba(0, 0, 0, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+}
+
+.pre_ask_modal h2 {
+  margin-top: 0;
+  color: #f0f6fc;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.pre_ask_modal .option-item {
+  padding: 12px 16px;
+  margin: 8px 0;
+  background: rgba(48, 54, 61, 0.6);
+  border: 1px solid rgba(88, 166, 255, 0.2);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.pre_ask_modal .option-item:hover {
+  background: rgba(48, 54, 61, 0.9);
+  border-color: #388bfd;
+}
+
+.pre_ask_modal button {
+  margin-top: 12px;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 500;
+  transition: all 0.25s;
+}
+
+/* Edge selection visual */
+.edge-selection-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 20px 0;
+  padding: 16px;
+  background: rgba(13, 17, 23, 0.6);
+  border-radius: 8px;
+}
+
+.edge-button {
+  padding: 12px;
+  text-align: center;
+  border: 2px solid rgba(88, 166, 255, 0.3);
+  border-radius: 8px;
+  background: rgba(22, 27, 34, 0.8);
+  color: #c9d1d9;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-weight: 500;
+}
+
+.edge-button:hover {
+  border-color: #388bfd;
+  background: rgba(48, 54, 61, 0.9);
+}
+
+.edge-button.selected {
+  background: #388bfd;
+  border-color: #388bfd;
+  color: #ffffff;
+}
 """
 
 
@@ -686,6 +774,11 @@ class HiCADWebUI:
                 "suggestions.label", "Suggested prompts"
             ),
         }
+
+        # Phase 3: Pre-Ask Mode caching
+        self._base_sheets_cache = None
+        self._cache_timestamp = None
+        self.CACHE_TTL = 900  # 15 minutes in seconds
 
     def _estimate_tokens(self, history: List[Message]) -> int:
         """Estimate token count from conversation history.
@@ -1116,6 +1209,30 @@ class HiCADWebUI:
         if self.verbose:
             logger.info("agent_run input:\n" + pprint.pformat(_history, indent=2))
 
+        # === PHASE 3: PRE-ASK PANEL DETECTION ===
+        last_user_message = self._extract_last_user_message(_history)
+        if self._detect_panel_request(last_user_message):
+            logger.info(f"Panel creation detected: {last_user_message}")
+
+            # For MVP: Use default edges (top+bottom) and mock material selection
+            # In future: Add full Gradio modal dialogs here
+            default_edges = {'top': True, 'bottom': True, 'left': False, 'right': False}
+
+            # Get catalog and pick first material as default
+            materials = self._get_base_sheets_catalog()
+            selected_material = materials[0] if materials else None
+
+            # Append guidance to history to inform LLM
+            self._append_material_and_edge_guidance(_history, selected_material, default_edges)
+
+            # Show status in UI
+            if not _chatbot[-1][1]:
+                _chatbot[-1][1] = [None for _ in range(len(self.agent_list))]
+            _chatbot[-1][1][0] = "Panel creation detected. Applying material: " + (
+                selected_material['label'] if selected_material else "Generic thickness"
+            )
+            yield _chatbot, _history
+
         num_input_bubbles = len(_chatbot) - 1
         num_output_bubbles = 1
         _chatbot[-1][1] = [None for _ in range(len(self.agent_list))]
@@ -1205,6 +1322,194 @@ class HiCADWebUI:
         except Exception:
             print_traceback()
             return 0
+
+    def _detect_panel_request(self, user_message: str) -> bool:
+        """
+        Detect if user is requesting panel creation using natural language patterns.
+
+        Returns True if message contains panel creation intent.
+        """
+        if not user_message:
+            return False
+
+        msg_lower = user_message.lower()
+
+        # Block queries - these should NOT trigger Pre-Ask
+        query_keywords = ["what", "list", "show", "query", "display", "tell", "how many", "find"]
+        if any(msg_lower.startswith(kw) for kw in query_keywords):
+            return False
+
+        # Block non-panel keywords
+        non_panel_keywords = ["beam", "box", "cylinder", "cube", "extrusion", "hole", "path", "sweep"]
+        if any(kw in msg_lower for kw in non_panel_keywords):
+            return False
+
+        # Panel creation keywords - must have at least one
+        panel_keywords = ["panel", "sheet", "metal", "flange"]
+        has_panel_keyword = any(kw in msg_lower for kw in panel_keywords)
+
+        # Action keywords - must have at least one if no explicit panel keyword
+        action_keywords = ["create", "make", "build", "add"]
+        has_action = any(kw in msg_lower for kw in action_keywords)
+
+        # Look for dimension patterns (handle 2D: 100x50 or 100x50x100 3D)
+        # Only match 2D dimensions for panels
+        dimension_pattern = r'\d+(?:\.\d+)?(?:\s*[xX×]|\s+by\s+)\d+(?:\.\d+)?(?!\d)'
+        has_dimensions = bool(re.search(dimension_pattern, user_message))
+
+        # Must have explicit panel keyword, or both action + dimensions
+        return has_panel_keyword or (has_action and has_dimensions)
+
+    def _extract_panel_params(self, user_message: str) -> Optional[Dict[str, Any]]:
+        """
+        Extract panel creation parameters from natural language.
+
+        Returns dict with: width, height, thickness, position, name
+        Or None if extraction fails.
+        """
+        if not user_message:
+            return None
+
+        params = {}
+        msg_lower = user_message.lower()
+
+        # Check if dimensions are in inches
+        is_inches = 'inch' in msg_lower or 'in.' in msg_lower or '"' in user_message
+
+        # Extract width x height
+        # Patterns: "100x50", "100 x 50", "100 by 50", "100mm x 50mm", "100inch x 50inch"
+        dim_patterns = [
+            r'(\d+(?:\.\d+)?)\s*[xX×]\s*(\d+(?:\.\d+)?)',
+            r'(\d+(?:\.\d+)?)\s+by\s+(\d+(?:\.\d+)?)',
+        ]
+
+        for pattern in dim_patterns:
+            match = re.search(pattern, msg_lower)
+            if match:
+                w, h = float(match.group(1)), float(match.group(2))
+
+                # Convert inches to mm if detected
+                if is_inches:
+                    w, h = w * 25.4, h * 25.4  # Convert inches to mm
+
+                params['width'] = w
+                params['height'] = h
+                break
+
+        # Extract thickness if specified
+        # Look for thickness/gauge patterns
+        thickness_patterns = [
+            r'(\d+(?:\.\d+)?)\s*mm\s+thick',
+            r'(?:thick|thickness)\s*[=:]*\s*(\d+(?:\.\d+)?)',
+            r'(\d+(?:\.\d+)?)\s*(?:gauge|g)(?:\s|$)',
+        ]
+
+        for pattern in thickness_patterns:
+            match = re.search(pattern, msg_lower)
+            if match:
+                thickness = float(match.group(1))
+                if is_inches:
+                    thickness *= 25.4
+                params['thickness'] = thickness
+                break
+
+        return params if params else None
+
+    def _extract_last_user_message(self, history: List[Message]) -> str:
+        """Extract the text of the most recent user message from history."""
+        if not history:
+            return ""
+
+        for msg in reversed(history):
+            if msg.get(ROLE) == USER:
+                content = msg.get(CONTENT, [])
+                if isinstance(content, list):
+                    for item in content:
+                        if isinstance(item, dict) and "text" in item:
+                            return item["text"]
+                elif isinstance(content, str):
+                    return content
+
+        return ""
+
+    def _get_base_sheets_catalog(self) -> Optional[List[Dict[str, Any]]]:
+        """
+        Query and cache BASE_SHEETS catalog.
+
+        Returns list of catalog items with keys: ['standard_id', 'item_id', 'label']
+        or None if query fails.
+        """
+        # Check cache validity
+        if self._base_sheets_cache is not None:
+            if self._cache_timestamp and (time.time() - self._cache_timestamp) < self.CACHE_TTL:
+                return self._base_sheets_cache
+
+        try:
+            # Try to query via the agent's tools if available
+            # For now, we return a mock catalog as a fallback
+            # In production, this would call the MCP tool: hicad_query_catalog
+            logger.info("Querying BASE_SHEETS catalog (fallback mock data)")
+
+            # Mock catalog data for MVP testing
+            mock_catalog = [
+                {'standard_id': 1, 'item_id': 10, 'label': 'Steel 1.5mm', 'material': 'Steel', 'thickness': 1.5},
+                {'standard_id': 1, 'item_id': 11, 'label': 'Steel 2.0mm', 'material': 'Steel', 'thickness': 2.0},
+                {'standard_id': 1, 'item_id': 12, 'label': 'Steel 3.0mm', 'material': 'Steel', 'thickness': 3.0},
+                {'standard_id': 2, 'item_id': 20, 'label': 'Aluminum 1.5mm', 'material': 'Aluminum', 'thickness': 1.5},
+                {'standard_id': 2, 'item_id': 21, 'label': 'Aluminum 2.0mm', 'material': 'Aluminum', 'thickness': 2.0},
+                {'standard_id': 3, 'item_id': 30, 'label': 'Copper 1.0mm', 'material': 'Copper', 'thickness': 1.0},
+                {'standard_id': 3, 'item_id': 31, 'label': 'Copper 1.5mm', 'material': 'Copper', 'thickness': 1.5},
+            ]
+
+            # Cache the result
+            self._base_sheets_cache = mock_catalog
+            self._cache_timestamp = time.time()
+
+            logger.info(f"Cached {len(mock_catalog)} materials from BASE_SHEETS")
+            return self._base_sheets_cache
+
+        except Exception as e:
+            logger.warning(f"Failed to query BASE_SHEETS catalog: {e}")
+            return None
+
+    def _append_material_and_edge_guidance(
+        self,
+        history: List[Message],
+        material: Optional[Dict[str, Any]],
+        edges: Dict[str, bool]
+    ) -> None:
+        """
+        Append system guidance to history to inform the LLM about user selections.
+
+        This helps the agent include correct standard_id, item_id, and flanges in tool call.
+        """
+        guidance_lines = [
+            "\n--- User Selection Guidance (for panel creation) ---",
+        ]
+
+        if material:
+            guidance_lines.append(
+                f"Material: {material['label']} "
+                f"(standard_id={material['standard_id']}, item_id={material['item_id']})"
+            )
+        else:
+            guidance_lines.append("Material: Generic thickness (no standard_id/item_id)")
+
+        flange_edges = [k for k, v in edges.items() if v]
+        if flange_edges:
+            guidance_lines.append(f"Flanges on: {', '.join(flange_edges)}")
+        else:
+            guidance_lines.append("Flanges: None")
+
+        guidance_text = "\n".join(guidance_lines)
+
+        # Append as system message to history
+        history.append({
+            ROLE: "system",
+            CONTENT: [{"text": guidance_text}],
+        })
+
+        logger.info(f"Appended guidance: {guidance_text}")
 
     def _create_agent_info_block(self, agent_index=0):
         from qwen_agent.gui.gradio_dep import gr

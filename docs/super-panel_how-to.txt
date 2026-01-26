@@ -1,0 +1,58 @@
+Here is the detailed workflow. This breaks down the specific variable formulas, point designations, and menu clicks required to build the "Super Panel".
+
+Phase 1: The "Super" Sketch & Logic (The Brain)
+• Create the Skeleton:
+    ◦ Start a New Sketch on the XY plane.
+    ◦ Draw two lines starting from 0,0,0 (one vertical, one horizontal). Convert them to Auxiliary Geometry and apply the Fix constraint so they never move,.
+• Draw the Polygon:
+    ◦ Draw a 5-sided polygon (pentagon) loosely in the workspace.
+    ◦ Apply Smart Dimensioning from the Auxiliary lines to the points. Assign variables i_x0 through i_x4 and i_y0 through i_y4,.
+• Apply the "Shape-Shifting" Logic (Ternary Operators):
+    ◦ Create the variable i_nr (Number of Corners) in the Part Variables tab. Set the default value to 5.
+    ◦ Crucial Step: For the 4th and 5th corners (Points 3 and 4), replace the standard dimension values with these conditional formulas:
+        ▪ X-Coordinate: i_nr>3?i_x3:i_x0 (If corners > 3, use i_x3; otherwise snap to i_x0),.
+        ▪ Y-Coordinate: i_nr>3?i_y3:i_y0.
+    ◦ Result: When you change i_nr to 3, the extra points snap to the origin, effectively turning the pentagon into a triangle without breaking the sketch.
+Phase 2: Base Sheet & Origin Handling (The Body)
+• Derive the Sheet:
+    ◦ Select Sheet Metal > New > From Sketch.
+    ◦ Select your "Super Sketch." Set thickness (e.g., 3mm or 0.125").
+    ◦ Origin Correction: Immediately move the created sheet to Absolute Zero (A 0 0 0) using the Transform tool. Note: The video source recommends ensuring the Z-origin is on the top face so the panel sits on the grid line, not inside the wall,,.
+Phase 3: Fitting Coordinate Systems (The Anchors)
+• Main Insertion FCS:
+    ◦ Activate the Sheet Metal Part (not the flange).
+    ◦ Select Drawing > World CS > Define Fitting CS.
+    ◦ Define the origin at 0,0,0 (bottom left corner). Set X-axis and Y-axis points.
+• Sub-Structure FCS (For Profiles):
+    ◦ You must create specific coordinate systems for each edge where you want a profile (e.g., Z-clip) to attach.
+    ◦ Action: Create a new Fitting CS at the corner.
+    ◦ Detailed Requirement: You must Clear Point Designations in the feature step.
+        ▪ Go to the Feature Log > Fitting Coordinate System.
+        ▪ Right-click "Point designation" for points 1, 2, and 3 and select Clear.
+        ▪ Change the Layer from 0 to 1 so you can see them,.
+    ◦ Why: If you don't clear these, HiCAD tries to use them for the panel's grid insertion logic instead of just profile attachment.
+Phase 4: Flanges with "Switch" Logic
+• Attach Flanges:
+    ◦ Select Attach Flange. Choose Shorten, outer as the fitting mode,.
+    ◦ Variable Length: Instead of a static length (e.g., 25mm), use a formula: connection_top=0?25.4:top_length.
+        ▪ Meaning: If connection_top is 0, the flange is 1 inch (25.4mm). If it is 1, it uses the variable top_length,.
+• Feature Constraints (On/Off Switch):
+    ◦ In the Feature Log, find the Attach Flange step.
+    ◦ Set the Constraint field to: connection_top=1.
+    ◦ Result: This flange will physically disappear from the model when you set the variable to 0,.
+Phase 5: Corners & Miters
+• Close Corners:
+    ◦ Apply Corner/Mitre to the flange intersections.
+    ◦ Conflict Prevention: You must add the constraint connection_top=1 to the Miter feature as well.
+    ◦ Why: If the flange is turned off (via step 4), but the miter remains active, the geometry will fail or "disappear" because the miter is trying to cut a flange that doesn't exist,.
+Phase 6: Profile Insertion & "Part Placing"
+• Insert Profile:
+    ◦ Insert your Z-profile or Hat channel.
+    ◦ Snap it to the Sub-Structure FCS you created in Phase 3 (the ones with cleared designations).
+• Part Positioning:
+    ◦ Right-click the inserted profile in the Feature Log.
+    ◦ Select Part Positioning.
+    ◦ Link it to the same variable (e.g., connection_top=1).
+    ◦ Result: The profile will now appear/disappear automatically along with the flange.
+
+

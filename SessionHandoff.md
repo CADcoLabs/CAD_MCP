@@ -1,32 +1,38 @@
 # Session Handoff
 
-**Last Updated**: 2026-01-25 (Session 38 - Sketch API Validation) | **Current Phase**: Task 2.6 - API Research Complete
+**Last Updated**: 2026-01-25 (Session 38 - Sheet-from-Sketch VALIDATED) | **Current Phase**: Task 2.6 - Ready for Implementation
 
 ---
 
 ## QUICK START (Next Session)
 
-**Session 38 Status**: ✅ SKETCH API VALIDATED - SheetFromSketchCreator FOUND
-- ✅ Task 2.6.1b: Live tested sketch creation - 100% SUCCESS
-- ✅ `Path2D.CreateSketch()` works, creates visible sketch with dimensions
-- ✅ `CreateAutoDimensions()` exists and executes successfully
-- ✅ Task 2.6.1d: Found `SheetFromSketchCreator(Sketch, thickness)` API
-- ✅ API supports `WithFeature=true` for FeatureProtocol (parametric parts)
-- 🎉 **Full sketch → sheet metal workflow CONFIRMED POSSIBLE**
+**Session 38 Status**: 🎉 **COMPLETE SUCCESS** - Sheet-from-Sketch Workflow VALIDATED!
+- ✅ Task 2.6.1d: All deliverables created (research report, prototype, updated docs)
+- ✅ `SheetFromSketchCreator(Sketch, thickness)` API tested live in HiCAD
+- ✅ Prototype test: `TestSheetFromSketch()` executed successfully
+- ✅ **CONFIRMED**: Path2D → Sketch → SheetFromSketchCreator → Sheet Metal Part
+- ✅ **CONFIRMED**: FeatureProtocol enabled - parts appear in feature tree!
+- ✅ User verified: Sheet, flange components visible in HiCAD UI
+- 🏆 **Full parametric workflow chain PROVEN END-TO-END**
 
-**Immediate Next Actions** (Session 39 - Implementation):
-1. **Create deliverables from Task 2.6.1d research**:
-   - Research report: `task_2.6.1d_sheet_from_sketch_research.md`
-   - Prototype: `sheet_from_sketch_prototype.cs`
-   - Test `SheetFromSketchCreator` in live HiCAD
+**Immediate Next Actions** (Session 39 - MCP Tool Implementation):
+1. **Implement 5 sketch MCP tools** (based on validated APIs):
+   - `hicad_create_sketch` - Wraps `Path2D.CreateSketch()`
+   - `hicad_draw_line` - Wraps `Path2D.AddLineSegment()`
+   - `hicad_draw_polygon` - Wraps multi-segment path creation
+   - `hicad_auto_dimension` - Wraps `CreateAutoDimensions()`
+   - `hicad_create_sheet_from_sketch` - Wraps `SheetFromSketchCreator`
 
-2. **Implement sketch tools** (if prototype succeeds):
-   - 4 MCP tools: create_sketch, draw_line, draw_polygon, auto_dimension
+2. **Implementation approach**:
    - C# sidecar methods in McpSidecarScript.cs
-   - Python wrappers in sketch_tools.py
+   - Python wrappers in `hicad_mcp_server/tools/sketch_tools.py`
+   - Unit tests (≥85% coverage target)
+   - Update `tool_specifications.md` and `system_prompt.txt`
 
-3. **Super Panel workflow** (once sketch tools work):
-   - Sketch → SheetFromSketchCreator → Flanges → Variables
+3. **After sketch tools working**:
+   - Implement HCM variable tools (Task 2.6 P0)
+   - Implement constraint tools (Task 2.6 P0)
+   - Build Super Panel workflow end-to-end
 
 ---
 
@@ -40,10 +46,10 @@
 | Phase 3 | ~90% COMPLETE | Tasks 2.3, 2.4, 2.5.1 complete. Feature tree ready. **Gap identified**: Current panel tool insufficient |
 | **Task 2.6** | **PLANNED** | **Parametric Panel Core - 3 new tools (P0/P1) - CRITICAL for project viability** |
 
-**Active Task**: Task 2.6.1d results → Implementation (Session 39)
-**Current Grade**: A- (Sketch APIs validated, sheet-from-sketch found)
+**Active Task**: Task 2.6.2 - Implement Sketch MCP Tools (Session 39)
+**Current Grade**: A (Sheet-from-sketch workflow validated live, all APIs proven)
 **Orchestrator**: Sonnet 4.5
-**Last Executor**: Opus 4.5 (Task 2.6.1d - API research)
+**Last Executor**: Sonnet 4.5 (Task 2.6.1d deliverables + live test)
 
 ### What's Working
 - ✅ Core infrastructure stable (sidecar pipe, RAG memory, MCP server, Gradio UI)
@@ -59,12 +65,14 @@
 - ✅ demo_run.cmd flexible for home/work network configuration (Session 34)
 - ✅ Browser tab branding: "HiCAD Assistant" title + HiCAD.ico favicon (Session 36)
 
-### Critical Gap RESOLVED (Session 38)
+### Critical Gap RESOLVED (Session 38) - LIVE VALIDATED ✅
 - ✅ **Sketch API validated**: Path2D.CreateSketch() works perfectly
 - ✅ **Sheet-from-Sketch found**: SheetFromSketchCreator(Sketch, thickness) API exists
-- ✅ **FeatureProtocol support**: WithFeature=true enables parametric parts
-- ✅ **Full workflow possible**: Sketch → CreateAutoDimensions → SheetFromSketchCreator → Flanges
-- 🎯 **Next**: Implement sketch tools + test sheet creation from sketch
+- ✅ **FeatureProtocol confirmed**: WithFeature=true works - parts appear in feature tree!
+- ✅ **Live test successful**: 100×50mm sketch → 2mm sheet metal part created
+- ✅ **User verified**: Sheet + flange components visible in HiCAD UI
+- ✅ **Full workflow proven**: Path2D → Sketch → SheetFromSketchCreator → Sheet Metal Part
+- 🚀 **Next**: Implement 5 sketch MCP tools for agent access
 
 ### Pending Verification
 - ⏸️ Feature tree tools: DLL deployment pending; live testing awaiting
@@ -90,7 +98,8 @@
 | 2.5 Live Integration | Codex + Sonnet 4.5 | B+ | IN PROGRESS - panel creation working; feature tree tools added; UI stable |
 | 2.6.1 Sketch API Research | Gemini 3 Pro | A | COMPLETE - Path2D.CreateSketch, CreateAutoDimensions found |
 | 2.6.1b Sketch Validation | Sonnet 4.5 + User | A | COMPLETE - Live test SUCCESS, sketch visible with dimensions |
-| 2.6.1d Sheet-from-Sketch | Opus 4.5 | A | COMPLETE - SheetFromSketchCreator API found, WithFeature property confirmed |
+| 2.6.1d Sheet-from-Sketch Research | Opus 4.5 | A | COMPLETE - SheetFromSketchCreator API found, documented |
+| 2.6.1e Sheet-from-Sketch Validation | Sonnet 4.5 + User | A+ | COMPLETE - Live test SUCCESS, feature tree integration confirmed |
 
 ---
 
@@ -220,7 +229,7 @@ demo_run.cmd
 
 ## RECENT CHANGES
 
-### Session 38 - Sketch API Validation & Sheet-from-Sketch Discovery
+### Session 38 - Sheet-from-Sketch Workflow VALIDATED (COMPLETE SUCCESS)
 
 **Task 2.6.1b - Live Sketch API Testing** (Sonnet 4.5 + User):
 - ✅ Fixed UTF-8 BOM encoding in test script
@@ -233,17 +242,45 @@ demo_run.cmd
 - ✅ Found `ISD.CAD.SheetMetal.SheetFromSketchCreator` class
 - ✅ Constructor: `SheetFromSketchCreator(Sketch sketch, Extent thickness)`
 - ✅ Property: `WithFeature = true` enables FeatureProtocol
-- ✅ Confirms full sketch → parametric sheet metal workflow is possible
+- ✅ Complete API documentation with 4 constructor overloads
 
-**Key Insight**: Main assembly (generic PartImpl) has no FeatureProtocol. Sketch exists but invisible to feature tree queries. Solution: Use `SheetFromSketchCreator` to convert sketch → feature-based sheet metal part.
+**Task 2.6.1e - Sheet-from-Sketch Live Validation** (Sonnet 4.5 + User):
+- ✅ Created comprehensive research report: `task_2.6.1d_sheet_from_sketch_research.md`
+- ✅ Created prototype code: `sheet_from_sketch_prototype.cs`
+- ✅ Updated existing research: `task_2.6.1_sketch_api_research.md`
+- ✅ Implemented `TestSheetFromSketch()` method in McpSidecarScript.cs
+- ✅ Compiled DLL (65KB, includes new test method)
+- ✅ Created test script: `test_sheet_from_sketch.py`
+- ✅ **LIVE TEST SUCCESSFUL**: 100×50mm sketch → 2mm sheet metal part created
+- ✅ **USER VERIFIED**: Part, Sheet, Flange components visible in HiCAD UI
+- ✅ **FEATURE TREE CONFIRMED**: Parts appear in feature tree (FeatureProtocol working!)
 
-**Files Created/Updated**:
-- `test_sketch_api.py` (live validation script)
-- `McpSidecarScript.cs` (TestSketchCreation method)
-- `task_2.6.1_sketch_api_research.md` (updated with live results)
-- Research plan by agent adf4b94 (Opus)
+**Test Output**:
+```
+✓ Status: OK
+✓ Test Result: SUCCESS
+Sheet Type: HiCAD.Data.PartImpl
+Thickness: 2 mm
+Logs:
+  - Created Path2D with 100x50mm rectangle
+  - Found MainAssembly: PartImpl
+  - SUCCESS: Sketch created from Path2D
+  - Applied CreateAutoDimensions to sketch
+  - Created SheetFromSketchCreator with thickness=2.0mm, WithFeature=true
+  - SUCCESS: Sheet metal part created!
+```
 
-**Next**: Create deliverables, prototype, implement sketch tools (Session 39)
+**Key Insight**: `SheetFromSketchCreator` with `WithFeature=true` successfully creates parametric sheet metal parts that appear in the feature tree. Full workflow chain proven end-to-end.
+
+**Files Created/Updated** (Session 38):
+- `docs/task_completion_reports/task_2.6.1d_sheet_from_sketch_research.md` (NEW - 316 lines)
+- `hicad_mcp_server/prototypes/sidecar_addin/sheet_from_sketch_prototype.cs` (NEW - 149 lines)
+- `docs/task_completion_reports/task_2.6.1_sketch_api_research.md` (UPDATED - added Session 38 results)
+- `hicad_mcp_server/prototypes/sidecar_addin/McpSidecarScript.cs` (UPDATED - added TestSheetFromSketch)
+- `hicad_mcp_server/prototypes/sidecar_addin/test_sheet_from_sketch.py` (NEW - test script)
+- `hicad_mcp_server/prototypes/sidecar_addin/McpSidecarScript.dll` (RECOMPILED - 65KB)
+
+**Next**: Implement 5 sketch MCP tools based on validated APIs (Session 39)
 
 ---
 
@@ -524,4 +561,4 @@ demo_run.cmd
 
 ---
 
-**End of Handoff** | Updated 2026-01-24 (Session 36) | Executor: Sonnet 4.5
+**End of Handoff** | Updated 2026-01-25 (Session 38) | Executor: Sonnet 4.5

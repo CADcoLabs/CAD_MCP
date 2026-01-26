@@ -278,6 +278,8 @@ namespace HiCAD.McpSidecar
                     return ExportFile(args, context);
                 case "test_sketch_creation":
                     return TestSketchCreation(args, context);
+                case "test_sheet_from_sketch":
+                    return TestSheetFromSketch(args, context);
                 default:
                     throw new ArgumentException(string.Format("unknown tool '{0}'", toolName));
             }
@@ -1634,6 +1636,121 @@ namespace HiCAD.McpSidecar
                 result["has_create_auto_dimensions"] = hasAutoDimensions;
                 result["logs"] = logs;
                 result["message"] = "Sketch creation test completed. Check HiCAD UI for the sketch.";
+                return result;
+            }
+            catch (Exception ex)
+            {
+                logs.Add(string.Format("CRITICAL ERROR: {0}", ex.ToString()));
+                result["success"] = false;
+                result["error"] = ex.Message;
+                result["exception_type"] = ex.GetType().FullName;
+                result["stack_trace"] = ex.StackTrace;
+                result["logs"] = logs;
+                return result;
+            }
+        }
+
+        private static Dictionary<string, object> TestSheetFromSketch(
+            Dictionary<string, object> args,
+            UnconstrainedContext context)
+        {
+            // Test complete workflow: Path2D → Sketch → SheetFromSketchCreator → Sheet Metal Part
+            // Task 2.6.1d - Session 38
+            var result = new Dictionary<string, object>(StringComparer.OrdinalIgnoreCase);
+            var logs = new List<string>();
+
+            try
+            {
+                logs.Add("Starting sheet-from-sketch workflow test...");
+
+                // Step 1: Create Path2D (100mm x 50mm rectangle)
+                var path = new Path2D();
+                var p0 = new Point2D(0, 0);
+                var p1 = new Point2D(100, 0);
+                var p2 = new Point2D(100, 50);
+                var p3 = new Point2D(0, 50);
+
+                path.AddLineSegment(p0, p1);
+                path.AddLineSegment(p1, p2);
+                path.AddLineSegment(p2, p3);
+                path.AddLineSegment(p3, p0);
+                logs.Add("Created Path2D with 100x50mm rectangle");
+
+                // Step 2: Get active assembly
+                var activeScene = context.ActiveScene;
+                if (activeScene == null)
+                {
+                    result["success"] = false;
+                    result["error"] = "No active scene. Please open or create a drawing first.";
+                    result["logs"] = logs;
+                    return result;
+                }
+
+                var mainAssembly = activeScene.MainAssembly;
+                if (mainAssembly == null)
+                {
+                    result["success"] = false;
+                    result["error"] = "No main assembly found.";
+                    result["logs"] = logs;
+                    return result;
+                }
+                logs.Add(string.Format("Found MainAssembly: {0}", mainAssembly.GetType().Name));
+
+                // Step 3: Create Sketch from Path2D
+                var sketch = path.CreateSketch(mainAssembly);
+                if (sketch == null)
+                {
+                    result["success"] = false;
+                    result["error"] = "Sketch creation failed (returned null)";
+                    result["logs"] = logs;
+                    return result;
+                }
+                logs.Add("SUCCESS: Sketch created from Path2D");
+
+                // Step 4: Apply auto-dimensions (optional but recommended)
+                try
+                {
+                    var sketchType = sketch.GetType();
+                    var autoDimMethod = sketchType.GetMethod("CreateAutoDimensions", Type.EmptyTypes);
+                    if (autoDimMethod != null)
+                    {
+                        autoDimMethod.Invoke(sketch, null);
+                        logs.Add("Applied CreateAutoDimensions to sketch");
+                    }
+                }
+                catch (Exception adEx)
+                {
+                    logs.Add(string.Format("WARNING: CreateAutoDimensions failed: {0}", adEx.Message));
+                }
+
+                // Step 5: Create Sheet Metal Part from Sketch using SheetFromSketchCreator
+                var thickness = new Extent(2.0);  // 2mm thickness
+                var creator = new SheetFromSketchCreator(sketch, thickness);
+                creator.WithFeature = true;  // CRITICAL: Enable FeatureProtocol
+                logs.Add("Created SheetFromSketchCreator with thickness=2.0mm, WithFeature=true");
+
+                // Step 6: Create the part
+                var sheet = context.CreatePart(creator);
+                if (sheet == null)
+                {
+                    result["success"] = false;
+                    result["error"] = "SheetFromSketchCreator.Create() returned null";
+                    result["logs"] = logs;
+                    return result;
+                }
+                logs.Add(string.Format("SUCCESS: Sheet metal part created! Type: {0}", sheet.GetType().FullName));
+
+                // Step 7: Check sheet properties
+                var sheetType = sheet.GetType();
+                logs.Add(string.Format("Sheet node type: {0}", sheetType.Name));
+                logs.Add(string.Format("WithFeature was set to: true"));
+
+                // Step 8: Success! Return results
+                result["success"] = true;
+                result["sheet_type"] = sheetType.FullName;
+                result["thickness"] = 2.0;
+                result["logs"] = logs;
+                result["message"] = "Sheet-from-sketch workflow completed successfully. Check HiCAD UI for the sheet metal part.";
                 return result;
             }
             catch (Exception ex)

@@ -5,7 +5,7 @@ import time
 import sys
 from pathlib import Path
 
-log_file = Path(__file__).parent / "PANEL_CREATION_LOG.txt"
+log_file = Path(__file__).parent.parent / "logs" / "PANEL_CREATION_LOG.txt"
 
 if not log_file.exists():
     print(f"❌ Log file not found: {log_file}")

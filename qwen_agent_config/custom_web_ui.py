@@ -781,7 +781,7 @@ class HiCADWebUI:
         self.CACHE_TTL = 900  # 15 minutes in seconds
 
         # Diagnostic logging
-        self._log_file = Path(__file__).resolve().parent.parent / "PANEL_CREATION_LOG.txt"
+        self._log_file = Path(__file__).resolve().parent.parent / "logs" / "PANEL_CREATION_LOG.txt"
         self._log_to_file("="*80)
         self._log_to_file("HiCAD Panel Creation Diagnostic Log - Session Started")
         self._log_to_file("="*80)

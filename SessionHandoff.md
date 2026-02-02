@@ -1,6 +1,6 @@
 # Session Handoff
 
-**Last Updated**: 2026-01-26 (Session 44 - Diagnostics & Bug Fixes) | **Current Phase**: Panel Flange Debugging
+**Last Updated**: 2026-02-02 (Session 47 - PyQt6 Migration Plan Complete) | **Current Phase**: Ready for Kimi-K2.5 Delegation
 
 ---
 
@@ -83,7 +83,7 @@
 - 🔍 **Investigated Issue**: Panel sheet created successfully, but flanges not attaching
 - 📋 **Diagnostic Results**: C# logs showed flanges ARE being applied successfully (`Phase 4 END: Flanges attached (2 successful)`)
 
-### Session 45 - Root Cause Analysis & Fix Applied (Current)
+### Session 45 - Root Cause Analysis & Fix Applied
 - 🔍 **Root Cause Identified**: Mock catalog data doesn't exist in real HiCAD
   - Pre-Ask mode was sending: standard_id=1, item_id=10 (from mock "Steel 1.5mm")
   - HiCAD catalog lookup failed with "No matching sheet thickness found" dialog
@@ -99,11 +99,20 @@
 - ⚠️ **Pipe Instance Issue**: Encountered "All pipe instances are busy" errors at 12:25 UTC
   - Low-priority blocker (noted in SessionHandoff line 755)
   - Solution: Full machine restart to clear pipe instances
-- 📋 **Next Session**:
-  1. Restart machine completely (HiCAD, Gradio, sidecar)
-  2. Test panel creation: "Create a 100x50mm panel with 20mm flanges on top and bottom"
-  3. Verify flanges appear without dialogs
-  4. If successful, consider Phase 3b: HiCAD material picker dialog
+
+### Session 46 - Codebase Reorganization (COMPLETE)
+- ✅ Root cleaned, utilities→`tools/`, docs→`docs/`, logs→`logs/`
+- ✅ File paths updated in `custom_web_ui.py:784`, `view_panel_log.py:8`
+
+### Session 47 - PyQt6 Migration Plan (COMPLETE)
+- ✅ **Plan Created**: `C:\Users\barrya\.claude\plans\jazzy-enchanting-ripple.md`
+- 🔍 **Exploration**: 2 Explore agents analyzed Gradio UI + integration architecture
+- 🏗️ **Design**: Plan agent created comprehensive PyQt6 architecture
+- **4 Phases**: Phase1 (Kimi-UI), Phase2 (Sonnet-Threading⚡), Phase3 (Kimi-Features), Phase4 (Kimi-Polish)
+- **Delegation**: 70% Kimi-K2.5, 20% Sonnet review, 10% Opus escalation
+- **Threading**: QThread wrapper for agent_run() generator (critical: preserve yields)
+- **Files**: 7 new files Phase1, 3 critical Phase2 (agent_thread.py, agent_adapter.py)
+- 📋 **Next Session**: Create `docs/delegation/PHASE1_PYQT_UI_SKELETON.md`, delegate to Kimi-K2.5
 
 ---
 
@@ -117,10 +126,11 @@
 | Phase 3 | COMPLETE | Tasks 2.3-2.5.1 complete. Panel Pre-Ask Mode fully implemented. |
 | **Task 2.6** | **COMPLETE** | **Pre-Ask Mode Panel Creation (All 3 Phases)** |
 
-**Active Task**: Panel Flange Attachment Post-Fix Testing (Session 45)
-**Status**: Root cause identified + fixed. Catalog ID validation removed from guidance. Ready for clean restart + test.
-**Orchestrator**: Haiku 4.5
-**Last Executor**: Haiku 4.5 (Root cause analysis + fix applied)
+**Active Task**: PyQt6 UI Migration - Phase 1 Delegation (Session 47)
+**Status**: Plan complete. Next: Create Phase1 task doc, delegate to Kimi-K2.5 for UI skeleton.
+**Plan**: `C:\Users\barrya\.claude\plans\jazzy-enchanting-ripple.md`
+**Orchestrator**: Sonnet 4.5
+**Last Executor**: Sonnet 4.5 (Plan mode: 2 Explore + 1 Plan agents)
 
 ### What's Working
 - ✅ Core infrastructure stable (sidecar pipe, RAG memory, MCP server, Gradio UI)
@@ -203,13 +213,14 @@
 - `qwen_agent_config/agent_config.py`
 - `qwen_agent_config/mcp_servers.json`
 - `qwen_agent_config/system_prompt.txt`
+- `qwen_agent_config/custom_web_ui.py` (Current Gradio UI - ~1700 lines)
 
 **RAG Pipeline**:
 - `qwen_agent_config/rag_ingest.py`
 - `tests/integration/test_rag_retrieval.py`
 
 **MCP Tools**:
-- `docs/tool_specifications.md`
+- `docs/reference/tool_specifications.md`
 - `hicad_mcp_server/tools/*.py`
 
 **Sidecar (In-Process HiCAD Communication)**:
@@ -217,80 +228,99 @@
 - `hicad_mcp_server/sidecar/router.py`
 - `hicad_mcp_server/sidecar/diagnostics.py`
 
----
+**Utility Scripts**:
+- `tools/compile_sidecar.py` - C# DLL compilation and deployment
+- `tools/view_panel_log.py` - Real-time log viewer for panel creation
+- `tools/verify_environment.py` - Environment validation
 
-## RECOMMENDED NEXT ACTIONS (Session 38 - Priority Order)
+**Documentation**:
+- `docs/AGENTS.md` - Agent architecture overview
+- `docs/AI_coding_standards.md` - Coding standards and conventions
+- `docs/planning/` - Implementation plans and prompts
+- `docs/reference/` - Reference materials and specifications
 
-### CRITICAL - Task 2.6 Launch (Parametric Panel Core)
-
-**Objective**: Implement 3 tools to enable true Super Panel creation per IMPERIAL training manual.
-
-**Pre-Launch Validation**:
-1. Deploy feature tree DLL (if not done in Session 37)
-2. Live test current `hicad_create_panel` → confirm it cannot create Super Panels
-3. Verify infrastructure stable (sidecar, RAG, MCP)
-
-**Task 2.6 Delegation** (Codex GPT-5.2):
-1. Read `PARAMETRIC_PANEL_IMPLEMENTATION_PLAN.md` (project root)
-2. Read `super-panel-abbreviated.txt` (manual workflow)
-3. API Research Phase:
-   - **START HERE**: Search `docs/research/HicadCommunity/` for API examples (RickdeM's proven code)
-   - HCM variable API (Part.Variables or similar)
-   - HCM constraint API (ConstraintManager, SmartDimensioning)
-   - AttachFlange2 formula support
-4. Implementation Phase:
-   - C# sidecar: 3 tool methods in McpSidecarScript.cs
-   - Python wrappers: geometry_tools.py or new parametric_tools.py
-   - Unit tests: ≥20 tests, ≥85% coverage
-   - Integration test: Super Panel workflow
-5. Documentation Phase:
-   - Update tool_specifications.md
-   - Update system_prompt.txt
-   - Create task completion report
-
-**Success Criteria**:
-- Qwen AI can create 5-sided Super Panel via natural language
-- All HCM variables created (i_x0-i_x4, i_y0-i_y4, i_nr)
-- Conditional formulas work (changing i_nr reshapes panel)
-- Flanges attachable to any edge independently
-
-**Time Estimate**: 8-12 hours (1-2 sessions)
-
-**Reference Document**: `PARAMETRIC_PANEL_IMPLEMENTATION_PLAN.md`
+**Logs**:
+- `logs/PANEL_CREATION_LOG.txt` - Panel creation diagnostic log (Python side)
+- `logs/rag_ingestion.log` - RAG ingestion processing log
+- `%TEMP%\hicad_mcp_sidecar.log` - Sidecar diagnostic log (C# side)
 
 ---
 
-### Immediate Actions (Session 44 - Live Testing + Phase 3b)
+## RECOMMENDED NEXT ACTIONS (Session 46 - Priority Order)
 
-**1. Live Testing: Phase 3 Pre-Ask Mode - HIGHEST PRIORITY**
-- Ensure Phase 1/2 DLL deployed (with edge filtering + catalog support)
-- Start Gradio UI: `demo_run.cmd`
-- Test scenarios (each should succeed without errors):
+### HIGHEST PRIORITY - PyQt6 UI Migration (Session 47+)
+
+**Objective**: Replace Gradio UI with PyQt6 for better control, performance, and user experience.
+
+**Phase 1: Planning & Architecture**
+1. Analyze current `qwen_agent_config/custom_web_ui.py` (~1700 lines)
+   - Identify core functionality to preserve
+   - Map Gradio components to PyQt6 equivalents
+   - Document agent/RAG/MCP integration points
+2. Design PyQt6 architecture:
+   - Main window layout (2-panel: chat + agent info)
+   - Component hierarchy (QMainWindow, QWidget structure)
+   - Signal/slot connections for async operations
+   - Threading strategy for LLM calls
+3. Create migration plan document in `docs/planning/`
+
+**Phase 2: Implementation**
+1. Create new `qwen_agent_config/pyqt_ui.py` (keep Gradio as fallback initially)
+2. Implement core components:
+   - Chat display (QTextEdit or QListWidget with custom delegates)
+   - Input area (QLineEdit or QTextEdit)
+   - Token counter (QLabel with color updates)
+   - Model selector (QComboBox)
+   - Agent info panel (QWidget with logos, status)
+3. Port Pre-Ask Mode UI hooks for panel creation
+4. Integration with existing:
+   - `agent_run()` logic
+   - RAG retrieval (`rag_retrieval.py`)
+   - MCP server communication (`mcp_servers.json`)
+   - Logging (`logs/PANEL_CREATION_LOG.txt`)
+
+**Phase 3: Testing & Deployment**
+1. Create launcher script: `demo_run_pyqt.cmd`
+2. Test all existing functionality:
+   - Panel creation with Pre-Ask Mode
+   - RAG document retrieval
+   - MCP tool calls (all 18 tools)
+   - Model switching
+   - Session reset
+3. Performance comparison vs Gradio
+4. Deprecate Gradio UI after validation
+
+**Key Benefits**:
+- Native desktop experience (no browser required)
+- Better control over threading/async
+- Easier custom widgets (3D previews, CAD integration)
+- Lower memory footprint
+- Faster startup time
+
+**Reference Files**:
+- `docs/planning/UI_REDESIGN_PROMPT.md` - Original UI redesign thoughts
+- `qwen_agent_config/custom_web_ui.py` - Current Gradio implementation
+- User's other PyQt6 project (for reference patterns)
+
+---
+
+### DEFERRED - Panel Testing (Post-UI Migration)
+
+**Live Testing: Phase 3 Pre-Ask Mode**
+- Test scenarios after PyQt6 UI is working:
   1. "Create a 100x50mm panel" → Should auto-select Steel 1.5mm, top+bottom flanges
   2. "Make a sheet 1000 by 500" → Should extract params, apply guidance
   3. "Build a metal panel 70 x 36 inches" → Should convert inches→mm
   4. Verify in HiCAD: Panel appears with correct material + flanges (zero "edge not adjacent" errors)
 
-**2. Implement Phase 3b: Interactive Dialogs**
-- Add Gr.State variables for dialog visibility in agent_run()
-- Implement `_show_material_selector()` with Dropdown + "Use Generic" option
-- Implement `_show_edge_selector()` with 4-edge grid checkboxes (visual layout)
-- Add event handlers for user selections
-- Replace mock defaults with actual user choices
+### DEFERRED - Parametric Panel Features (Task 2.6 Continuation)
 
-### Medium-Term Actions (Session 45+)
-
-**3. Phase 4: Advanced Panel Features**
-- Advanced material filtering (cost, weight, availability)
-- Flange length customization per edge
-- Template system for saved material+edge combinations
-- Multi-language support for intent detection
-
-**4. Performance & Stability**
-- Coverage gap: 79% → 85% (exclude low-coverage modules per policy)
-- websockets.legacy deprecation warning resolution
-- End-to-end stress testing (10+ panels creation)
-- Response time optimization
+**Advanced Panel Features** (After UI stabilization):
+- Reference: `docs/planning/PARAMETRIC_PANEL_IMPLEMENTATION_PLAN.md`
+- Super Panel implementation per IMPERIAL manual
+- HCM variable system (i_x*, i_y*, i_nr)
+- Parametric formula support
+- Advanced material filtering
 
 ---
 
@@ -351,6 +381,54 @@
 ---
 
 ## RECENT CHANGES
+
+### Session 46 - Codebase Reorganization (COMPLETE)
+
+**Strategy Shift**: Moving from Gradio to PyQt6 UI based on user experience from similar project
+
+**Codebase Reorganization**:
+- ✅ Root directory cleaned: Only 4 essential files + LICENSE remain
+- ✅ Moved utility scripts to `tools/` folder
+  - `compile_sidecar.py` - DLL build script
+  - `view_panel_log.py` - Log viewer (path updated)
+- ✅ Organized documentation in `docs/` subfolders
+  - `docs/AGENTS.md`, `docs/AI_coding_standards.md`
+  - `docs/planning/` - Implementation plans
+  - `docs/reference/` - Specifications and reference materials
+- ✅ Consolidated log files in `logs/` folder
+  - Updated log paths in `custom_web_ui.py` and `view_panel_log.py`
+- ✅ Removed malformed log file (`C:tempgradio_startup.log`)
+- ✅ All changes committed with proper git rename tracking
+
+**Files Modified**:
+- `qwen_agent_config/custom_web_ui.py:784` - Updated log file path
+- `tools/view_panel_log.py:8` - Updated log file path
+
+**Repository Structure**:
+```
+CAD_MCP/
+├── demo_run.cmd           # Main entry point
+├── project_genesis.md     # Project overview
+├── requirements.txt       # Dependencies
+├── SessionHandoff.md      # This file
+├── LICENSE
+├── docs/                  # All documentation
+│   ├── planning/          # Implementation plans
+│   └── reference/         # Specifications
+├── tools/                 # Utility scripts
+├── logs/                  # All log files
+├── hicad_mcp_server/      # MCP server + sidecar
+├── qwen_agent_config/     # Agent configuration
+├── tests/                 # Unit and integration tests
+└── rag_data/              # RAG document corpus
+```
+
+**Next Steps**:
+1. Clear context and restart for fresh session
+2. Create PyQt6 migration plan
+3. Implement new UI while preserving all existing functionality
+
+---
 
 ### Session 45 - Root Cause Analysis & Catalog ID Fix (COMPLETE)
 
@@ -826,4 +904,4 @@ Logs:
 
 ---
 
-**End of Handoff** | Updated 2026-01-26 (Session 45) | Executor: Haiku 4.5 | Status: Root Cause Fixed, Ready for Clean Restart & Test ✅
+**End of Handoff** | Updated 2026-02-02 (Session 46) | Executor: Sonnet 4.5 | Status: Codebase Organized, Ready for PyQt6 Migration ✅
